@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dvr7ao5na1vw8"]
+
+[ext_resource type="PackedScene" uid="uid://dhj3sr3rp5u5m" path="res://arte/modelos/Palermo/corredorPalermo.fbx" id="1_nmom7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t6cp6"]
+albedo_color = Color(0.28118682, 0.28118688, 0.28118682, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3a4pf"]
+albedo_color = Color(1, 0.34509805, 0.24705882, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hja0c"]
+albedo_color = Color(0, 0.42745098, 0, 1)
+
+[node name="corredorPalermo" unique_id=69361662 instance=ExtResource("1_nmom7")]
+
+[node name="Cube_045" parent="." index="0" unique_id=1799525089]
+surface_material_override/0 = SubResource("StandardMaterial3D_t6cp6")
+
+[node name="Cube_050" parent="." index="2" unique_id=1252728582]
+surface_material_override/0 = SubResource("StandardMaterial3D_3a4pf")
+
+[node name="_6_tree_003" parent="." index="3" unique_id=320938502]
+surface_material_override/0 = SubResource("StandardMaterial3D_hja0c")

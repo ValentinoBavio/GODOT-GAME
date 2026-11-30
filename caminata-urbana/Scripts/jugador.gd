@@ -1,27 +1,45 @@
 class_name Jugador
 extends CharacterBody3D
 
-signal grupo_cambiado(nuevo_grupo: int)
+signal partida_iniciada
+signal combo_cambiado(nuevo_combo: int)
+signal combo_roto
 signal derrota
 
-@export var velocidad_inicial: float = 6.0
-@export var velocidad_minima: float = 0.1    # por debajo de esto, perdés
+@export var velocidad_inicial_minima: float = 6.0
+@export var velocidad_inicial_maxima: float = 20.0
+@export var velocidad_minima: float = 0.1
 @export var impulso: float = 8.0
 @export var friccion: float = 3.0
 @export var velocidad_maxima: float = 25.0
 @export var boost_por_persona: float = 0.1
+@export var factor_freno_fallo: float = 0.5
+
+# Formación del grupo detrás del jugador
+@export var columnas_grupo: int = 3
+@export var distancia_grupo: float = 1.5     # qué tan atrás empieza la primera fila
+@export var separacion_grupo: float = 1.2    # espacio entre personas
 
 var velocidad_actual: float = 0.0
-var grupo: int = 1
-var vivo: bool = true
+var combo: int = 0
+var jugando: bool = false
+var saltar_frame: bool = false
+var seguidores: Array[Node3D] = []
 
 @onready var area_recoleccion: Area3D = $AreaRecoleccion
 
-func _ready() -> void:
-	velocidad_actual = velocidad_inicial
+func iniciar(potencia: float) -> void:
+	velocidad_actual = lerpf(velocidad_inicial_minima, velocidad_inicial_maxima, potencia)
+	jugando = true
+	saltar_frame = true
+	partida_iniciada.emit()
 
 func _physics_process(delta: float) -> void:
-	if not vivo:
+	if not jugando:
+		return
+
+	if saltar_frame:
+		saltar_frame = false
 		return
 
 	if Input.is_action_just_pressed("empujar"):
@@ -41,19 +59,40 @@ func empujar() -> void:
 	var recolectados: int = 0
 	for cuerpo in area_recoleccion.get_overlapping_bodies():
 		if cuerpo.is_in_group("personas"):
-			cuerpo.recolectar()
+			cuerpo.recolectar(self, posicion_slot(seguidores.size()))
+			seguidores.append(cuerpo)
 			recolectados += 1
 
-	var boost: float = 0.0
 	if recolectados > 0:
-		grupo += recolectados
-		grupo_cambiado.emit(grupo)
-		boost = impulso * boost_por_persona * grupo
+		acertar(recolectados)
+	else:
+		fallar()
 
+func acertar(recolectados: int) -> void:
+	combo += recolectados
+	combo_cambiado.emit(combo)
+	var boost: float = impulso * boost_por_persona * combo
 	velocidad_actual += impulso + boost
 
+func fallar() -> void:
+	velocidad_actual *= factor_freno_fallo
+	if combo > 0:
+		combo = 0
+		combo_roto.emit()
+		for seguidor in seguidores:
+			seguidor.soltar()
+		seguidores.clear()
+
+# Lugar del seguidor número "indice" detrás del jugador, en una grilla
+func posicion_slot(indice: int) -> Vector3:
+	var fila: int = floori(indice / float(columnas_grupo))
+	var columna: int = indice % columnas_grupo
+	var x: float = -(distancia_grupo + fila * separacion_grupo)
+	var z: float = (columna - (columnas_grupo - 1) / 2.0) * separacion_grupo
+	return Vector3(x, 0.0, z)
+
 func perder() -> void:
-	vivo = false
+	jugando = false
 	velocidad_actual = 0.0
 	velocity = Vector3.ZERO
 	derrota.emit()

@@ -11,7 +11,8 @@
 [node name="Jugador" type="CharacterBody3D" unique_id=541470590]
 script = ExtResource("1_5ydob")
 friccion = 5.0
-velocidad_maxima = 100.0
+velocidad_maxima = 50.0
+boost_por_persona = 0.01
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1896289525]
 mesh = SubResource("CapsuleMesh_1ho7i")

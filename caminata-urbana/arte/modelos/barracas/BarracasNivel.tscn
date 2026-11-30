@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d4bebigawbw4o"]
+
+[ext_resource type="PackedScene" uid="uid://l56opekq5cww" path="res://arte/modelos/barracas/cORREDORpUREBA.fbx" id="1_sgna0"]
+[ext_resource type="Texture2D" uid="uid://bkahjm2d15f5k" path="res://arte/texturas/barracas/cORREDORpUREBA_CalleLadrillos_BaseColor.png" id="2_va2mk"]
+[ext_resource type="Texture2D" uid="uid://dud5ygteuo7y3" path="res://arte/texturas/barracas/cORREDORpUREBA_PasajeLanin_BaseColor.png" id="3_w5bnr"]
+[ext_resource type="Texture2D" uid="uid://da8kn84wjv14t" path="res://arte/texturas/barracas/cORREDORpUREBA_Acera_BaseColor.png" id="4_lv0np"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ealu2"]
+albedo_texture = ExtResource("2_va2mk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_voajx"]
+albedo_texture = ExtResource("3_w5bnr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fmvqv"]
+albedo_texture = ExtResource("4_lv0np")
+
+[node name="cORREDORpUREBA" unique_id=397297729 instance=ExtResource("1_sgna0")]
+
+[node name="Cube_045" parent="." index="0" unique_id=1766842016]
+surface_material_override/0 = SubResource("StandardMaterial3D_ealu2")
+
+[node name="Cube_050" parent="." index="2" unique_id=1991217149]
+material_override = SubResource("StandardMaterial3D_voajx")
+
+[node name="_6_tree_003" parent="." index="3" unique_id=1356215584]
+material_override = SubResource("StandardMaterial3D_fmvqv")

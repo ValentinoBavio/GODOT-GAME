@@ -1,7 +1,7 @@
 class_name Tramo
 extends Node3D
 
-const LARGO: float = 20.0
+const LARGO: float = 60.0
 const ANCHO_CALLE: float = 8.0
 
 var indice: int = 0

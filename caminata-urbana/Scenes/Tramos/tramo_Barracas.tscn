@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://divukuii78vwd"]
+
+[ext_resource type="Script" uid="uid://dyiwrea1lw3lq" path="res://Scripts/tramo.gd" id="1_ubla8"]
+[ext_resource type="PackedScene" uid="uid://d4bebigawbw4o" path="res://arte/modelos/barracas/BarracasNivel.tscn" id="2_jl606"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3dn38"]
+
+[node name="Tramo" type="Node3D" unique_id=1860992615]
+script = ExtResource("1_ubla8")
+
+[node name="piso" type="MeshInstance3D" parent="." unique_id=1204737390]
+transform = Transform3D(60, 0, 0, 0, 0.2, 0, 0, 0, 5, 0, -0.1, 0)
+visible = false
+mesh = SubResource("BoxMesh_3dn38")
+
+[node name="BarracasMesh" parent="." unique_id=397297729 instance=ExtResource("2_jl606")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, -3, -126.493)

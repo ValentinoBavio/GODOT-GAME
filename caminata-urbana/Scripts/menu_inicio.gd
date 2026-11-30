@@ -1,0 +1,48 @@
+extends CanvasLayer
+
+enum Estado { INICIO, INVENTARIO, AJUSTES, JUGANDO }
+
+@export var jugador: Jugador
+@export var velocidad_medidor: float = 0.7   # barridos de 0 a 1 por segundo
+@export var curva_medidor: float = 2.5       # 1 = lineal, más alto = más "ease in"
+
+var estado: Estado = Estado.INICIO
+var tiempo: float = 0.0
+var valor_medidor: float = 0.0
+
+@onready var panel_principal: Control = $PanelPrincipal
+@onready var barra: ProgressBar = $PanelPrincipal/BarraPotencia
+@onready var panel_inventario: Control = $PanelInventario
+@onready var panel_ajustes: Control = $PanelAjustes
+
+func _ready() -> void:
+	$PanelPrincipal/Botones/BotonInventario.pressed.connect(func(): _cambiar_estado(Estado.INVENTARIO))
+	$PanelPrincipal/Botones/BotonAjustes.pressed.connect(func(): _cambiar_estado(Estado.AJUSTES))
+	$PanelInventario/Contenido/BotonVolverInventario.pressed.connect(func(): _cambiar_estado(Estado.INICIO))
+	$PanelAjustes/Contenido/BotonVolverAjustes.pressed.connect(func(): _cambiar_estado(Estado.INICIO))
+	_cambiar_estado(Estado.INICIO)
+
+func _process(delta: float) -> void:
+	if estado != Estado.INICIO:
+		return
+	tiempo += delta
+	var t: float = pingpong(tiempo * velocidad_medidor, 1.0)   # sube y baja linealmente entre 0 y 1
+	valor_medidor = ease(t, curva_medidor) * 100.0             # lo deformamos con la curva
+	barra.value = valor_medidor
+
+func _unhandled_input(event: InputEvent) -> void:
+	if estado == Estado.INICIO and event.is_action_pressed("empujar"):
+		_iniciar_partida()
+	elif estado != Estado.INICIO and estado != Estado.JUGANDO and event.is_action_pressed("ui_cancel"):
+		_cambiar_estado(Estado.INICIO)   # Esc vuelve al menú principal
+
+func _iniciar_partida() -> void:
+	_cambiar_estado(Estado.JUGANDO)
+	jugador.iniciar(valor_medidor / 100.0)
+
+func _cambiar_estado(nuevo: Estado) -> void:
+	estado = nuevo
+	panel_principal.visible = (estado == Estado.INICIO)
+	panel_inventario.visible = (estado == Estado.INVENTARIO)
+	panel_ajustes.visible = (estado == Estado.AJUSTES)
+	visible = (estado != Estado.JUGANDO)   # al jugar se oculta todo el menú

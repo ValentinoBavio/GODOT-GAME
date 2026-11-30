@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c42j0bsmltngx"]
+
+[ext_resource type="PackedScene" uid="uid://l56opekq5cww" path="res://arte/modelos/barracas/cORREDORpUREBA.fbx" id="1_r6bk2"]
+
+[node name="Node3D" type="Node3D" unique_id=1146102611]
+transform = Transform3D(-0.004709866, 0, -0.9999889, 0, 1, 0, 0.9999889, 0, -0.004709866, 0, 0, 0)
+
+[node name="TramoTest" parent="." unique_id=1882270565 instance=ExtResource("1_r6bk2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.02985, 0, -126.0032)
