@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dqseh0agak5ek"]
+
+[ext_resource type="PackedScene" uid="uid://brilthcyo57j3" path="res://Scenes/jugador.tscn" id="1_r150o"]
+[ext_resource type="Script" uid="uid://btwwc5vfbtnwk" path="res://Scripts/generador_niveles.gd" id="2_idj7w"]
+[ext_resource type="PackedScene" uid="uid://divukuii78vwd" path="res://Scenes/tramo.tscn" id="3_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://dqg3hpa87pqby" path="res://Scenes/persona.tscn" id="4_pbw6q"]
+[ext_resource type="Script" uid="uid://e17ei04euj81" path="res://Scripts/ui.gd" id="5_jw32o"]
+[ext_resource type="FontFile" uid="uid://1ich0okrlbmi" path="res://arte/fonts/Action Comics.ttf" id="5_pbw6q"]
+[ext_resource type="FontFile" uid="uid://cxdcjay1o5hte" path="res://arte/fonts/Action Comics Black.ttf" id="6_v1gob"]
+
+[sub_resource type="Theme" id="Theme_rgh2o"]
+
+[sub_resource type="FontVariation" id="FontVariation_jw32o"]
+base_font = ExtResource("5_pbw6q")
+
+[node name="Main" type="Node3D" unique_id=1672154823]
+
+[node name="Jugador" parent="." unique_id=541470590 instance=ExtResource("1_r150o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.188, 1, -0.277)
+
+[node name="Camera3D" type="Camera3D" parent="Jugador" unique_id=1095310448]
+transform = Transform3D(0.4180444, 0.67886853, -0.6036361, 1.3788249e-08, 0.6644853, 0.74730134, 0.9084267, -0.31240514, 0.27778426, -1.4950538, 5.1067495, 5.625372)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1129386973]
+transform = Transform3D(1, 0, 0, 0, 0.60483766, 0.7963488, 0, -0.7963488, 0.60483766, 0, -0.3233571, 7.0691657)
+
+[node name="GeneradorNiveles" type="Node3D" parent="." unique_id=1572891530 node_paths=PackedStringArray("jugador")]
+script = ExtResource("2_idj7w")
+jugador = NodePath("../Jugador")
+escena_tramo = ExtResource("3_rgh2o")
+escena_persona = ExtResource("4_pbw6q")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2055104696]
+script = ExtResource("5_jw32o")
+
+[node name="HUD" type="VBoxContainer" parent="UI" unique_id=1428022254]
+offset_left = 19.0
+offset_top = 34.0
+offset_right = 246.0
+offset_bottom = 112.0
+theme_override_constants/separation = 32
+
+[node name="LabelVelocidad" type="Label" parent="UI/HUD" unique_id=566455868]
+layout_mode = 2
+theme = SubResource("Theme_rgh2o")
+theme_override_fonts/font = SubResource("FontVariation_jw32o")
+theme_override_font_sizes/font_size = 32
+text = "0 KM/H"
+
+[node name="LabelGrupo" type="Label" parent="UI/HUD" unique_id=851210198]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+text = "PERSONAS "
+
+[node name="PantallaDerrota" type="VBoxContainer" parent="UI" unique_id=435159187]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -29.0
+offset_right = 42.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelDerrota" type="Label" parent="UI/PantallaDerrota" unique_id=1028764971]
+layout_mode = 2
+
+[node name="BotonReintentar" type="Button" parent="UI/PantallaDerrota" unique_id=1732325755]
+layout_mode = 2
+text = "Reintenar
+"

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://divukuii78vwd"]
+
+[ext_resource type="Script" uid="uid://dyiwrea1lw3lq" path="res://Scripts/tramo.gd" id="1_ubla8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3dn38"]
+
+[node name="Tramo" type="Node3D" unique_id=1860992615]
+script = ExtResource("1_ubla8")
+
+[node name="piso" type="MeshInstance3D" parent="." unique_id=1204737390]
+transform = Transform3D(20, 0, 0, 0, 0.2, 0, 0, 0, 5, 9, -0.1, 0)
+mesh = SubResource("BoxMesh_3dn38")
+
+[node name="piso2" type="MeshInstance3D" parent="." unique_id=1951848891]
+transform = Transform3D(5.1587234, 0, 0, 0, 10, 0, 0, 0, 2.006, 15.118497, -0.1, -3.0672994)
+mesh = SubResource("BoxMesh_3dn38")
+
+[node name="piso3" type="MeshInstance3D" parent="." unique_id=240679543]
+transform = Transform3D(8.823485, 0, 0, 0, 4.582209, 0, 0, 0, 2.6102173, 5.8803635, -0.1, -2.7474012)
+mesh = SubResource("BoxMesh_3dn38")
