@@ -5,15 +5,23 @@ signal partida_iniciada
 signal combo_cambiado(nuevo_combo: int)
 signal combo_roto
 signal derrota
-signal dorada_recolectada   
+signal dorada_recolectada
 
+# Arranque
 @export var velocidad_inicial_minima: float = 6.0
-@export var velocidad_inicial_maxima: float = 20.0
-@export var velocidad_minima: float = 0.1
-@export var impulso: float = 8.0
+@export var velocidad_inicial_maxima: float = 14.0   # ~70% del techo base, para que arrancar perfecto no sea ya el máximo
+@export var velocidad_minima: float = 0.1            # por debajo de esto, perdés
+
+# Techo de velocidad: una base más algo por cada punto de combo
+@export var velocidad_maxima_base: float = 20.0
+@export var techo_por_combo: float = 0.3
+
+# Empujón: cada empujón te acerca una fracción de lo que falta hasta el techo
+@export_range(0.0, 1.0, 0.01) var fraccion_impulso: float = 0.3
+@export var boost_por_persona: float = 0.01          # se suma a la fracción por cada punto de combo
+@export_range(0.0, 1.0, 0.01) var fraccion_maxima: float = 0.9   # tope de la fracción, por seguridad
+
 @export var friccion: float = 3.0
-@export var velocidad_maxima: float = 25.0
-@export var boost_por_persona: float = 0.01
 @export var factor_freno_fallo: float = 0.5
 
 # Formación del grupo detrás del jugador
@@ -26,12 +34,11 @@ var combo: int = 0
 var jugando: bool = false
 var saltar_frame: bool = false
 var seguidores: Array[Node3D] = []
-var esfera_area: SphereShape3D   # NUEVO
+var esfera_area: SphereShape3D
 
 @onready var area_recoleccion: Area3D = $AreaRecoleccion
-@onready var forma_area: CollisionShape3D = $AreaRecoleccion/CollisionShape3D   # NUEVO
+@onready var forma_area: CollisionShape3D = $AreaRecoleccion/CollisionShape3D
 
-# NUEVO
 func _ready() -> void:
 	# Copia propia de la forma del área: así el radio mejorado no queda para la próxima partida
 	esfera_area = forma_area.shape.duplicate() as SphereShape3D
@@ -54,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("empujar"):
 		empujar()
 
-	velocidad_actual = min(velocidad_actual, velocidad_maxima)
+	velocidad_actual = min(velocidad_actual, techo_velocidad())
 	velocidad_actual = move_toward(velocidad_actual, 0.0, friccion * delta)
 
 	if velocidad_actual <= velocidad_minima:
@@ -64,7 +71,10 @@ func _physics_process(delta: float) -> void:
 	velocity = Vector3(velocidad_actual, 0.0, 0.0)
 	move_and_slide()
 
-# CAMBIADO: ahora detecta también a la dorada
+# La velocidad máxima de este momento: base + lo que sumó el combo
+func techo_velocidad() -> float:
+	return velocidad_maxima_base + techo_por_combo * combo
+
 func empujar() -> void:
 	var recolectados: int = 0
 	var hay_dorada: bool = false
@@ -87,11 +97,11 @@ func empujar() -> void:
 		dorada_recolectada.emit()
 
 func acertar(recolectados: int) -> void:
-	sumar_combo(recolectados)
-	var boost: float = impulso * boost_por_persona * combo
-	velocidad_actual += impulso + boost
+	sumar_combo(recolectados)   # primero se suma, así el techo y la fracción ya cuentan el combo nuevo
+	var techo: float = techo_velocidad()
+	var fraccion: float = minf(fraccion_impulso + boost_por_persona * combo, fraccion_maxima)
+	velocidad_actual += (techo - velocidad_actual) * fraccion
 
-# NUEVO
 func sumar_combo(cantidad: int) -> void:
 	combo += cantidad
 	combo_cambiado.emit(combo)
@@ -105,11 +115,11 @@ func fallar() -> void:
 			seguidor.soltar()
 		seguidores.clear()
 
-# NUEVO: un único lugar donde se aplican las mejoras
+# Un único lugar donde se aplican las mejoras
 func aplicar_mejora(mejora: Mejora) -> void:
 	match mejora.tipo:
 		Mejora.Tipo.VELOCIDAD_MAXIMA:
-			velocidad_maxima += mejora.valor
+			velocidad_maxima_base += mejora.valor
 		Mejora.Tipo.RADIO_RECOLECCION:
 			esfera_area.radius += mejora.valor
 		Mejora.Tipo.BOOST_POR_PERSONA:

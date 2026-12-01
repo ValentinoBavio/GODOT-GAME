@@ -5,13 +5,13 @@ extends Camera3D
 @export var fov_cerca: float = 75.0     # FOV con velocidad 0
 @export var fov_lejos: float = 90.0     # FOV a velocidad máxima
 @export var suavizado: float = 3.0
-
+@export var velocidad_referencia: float = 30.0   # velocidad a la que la cámara llega a su máximo alejamiento
 @onready var jugador: Jugador = get_parent()
 
 func _process(delta: float) -> void:
 	# 0.0 cuando está quieto y 1.0 a velocidad máxima
-	var t: float = clampf(jugador.velocidad_actual / jugador.velocidad_maxima, 0.0, 1.0)
-
+	var t: float = clampf(jugador.velocidad_actual / velocidad_referencia, 0.0, 1.0)
+	
 	# Un mismo factor de suavizado para ambos, independiente de los FPS
 	var factor: float = 1.0 - exp(-suavizado * delta)
 
