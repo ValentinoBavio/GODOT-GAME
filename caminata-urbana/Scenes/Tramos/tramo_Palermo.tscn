@@ -14,4 +14,10 @@ visible = false
 mesh = SubResource("BoxMesh_3dn38")
 
 [node name="corredorPalermo" parent="." unique_id=1743421243 instance=ExtResource("3_cmlbj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, -3, -126.493)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.219, -3, -126.509)
+
+[node name="corredorPalermo3" parent="." unique_id=69361662 instance=ExtResource("3_cmlbj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.219, -3, -90.29784)
+
+[node name="corredorPalermo2" parent="." unique_id=485184431 instance=ExtResource("3_cmlbj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.219, -3, -162.4641)

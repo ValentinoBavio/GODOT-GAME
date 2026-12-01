@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://b41wv831wp55h"]
+
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="1_b27v2"]
+[ext_resource type="Texture2D" uid="uid://cqh41f0antu3m" path="res://arte/Sprites/MarcoCharl.png" id="1_uf6m8"]
+
+[resource]
+script = ExtResource("1_b27v2")
+nombre = "Boost por persona"
+descripcion = "Cada persona del combo empuja más"
+tipo = 2
+valor = 0.05
+icono = ExtResource("1_uf6m8")
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

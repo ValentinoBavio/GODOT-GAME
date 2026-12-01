@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="Zona" format=3 uid="uid://cit4dhieby7io"]
 
-[ext_resource type="PackedScene" uid="uid://buod8epiyetrp" path="res://Scenes/Tramos/tramo_Palermo.tscn" id="1_i4cwx"]
-[ext_resource type="Script" uid="uid://cuidu6fuaw47l" path="res://Scripts/zona.gd" id="1_lsyg8"]
+[ext_resource type="PackedScene" uid="uid://buod8epiyetrp" path="res://Scenes/Tramos/tramo_Palermo.tscn" id="1_obfmu"]
+[ext_resource type="Script" uid="uid://cuidu6fuaw47l" path="res://Scripts/zona.gd" id="2_sxaxj"]
 
 [resource]
-script = ExtResource("1_lsyg8")
+script = ExtResource("2_sxaxj")
 nombre = "Palermo"
-escena_tramo = ExtResource("1_i4cwx")
+escena_tramo = ExtResource("1_obfmu")
 personas_iniciales = 9.0
 metadata/_custom_type_script = "uid://cuidu6fuaw47l"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://c2kag4d3mba5e"]
+
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="1_68pg0"]
+
+[resource]
+script = ExtResource("1_68pg0")
+nombre = "Velocidad máxima"
+descripcion = "+8 de velocidad máxima"
+valor = 8.0
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d2ejqph6nj1tv"]
+
+[ext_resource type="Script" uid="uid://bhf0jhgjxu1ia" path="res://Scripts/persona_dorada.gd" id="1_j1iy1"]
+[ext_resource type="FontFile" uid="uid://1ich0okrlbmi" path="res://arte/fonts/Action Comics.ttf" id="2_p02r3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucw8w"]
+albedo_color = Color(0.9647059, 0.85490197, 0, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.3
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3dn38"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1ho7i"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j1iy1"]
+
+[node name="Persona dorada" type="StaticBody3D" unique_id=607060393 groups=["doradas"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_j1iy1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1185628125]
+material_override = SubResource("StandardMaterial3D_ucw8w")
+mesh = SubResource("CapsuleMesh_3dn38")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=92715226]
+shape = SubResource("CapsuleShape3D_1ho7i")
+
+[node name="Indicador" type="Node3D" parent="." unique_id=1099249378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Indicador" unique_id=1147389750]
+transform = Transform3D(0.2, 0, 0, 0, 0.5474309, 0, 0, 0, 0.2, 0, -0.7742779, 0)
+mesh = SubResource("CylinderMesh_j1iy1")
+
+[node name="Label3D" type="Label3D" parent="Indicador" unique_id=788909975]
+transform = Transform3D(3.7093806, 0, 0, 0, 3.6162586, 0, 0, 0, 1, 0, 0.5554123, 0)
+billboard = 1
+modulate = Color(1, 1, 0, 1)
+outline_modulate = Color(1, 0.5411765, 0.61960787, 1)
+text = "ESPECIAL"
+font = ExtResource("2_p02r3")

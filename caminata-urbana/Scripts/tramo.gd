@@ -6,9 +6,9 @@ const ANCHO_CALLE: float = 8.0
 
 var indice: int = 0
 
-func generar_personas(escena_persona: PackedScene, cantidad: int) -> void:
-	for i in cantidad:
-		var persona: Node3D = escena_persona.instantiate()
+func generar_personas(escenas: Array[PackedScene]) -> void:
+	for escena in escenas:
+		var persona: Node3D = escena.instantiate()
 		add_child(persona)
 		persona.position = Vector3(
 			randf_range(1.0, LARGO - 1.0),

@@ -4,15 +4,22 @@
 [ext_resource type="Script" uid="uid://btwwc5vfbtnwk" path="res://Scripts/generador_niveles.gd" id="2_idj7w"]
 [ext_resource type="Script" uid="uid://bf00gqc5i75y2" path="res://Scripts/camera_3d.gd" id="2_vy5pj"]
 [ext_resource type="PackedScene" uid="uid://dqg3hpa87pqby" path="res://Scenes/persona.tscn" id="4_pbw6q"]
+[ext_resource type="PackedScene" uid="uid://d2ejqph6nj1tv" path="res://Scenes/persona_dorada.tscn" id="5_2w5on"]
 [ext_resource type="Script" uid="uid://cuidu6fuaw47l" path="res://Scripts/zona.gd" id="5_4kpch"]
 [ext_resource type="Script" uid="uid://e17ei04euj81" path="res://Scripts/ui.gd" id="5_jw32o"]
 [ext_resource type="FontFile" uid="uid://1ich0okrlbmi" path="res://arte/fonts/Action Comics.ttf" id="5_pbw6q"]
 [ext_resource type="Resource" uid="uid://clnd6unts6sq4" path="res://SO Barrios/Barracas.tres" id="6_grg3l"]
 [ext_resource type="FontFile" uid="uid://cxdcjay1o5hte" path="res://arte/fonts/Action Comics Black.ttf" id="6_v1gob"]
-[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/palermo.tres" id="7_frkhe"]
+[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/Palermo.tres" id="7_frkhe"]
 [ext_resource type="Script" uid="uid://bc4xhxlqgw3w6" path="res://Scripts/menu_inicio.gd" id="8_50glp"]
 [ext_resource type="AudioStream" uid="uid://ckyd3ht25pi8s" path="res://arte/sonidos/8bit-Combo.wav" id="9_4kpch"]
+[ext_resource type="Script" uid="uid://caq22b6one4gs" path="res://Scripts/pantalla_mejoras.gd" id="10_bmxlf"]
 [ext_resource type="AudioStream" uid="uid://bjmdvx5dmw6u8" path="res://arte/sonidos/comboRoto.wav" id="10_grg3l"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="11_4kpch"]
+[ext_resource type="Resource" uid="uid://b41wv831wp55h" path="res://SO Mejoras/boost.tres" id="12_h1m7h"]
+[ext_resource type="Resource" uid="uid://c1jsrjbwt70u6" path="res://SO Mejoras/combo.tres" id="13_erwvk"]
+[ext_resource type="Resource" uid="uid://b1htb7oopj1hw" path="res://SO Mejoras/radio.tres" id="14_2w5on"]
+[ext_resource type="Resource" uid="uid://c2kag4d3mba5e" path="res://SO Mejoras/vel_maxima.tres" id="15_346fj"]
 
 [sub_resource type="Theme" id="Theme_rgh2o"]
 
@@ -39,9 +46,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.277)
 [node name="Camera3D" type="Camera3D" parent="Jugador" unique_id=1095310448]
 transform = Transform3D(0.41804436, 0.67886853, -0.6036361, 1.3788248e-08, 0.6644853, 0.74730146, 0.90842664, -0.31240517, 0.27778432, -1.5, 5.1, 5)
 script = ExtResource("2_vy5pj")
-posicion_cerca = Vector3(-1.5, 5.1, 5.6)
-posicion_lejos = Vector3(-6.605, 7.522, 6)
-fov_cerca = 70.0
+posicion_cerca = Vector3(-2.5, 6.1, 5.6)
+posicion_lejos = Vector3(-8.605, 9.522, 6)
+fov_cerca = 60.0
 fov_lejos = 85.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1129386973]
@@ -51,6 +58,8 @@ transform = Transform3D(1, 0, 0, 0, 0.60483766, 0.7963488, 0, -0.7963488, 0.6048
 script = ExtResource("2_idj7w")
 jugador = NodePath("../Jugador")
 escena_persona = ExtResource("4_pbw6q")
+escena_dorada = ExtResource("5_2w5on")
+cada_cuantas_dorada = 150
 zonas = Array[ExtResource("5_4kpch")]([ExtResource("6_grg3l"), ExtResource("7_frkhe")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2055104696 node_paths=PackedStringArray("jugador", "generador")]
@@ -213,3 +222,179 @@ layout_mode = 2
 focus_mode = 0
 text = "Volver
 "
+
+[node name="PantallaMejoras" type="CanvasLayer" parent="." unique_id=1663798524 node_paths=PackedStringArray("jugador")]
+process_mode = 3
+layer = 10
+script = ExtResource("10_bmxlf")
+jugador = NodePath("../Jugador")
+pool = Array[ExtResource("11_4kpch")]([ExtResource("12_h1m7h"), ExtResource("13_erwvk"), ExtResource("14_2w5on"), ExtResource("15_346fj")])
+
+[node name="Contenido" type="Control" parent="PantallaMejoras" unique_id=1440571279]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="ColorRect" parent="PantallaMejoras/Contenido" unique_id=468895005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3137255)
+
+[node name="Titulo" type="Label" parent="PantallaMejoras/Contenido" unique_id=1127462776]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 123.0
+grow_horizontal = 2
+text = "¡Elegi una mejora!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="PantallaMejoras/Contenido" unique_id=2049769966]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="Slot1" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=973721801]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot1" unique_id=1912855752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 10)
+mouse_filter = 2
+
+[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=645775056]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=1002353390]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "TEST NOMBRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelDescripcion" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=1193565958]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+text = "testestestestestestestestestestestestestestes"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Slot2" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=978871682]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot2" unique_id=1597498143]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 10)
+mouse_filter = 2
+
+[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=328833795]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=1570905826]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "TEST NOMBRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelDescripcion" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=1795404520]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+text = "testestestestestestestestestestestestestestes"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Slot3" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=282409218]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot3" unique_id=423249003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 10)
+mouse_filter = 2
+
+[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=2023015705]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=2001277177]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "TEST NOMBRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelDescripcion" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=821892629]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+text = "testestestestestestestestestestestestestestes"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LabelCuenta" type="Label" parent="PantallaMejoras" unique_id=778239807]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 52
+text = "3....2...1"
+horizontal_alignment = 1
+vertical_alignment = 1

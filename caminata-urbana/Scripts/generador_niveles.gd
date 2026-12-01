@@ -5,6 +5,8 @@ signal zona_cambiada(zona: Zona)
 
 @export var jugador: Jugador
 @export var escena_persona: PackedScene
+@export var escena_dorada: PackedScene
+@export var cada_cuantas_dorada: int = 100   # 1 dorada cada N personas generadas
 @export var zonas: Array[Zona] = []
 @export var distancia_zona: float = 1200.0   # cada cuántos metros cambia de barrio
 @export var tramos_adelante: int = 4
@@ -15,6 +17,7 @@ var indice_siguiente: int = 0
 var tramos_por_zona: int = 20
 var largo_zona: float = 1200.0
 var zona_jugador: int = 0
+var personas_generadas: int = 0
 
 func _ready() -> void:
 	if zonas.is_empty():
@@ -38,11 +41,12 @@ func _process(_delta: float) -> void:
 	while tramos.size() > 0 and tramos[0].indice < indice_jugador - tramos_atras:
 		tramos.pop_front().queue_free()
 
-	# ¿El jugador cruzó a otro barrio?
-	var nueva_zona: int = floori(jugador.global_position.x / largo_zona)
-	if nueva_zona != zona_jugador:
-		zona_jugador = nueva_zona
-		zona_cambiada.emit(_zona_de(nueva_zona))
+	# ¿El jugador cruzó a otro barrio? (solo mientras se juega)
+	if jugador.jugando:
+		var nueva_zona: int = maxi(floori(jugador.global_position.x / largo_zona), 0)
+		if nueva_zona != zona_jugador:
+			zona_jugador = nueva_zona
+			zona_cambiada.emit(_zona_de(nueva_zona))
 
 func _crear_tramo() -> void:
 	var indice_zona: int = floori(indice_siguiente / float(tramos_por_zona))
@@ -53,7 +57,10 @@ func _crear_tramo() -> void:
 	tramo.indice = indice_siguiente
 	tramo.position.x = indice_siguiente * Tramo.LARGO
 	add_child(tramo)
-	tramo.generar_personas(escena_persona, _personas_para(zona, indice_en_zona))
+
+	var cantidad: int = _personas_para(zona, indice_en_zona)
+	tramo.generar_personas(_escenas_para_tramo(cantidad))
+
 	tramos.append(tramo)
 	indice_siguiente += 1
 
@@ -65,3 +72,14 @@ func _zona_de(indice_zona: int) -> Zona:
 func _personas_para(zona: Zona, indice_en_zona: int) -> int:
 	var base: float = max(zona.personas_iniciales - indice_en_zona * zona.caida_por_tramo, 1.0)
 	return max(1, randi_range(int(base * 0.7), int(base * 1.3)))
+
+# Arma la lista de escenas del tramo: cada N-ésima persona generada es la dorada
+func _escenas_para_tramo(cantidad: int) -> Array[PackedScene]:
+	var escenas: Array[PackedScene] = []
+	for i in cantidad:
+		personas_generadas += 1
+		if escena_dorada != null and personas_generadas % cada_cuantas_dorada == 0:
+			escenas.append(escena_dorada)
+		else:
+			escenas.append(escena_persona)
+	return escenas

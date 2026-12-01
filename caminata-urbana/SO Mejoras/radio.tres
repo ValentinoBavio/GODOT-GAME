@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://b1htb7oopj1hw"]
+
+[ext_resource type="Texture2D" uid="uid://dkbvvvimjoit4" path="res://arte/Sprites/cafe.png" id="1_go4dq"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="1_skmj6"]
+
+[resource]
+script = ExtResource("1_skmj6")
+nombre = "Radio de recolección"
+descripcion = "Agarrás gente desde más lejos"
+tipo = 1
+valor = 1.5
+icono = ExtResource("1_go4dq")
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"
