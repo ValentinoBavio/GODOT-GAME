@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_skmj6")
 nombre = "Radio de recolección"
-descripcion = "Agarrás gente desde más lejos"
+descripcion = "Mayor radio de recoleccion"
 tipo = 1
 valor = 1.5
 icono = ExtResource("1_go4dq")

@@ -62,7 +62,8 @@ func _sortear() -> void:
 			var etiqueta_desc: Label = botones[i].get_node("Caja/LabelDescripcion")
 
 			icono.texture = m.icono
-			etiqueta_nombre.text = "[%d]  %s" % [i + 1, m.nombre]
+			#etiqueta_nombre.text = "[%d]  %s" % [i + 1, m.nombre]
+			etiqueta_nombre.text = m.nombre
 			etiqueta_desc.text = m.descripcion
 			botones[i].show()
 		else:

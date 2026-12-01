@@ -5,7 +5,7 @@ signal partida_iniciada
 signal combo_cambiado(nuevo_combo: int)
 signal combo_roto
 signal derrota
-signal dorada_recolectada   # NUEVO
+signal dorada_recolectada   
 
 @export var velocidad_inicial_minima: float = 6.0
 @export var velocidad_inicial_maxima: float = 20.0
@@ -13,7 +13,7 @@ signal dorada_recolectada   # NUEVO
 @export var impulso: float = 8.0
 @export var friccion: float = 3.0
 @export var velocidad_maxima: float = 25.0
-@export var boost_por_persona: float = 0.1
+@export var boost_por_persona: float = 0.01
 @export var factor_freno_fallo: float = 0.5
 
 # Formación del grupo detrás del jugador

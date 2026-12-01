@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_68pg0")
 nombre = "Velocidad máxima"
-descripcion = "+8 de velocidad máxima"
+descripcion = "+ 8km/h de velocidad maxima"
 valor = 8.0
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

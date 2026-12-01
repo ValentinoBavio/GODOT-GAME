@@ -42,6 +42,10 @@ border_blend = true
 
 [node name="Jugador" parent="." unique_id=541470590 instance=ExtResource("1_r150o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.277)
+impulso = 3.0
+friccion = 2.0
+boost_por_persona = 0.1
+columnas_grupo = 4
 
 [node name="Camera3D" type="Camera3D" parent="Jugador" unique_id=1095310448]
 transform = Transform3D(0.41804436, 0.67886853, -0.6036361, 1.3788248e-08, 0.6644853, 0.74730146, 0.90842664, -0.31240517, 0.27778432, -1.5, 5.1, 5)

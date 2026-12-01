@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_b27v2")
 nombre = "Boost por persona"
-descripcion = "Cada persona del combo empuja más"
+descripcion = "Boost por persona aumentado"
 tipo = 2
 valor = 0.05
 icono = ExtResource("1_uf6m8")
