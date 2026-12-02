@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cij150beqaxgf"]
-
-[resource]
-resource_name = "Pelo"
-cull_mode = 2
-albedo_color = Color(0.61933345, 0.2893945, 0.21840331, 1)
-roughness = 0.5

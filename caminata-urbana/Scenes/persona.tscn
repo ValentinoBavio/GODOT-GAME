@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://dqg3hpa87pqby"]
 
 [ext_resource type="Script" uid="uid://bjwbwjlnan4ws" path="res://Scripts/persona.gd" id="1_5vfxt"]
-[ext_resource type="PackedScene" uid="uid://csyh6g14yu67" path="res://arte/modelos/Civiles/Civil1.glb" id="2_lb2bb"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucw8w"]
-albedo_color = Color(0.7058824, 0.8352941, 1, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_3dn38"]
+[ext_resource type="PackedScene" uid="uid://c0auvy5u8t2nu" path="res://arte/modelos/Civiles/Civil1.glb" id="2_lb2bb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1ho7i"]
 height = 2.4140625
@@ -15,18 +10,9 @@ height = 2.4140625
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_5vfxt")
-rigidez_min = 10.0
-rigidez_max = 30.0
-desorden = 1.0
-correccion_rotacion = 180.0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1185628125]
-visible = false
-material_override = SubResource("StandardMaterial3D_ucw8w")
-mesh = SubResource("CapsuleMesh_3dn38")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=92715226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2798592, 0)
 shape = SubResource("CapsuleShape3D_1ho7i")
 
-[node name="Civil1" parent="." unique_id=1578027982 instance=ExtResource("2_lb2bb")]
+[node name="Civil1" parent="." unique_id=2128695500 instance=ExtResource("2_lb2bb")]

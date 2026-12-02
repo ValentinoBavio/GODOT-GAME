@@ -1,15 +1,20 @@
 extends Node
 ## ═════════════════════════════════════════════════════════════════════════════
-##  ESTILO GRÁFICO  ·  cel shading + calidad/rendimiento  (autoload portable)
+##  ESTILO GRÁFICO  ·  cel shading + personajes + calidad/rendimiento  (CORSO)
 ## ═════════════════════════════════════════════════════════════════════════════
 ##
-## Un solo archivo, sin dependencias, para cualquier proyecto 3D de Godot 4.
+## Un solo archivo para el look de todo el juego. Funciona solo; los otros dos
+## archivos del estilo son opcionales y se enganchan solos:
+##   · shading_personaje.gdshader → el shading con crosshatch de los personajes.
+##   · crosshatch_entorno.gd      → el rayado de rincones (AO) y de sombras.
 ##
 ## INSTALACIÓN (30 segundos)
-##   1. Copiá este archivo al proyecto (ej: res://addons_propios/estilo_grafico.gd).
-##   2. Project > Project Settings > Globals > Autoload: elegí el archivo y poné
+##   1. Copiá este archivo y shading_personaje.gdshader a la MISMA carpeta
+##      (ej: res://shaders/).
+##   2. Project > Project Settings > Globals > Autoload: elegí este archivo y poné
 ##      el nombre  EstiloGrafico  → Add.
-##   3. Corré el juego. Listo: no hay que tocar escenas, materiales ni nodos.
+##   3. Poné la raíz de cada personaje en el grupo  "personajes".
+##   4. Corré el juego. Listo: no hay que tocar materiales.
 ##
 ## QUÉ HACE (todo desde el Inspector del autoload, en vivo con la vista Remoto)
 ##   A. CEL SHADING — convierte los materiales de TODA la escena (los
@@ -18,6 +23,13 @@ extends Node
 ##      especular, rim light, sombras duras. Funciona con modelos nuevos que se
 ##      agreguen en juego. No modifica tus materiales guardados: los cambios se
 ##      hacen en memoria y se revierten al apagar el efecto.
+##      Si hay un CrosshatchEntorno en la escena, este shader también dibuja el
+##      rayado en las zonas en sombra (con los parámetros de trazo de ese nodo).
+##   C. PERSONAJES — todo lo que cuelga de un nodo del grupo "personajes" recibe
+##      shading_personaje.gdshader en vez del cel shading: el mismo color y
+##      textura del material original, con el crosshatch según la luz y
+##      (opcional) las manchas, en un solo material. Opcional: aislar luces para
+##      que a los personajes los ilumine solo una "luz clave".
 ##   B. CALIDAD Y RENDIMIENTO — perfiles (Mínimo/Bajo/Medio/Alto), perfil
 ##      automático según la placa de video, resolución dinámica, escalado
 ##      (FSR/bilineal), antialiasing, SSAO, LODs, sombras y límite de FPS.
@@ -86,6 +98,50 @@ extends Node
 	set(v):
 		grupos_sin_cel_shading = v
 		if activo:
+			refrescar()
+
+@export_group("C · Personajes")
+## Grupo que marca a los personajes. Poné la RAÍZ de cada personaje (músico,
+## vecino, etc.) en este grupo: todas sus piezas reciben el shading de personaje.
+@export var grupo_personajes: StringName = &"personajes":
+	set(v):
+		grupo_personajes = v
+		if activo:
+			refrescar()
+## Material de personaje con TUS valores (un ShaderMaterial con
+## shading_personaje.gdshader). Cada material original recibe una copia con su
+## propio color y textura. Vacío = se busca "shading_personaje.tres" al lado de
+## este script; si no está, se arma con "shading_personaje.gdshader" (valores
+## por defecto del shader).
+@export var material_personaje: ShaderMaterial:
+	set(v):
+		material_personaje = v
+		if _mostrando_plantilla:
+			return
+		_plantilla_pj = null
+		if activo:
+			refrescar()
+## En ejecuciones de depuración, lo que cambies en el material de personaje (por
+## ejemplo desde la vista Remoto) se copia en vivo a todos los personajes.
+@export var sincronizar_personajes_en_vivo := true
+
+@export_group("C · Personajes — aislamiento de luces")
+## Con muchas luces, cada personaje recibe luz desde todos lados y el crosshatch
+## se "lava" (nunca hay un lado en sombra). Activado: a los personajes los
+## iluminan SOLO las luces del grupo "luces_crosshatch" (agregá tu luz clave a
+## ese grupo desde el panel Nodo → Grupos). Las demás siguen iluminando el
+## escenario. Si NINGUNA luz está en ese grupo, no hace nada.
+## Ojo: mueve a los personajes a la "Capa personajes" (la cámara tiene que verla).
+@export var aislar_luces_de_personajes := false:
+	set(v):
+		aislar_luces_de_personajes = v
+		if activo:
+			refrescar()
+## Capa de render reservada para los personajes cuando se aíslan las luces.
+@export_range(1, 20) var capa_personajes := 20:
+	set(v):
+		capa_personajes = v
+		if activo and aislar_luces_de_personajes:
 			refrescar()
 
 @export_group("A · Cel shading — sombra (lo que NO recibe luz)")
@@ -327,14 +383,6 @@ enum Escalado {
 	set(v): nitidez_fsr = v; _aplicar_calidad()
 
 @export_group("B · Antialiasing (bordes sin serrucho)")
-enum ModoMezcla {
-	NORMAL,      ## Las manchas se apoyan encima (como antes).
-	MULTIPLICAR, ## Oscurecen (con color oscuro = tinta aguada).
-	TRAMA,       ## Aclaran (blanco sobre color = brillo).
-	SUPERPONER,  ## Suben el contraste (overlay).
-	LUZ_SUAVE,   ## Como superponer, más sutil.
-}
-
 enum Antialiasing {
 	NINGUNO,   ## Gratis. Bordes serruchados.
 	FXAA,      ## Muy barato. Suaviza un poco.
@@ -388,10 +436,29 @@ var activo := false
 var _shaders: Dictionary = {}      # variante -> Shader
 var _convertidos: Dictionary = {}  # material original -> ShaderMaterial cel
 var _propios: Dictionary = {}      # ShaderMaterials creados por este script
-var _cambios: Array = []           # [objeto, método, args, material original]
+var _cel: Dictionary = {}          # Los de cel shading (mundo)
+var _cambios: Array = []           # [objeto, método, args, valor original]
 var _luces: Dictionary = {}        # Light3D -> valores originales (sombras)
 var _avisados: Dictionary = {}
 var _mat_defecto := StandardMaterial3D.new()
+var _rayado_sombras: Dictionary = {}  # Uniforms "rayado_*" que manda el CrosshatchEntorno
+
+# --- Personajes ---
+var _convertidos_pj: Dictionary = {}  # material original -> ShaderMaterial de personaje
+var _personajes_mats: Dictionary = {} # ShaderMaterials de personaje creados
+var _plantilla_pj: ShaderMaterial = null
+var _shader_pj_doble_cara: Shader = null
+var _foto_plantilla: Dictionary = {}  # Últimos valores copiados de la plantilla
+var _reloj_plantilla := 0.0
+var _plantilla_avisada := false
+var _mostrando_plantilla := false
+var _mascaras_luces: Dictionary = {}  # Light3D -> light_cull_mask original
+var _aislamiento_pendiente := false
+## Grupo de las luces que SÍ iluminan a los personajes (con el aislamiento activo).
+const GRUPO_LUCES_CROSSHATCH := &"luces_crosshatch"
+## Parámetros que son de cada material original (no se copian de la plantilla).
+const PARAMS_PROPIOS_PJ := ["albedo_color", "albedo_texture", "uv1_scale", "uv1_offset",
+		"use_vertex_color"]
 
 # --- Zona de detalle (LOD) ---
 var _geometrias: Dictionary = {}
@@ -450,6 +517,11 @@ func _process(delta: float) -> void:
 	if _reloj_lod >= INTERVALO_LOD:
 		_reloj_lod = 0.0
 		_actualizar_zona_detalle()
+	if sincronizar_personajes_en_vivo and OS.is_debug_build():
+		_reloj_plantilla += delta
+		if _reloj_plantilla >= 0.5:
+			_reloj_plantilla = 0.0
+			_sincronizar_plantilla()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -534,6 +606,9 @@ func _es_ajuste(p: Dictionary) -> bool:
 		return false
 	if not (p.usage & PROPERTY_USAGE_EDITOR):
 		return false
+	# Los recursos (como el material de personaje) no van al archivo de ajustes.
+	if p.type == TYPE_OBJECT:
+		return false
 	# No se guardan las teclas ni los "botones", solo valores de aspecto/calidad.
 	return p.name not in ["tecla_alternar", "tecla_solo_albedo", "tecla_guardar",
 			"restablecer_ajustes", "cargar_ajustes_al_iniciar", "teclas_solo_en_depuracion"]
@@ -557,6 +632,7 @@ func activar() -> void:
 		RenderingServer.directional_soft_shadow_filter_set_quality(calidad)
 		RenderingServer.positional_soft_shadow_filter_set_quality(calidad)
 	_procesar_arbol(get_tree().root)
+	_pedir_aislamiento()
 
 
 func desactivar() -> void:
@@ -575,7 +651,15 @@ func desactivar() -> void:
 			for prop in _luces[luz]:
 				luz.set(prop, _luces[luz][prop])
 	_luces.clear()
+	for luz in _mascaras_luces:
+		if is_instance_valid(luz):
+			luz.light_cull_mask = _mascaras_luces[luz]
+	_mascaras_luces.clear()
 	_convertidos.clear()
+	_convertidos_pj.clear()
+	_personajes_mats.clear()
+	_foto_plantilla.clear()
+	_cel.clear()
 	_propios.clear()
 
 
@@ -597,6 +681,8 @@ func _on_node_added(node: Node) -> void:
 	# Cel shading: materiales y luces nuevos.
 	if activo:
 		_procesar_nodo.call_deferred(node)
+		if node is Light3D and aislar_luces_de_personajes:
+			_pedir_aislamiento()
 
 
 func _procesar_arbol(nodo: Node) -> void:
@@ -614,8 +700,16 @@ func _procesar_nodo(n: Node) -> void:
 	# Lo que esté en un grupo excluido (o cuelgue de él) conserva sus materiales.
 	if _esta_excluido(n):
 		return
+	# Las piezas de un personaje reciben el shading de personaje en vez del cel.
+	var pj := _es_personaje(n)
+	if pj and aislar_luces_de_personajes and n is VisualInstance3D:
+		var vi := n as VisualInstance3D
+		var bit := 1 << (capa_personajes - 1)
+		if vi.layers != bit:
+			_cambios.append([vi, "set", ["layers"], vi.layers])
+			vi.layers = bit
 	if n is GeometryInstance3D and n.material_override:
-		_cambiar(n, "set", ["material_override"], n.material_override, n.material_override, n)
+		_cambiar(n, "set", ["material_override"], n.material_override, n.material_override, n, pj)
 		return
 	if n is MeshInstance3D and n.mesh:
 		for i in n.mesh.get_surface_count():
@@ -623,16 +717,28 @@ func _procesar_nodo(n: Node) -> void:
 			var origen: Material = override if override else n.mesh.surface_get_material(i)
 			if origen == null:
 				origen = _mat_defecto
-			_cambiar(n, "set_surface_override_material", [i], origen, override, n)
+			_cambiar(n, "set_surface_override_material", [i], origen, override, n, pj)
 	elif n is MultiMeshInstance3D and n.multimesh:
-		_cambiar_mesh(n.multimesh.mesh, n)
+		_cambiar_mesh(n.multimesh.mesh, n, pj)
 	elif n is CSGMesh3D and n.material == null:
-		_cambiar_mesh(n.mesh, n)
+		_cambiar_mesh(n.mesh, n, pj)
 	elif n is CSGPrimitive3D and n.material:
-		_cambiar(n, "set", ["material"], n.material, n.material, n)
+		_cambiar(n, "set", ["material"], n.material, n.material, n, pj)
 	elif n is GridMap and n.mesh_library:
 		for id in n.mesh_library.get_item_list():
-			_cambiar_mesh(n.mesh_library.get_item_mesh(id), n)
+			_cambiar_mesh(n.mesh_library.get_item_mesh(id), n, pj)
+
+
+## ¿Este nodo es (o cuelga de) un personaje?
+func _es_personaje(n: Node) -> bool:
+	if grupo_personajes == &"":
+		return false
+	var actual: Node = n
+	while actual != null:
+		if actual.is_in_group(grupo_personajes):
+			return true
+		actual = actual.get_parent()
+	return false
 
 
 ## ¿Este nodo está en un grupo excluido del cel shading, o cuelga de uno?
@@ -648,19 +754,19 @@ func _esta_excluido(n: Node) -> bool:
 	return false
 
 
-func _cambiar_mesh(mesh: Mesh, nodo: Node) -> void:
+func _cambiar_mesh(mesh: Mesh, nodo: Node, personaje := false) -> void:
 	if mesh is ArrayMesh:
 		for i in mesh.get_surface_count():
 			var m: Material = mesh.surface_get_material(i)
-			_cambiar(mesh, "surface_set_material", [i], m if m else _mat_defecto, m, nodo)
+			_cambiar(mesh, "surface_set_material", [i], m if m else _mat_defecto, m, nodo, personaje)
 	elif mesh is PrimitiveMesh:
 		var m: Material = mesh.material
-		_cambiar(mesh, "set", ["material"], m if m else _mat_defecto, m, nodo)
+		_cambiar(mesh, "set", ["material"], m if m else _mat_defecto, m, nodo, personaje)
 
 
 func _cambiar(obj: Object, metodo: String, args: Array, a_convertir: Material,
-		a_restaurar: Material, nodo: Node) -> void:
-	var nuevo := _convertir(a_convertir, nodo)
+		a_restaurar: Material, nodo: Node, personaje := false) -> void:
+	var nuevo := _convertir_personaje(a_convertir, nodo) if personaje else _convertir(a_convertir, nodo)
 	if nuevo == null:
 		return
 	_cambios.append([obj, metodo, args, a_restaurar])
@@ -734,6 +840,7 @@ func _convertir(orig: Material, nodo: Node) -> ShaderMaterial:
 
 	_convertidos[orig] = m
 	_propios[m] = true
+	_cel[m] = true
 	return m
 
 
@@ -764,7 +871,7 @@ func _obtener_shader(orig: BaseMaterial3D) -> Shader:
 
 
 func _actualizar_materiales() -> void:
-	for m in _propios:
+	for m in _cel:
 		_poner_parametros(m)
 
 
@@ -783,6 +890,150 @@ func _poner_parametros(m: ShaderMaterial) -> void:
 	m.set_shader_parameter("rim_intensity", intensidad_rim)
 	m.set_shader_parameter("rim_width", grosor_rim)
 	m.set_shader_parameter("flat_albedo", solo_albedo)
+	for nombre: String in _rayado_sombras:
+		m.set_shader_parameter(nombre, _rayado_sombras[nombre])
+
+# ═══ C · Personajes ══════════════════════════════════════════════════════════
+
+## Convierte el material original de una pieza de personaje en una copia del
+## material de personaje, con el color y la textura del original.
+func _convertir_personaje(orig: Material, nodo: Node) -> ShaderMaterial:
+	if orig == null or _propios.has(orig):
+		return null
+	if _convertidos_pj.has(orig):
+		return _convertidos_pj[orig]
+	if orig is ShaderMaterial:
+		if not _avisados.has(orig):
+			_avisados[orig] = true
+			var ruta := String(nodo.get_path()) if nodo.is_inside_tree() else String(nodo.name)
+			push_warning("EstiloGrafico: el personaje '%s' ya usa un ShaderMaterial, se deja como está." % ruta)
+		return null
+	if not (orig is BaseMaterial3D):
+		return null
+	# Ojos/brillos "sin sombreado" exportados así a propósito: se respetan.
+	if orig.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
+		return null
+	var plantilla := _obtener_plantilla_personaje()
+	if plantilla == null:
+		return null
+
+	var m := plantilla.duplicate() as ShaderMaterial
+	# Piezas de doble cara en Blender (planos, banderines): sin descarte de caras.
+	if orig.cull_mode == BaseMaterial3D.CULL_DISABLED:
+		m.shader = _shader_doble_cara(plantilla.shader)
+	m.set_shader_parameter("albedo_color", orig.albedo_color)
+	m.set_shader_parameter("albedo_texture", orig.albedo_texture)
+	m.set_shader_parameter("uv1_scale", orig.uv1_scale)
+	m.set_shader_parameter("uv1_offset", orig.uv1_offset)
+	m.set_shader_parameter("use_vertex_color", orig.vertex_color_use_as_albedo)
+	m.render_priority = orig.render_priority
+
+	_convertidos_pj[orig] = m
+	_propios[m] = true
+	_personajes_mats[m] = true
+	return m
+
+
+## La plantilla: la del Inspector, o shading_personaje.tres / .gdshader al lado de este script.
+func _obtener_plantilla_personaje() -> ShaderMaterial:
+	if _plantilla_pj != null:
+		return _plantilla_pj
+	if material_personaje != null and material_personaje.shader != null:
+		_plantilla_pj = material_personaje
+		return _plantilla_pj
+	var carpeta: String = (get_script() as Script).resource_path.get_base_dir()
+	var ruta_tres := carpeta.path_join("shading_personaje.tres")
+	var ruta_shader := carpeta.path_join("shading_personaje.gdshader")
+	if ResourceLoader.exists(ruta_tres):
+		var cargado := load(ruta_tres) as ShaderMaterial
+		if cargado != null and cargado.shader != null:
+			_plantilla_pj = cargado
+	if _plantilla_pj == null and ResourceLoader.exists(ruta_shader):
+		_plantilla_pj = ShaderMaterial.new()
+		_plantilla_pj.shader = load(ruta_shader)
+	if _plantilla_pj != null:
+		# Se muestra en el Inspector (vista Remoto) para poder ajustarla en vivo.
+		_mostrando_plantilla = true
+		material_personaje = _plantilla_pj
+		_mostrando_plantilla = false
+	elif not _plantilla_avisada:
+		_plantilla_avisada = true
+		push_warning("EstiloGrafico: no encuentro shading_personaje.gdshader en '%s'. Los personajes quedan con su material." % carpeta)
+	return _plantilla_pj
+
+
+## Variante del shader de personaje que dibuja las dos caras.
+func _shader_doble_cara(base: Shader) -> Shader:
+	if _shader_pj_doble_cara == null:
+		_shader_pj_doble_cara = Shader.new()
+		_shader_pj_doble_cara.code = base.code.replace("cull_back", "cull_disabled")
+	return _shader_pj_doble_cara
+
+
+## Copia a todos los personajes lo que haya cambiado en la plantilla
+## (menos el color y la textura, que son de cada material).
+func _sincronizar_plantilla() -> void:
+	if _plantilla_pj == null or _plantilla_pj.shader == null or _personajes_mats.is_empty():
+		return
+	var cambios := {}
+	for u in _plantilla_pj.shader.get_shader_uniform_list():
+		var nombre: String = u.name
+		if nombre in PARAMS_PROPIOS_PJ:
+			continue
+		var valor: Variant = _plantilla_pj.get_shader_parameter(nombre)
+		var antes: Variant = _foto_plantilla.get(nombre)
+		if not _foto_plantilla.has(nombre) or typeof(antes) != typeof(valor) or antes != valor:
+			_foto_plantilla[nombre] = valor
+			cambios[nombre] = valor
+	if cambios.is_empty():
+		return
+	for m in _personajes_mats:
+		for nombre: String in cambios:
+			(m as ShaderMaterial).set_shader_parameter(nombre, cambios[nombre])
+
+
+## Lo llama el CrosshatchEntorno: parámetros del rayado en las sombras del mundo
+## (uniforms "rayado_*" del cel shading). Se suman a los que ya había.
+func set_rayado_sombras(parametros: Dictionary) -> void:
+	for nombre: String in parametros:
+		_rayado_sombras[nombre] = parametros[nombre]
+	for m in _cel:
+		for nombre: String in parametros:
+			(m as ShaderMaterial).set_shader_parameter(nombre, parametros[nombre])
+
+
+## Junta varios pedidos (al cargar una escena entran muchas luces) en uno solo.
+func _pedir_aislamiento() -> void:
+	if _aislamiento_pendiente:
+		return
+	_aislamiento_pendiente = true
+	_aplicar_aislamiento.call_deferred()
+
+
+## Aislamiento de luces: las luces del grupo "luces_crosshatch" iluminan a los
+## personajes; las demás no (se les saca la capa de personajes de su cull mask).
+func _aplicar_aislamiento() -> void:
+	_aislamiento_pendiente = false
+	if not is_inside_tree():
+		return
+	var bit := 1 << (capa_personajes - 1)
+	var hay_marcadas := not get_tree().get_nodes_in_group(GRUPO_LUCES_CROSSHATCH).is_empty()
+	var aislar := activo and aislar_luces_de_personajes and hay_marcadas
+	if not aislar and _mascaras_luces.is_empty():
+		return
+	for nodo in get_tree().root.find_children("*", "Light3D", true, false):
+		var luz := nodo as Light3D
+		if not _mascaras_luces.has(luz):
+			_mascaras_luces[luz] = luz.light_cull_mask
+		var original: int = _mascaras_luces[luz]
+		if not aislar:
+			luz.light_cull_mask = original
+		elif luz.is_in_group(GRUPO_LUCES_CROSSHATCH):
+			luz.light_cull_mask = original | bit
+		else:
+			luz.light_cull_mask = original & ~bit
+
+
 # ═══ B · Calidad y rendimiento ═══════════════════════════════════════════════
 
 func _registrar_geometria(g: GeometryInstance3D) -> void:
@@ -1150,7 +1401,91 @@ uniform float rim_intensity = 0.0;
 uniform float rim_width = 0.25;
 uniform bool flat_albedo = false;
 
+// --- Rayado en las sombras (los manda el CrosshatchEntorno) ---
+uniform bool rayado_activo = false;
+uniform float rayado_fuerza = 0.7;          // oscuridad de una sombra total
+uniform float rayado_sensibilidad = 2.0;    // luz que hace falta para no rayar
+uniform vec4 rayado_color : source_color = vec4(0.06, 0.06, 0.08, 1.0);
+uniform float rayado_opacidad = 0.92;
+uniform float rayado_inicio_1 = 0.2;
+uniform float rayado_inicio_2 = 0.45;
+uniform float rayado_inicio_3 = 0.7;
+uniform float rayado_suavidad_bandas = 0.1;
+uniform float rayado_curva_oscuridad = 1.0;
+uniform float rayado_grosor = 0.14;
+uniform float rayado_grosor_max = 0.5;
+uniform float rayado_curva_grosor = 1.4;
+uniform float rayado_lineas_por_metro = 30.0;
+uniform float rayado_angulo = 40.0;
+uniform float rayado_temblor = 0.6;
+uniform float rayado_presion = 0.6;
+uniform float rayado_cortado = 0.6;
+uniform float rayado_redibujos = 5.0;
+uniform float rayado_vibracion = 0.25;
+
 varying vec3 v_albedo;
+varying vec3 v_emision_base;   // Emisión del cel shading (sombra de relleno).
+varying vec3 v_emision_final;  // Emisión real (con la tinta del caso "sin luz").
+varying vec3 v_franja;         // Rayado: distancia a la línea, por trama.
+varying vec3 v_borde;          // Rayado: antialias, por trama.
+varying vec3 v_azar;           // Rayado: azar de cada trazo, por trama.
+varying vec3 v_presion;        // Rayado: presión del lápiz, por trama.
+
+// --- Rayado: el mismo de shading_personaje y del CrosshatchEntorno ---
+float _azar(vec2 p) {
+	vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+float _ruido(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(_azar(i), _azar(i + vec2(1.0, 0.0)), f.x),
+			mix(_azar(i + vec2(0.0, 1.0)), _azar(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+vec4 _preparar_rayado(vec2 uv, float angulo, float frecuencia, float semilla, float salto) {
+	vec2 a_lo_largo = vec2(cos(angulo), sin(angulo));
+	vec2 a_traves = vec2(-a_lo_largo.y, a_lo_largo.x);
+	float largo = dot(uv, a_lo_largo);
+	float u = dot(uv, a_traves) * frecuencia;
+	u += (_ruido(uv * 2.3 + semilla + salto * 7.0) - 0.5) * rayado_temblor * 1.6;
+	u += (_ruido(uv * 9.0 + semilla * 1.3 + salto * 11.0) - 0.5) * rayado_temblor * 0.5;
+	float linea = floor(u);
+	float franja = abs(fract(u) - 0.5) * 2.0;
+	float trazo = _ruido(vec2(largo * 3.1 + salto * 5.0, linea * 13.7 + semilla));
+	float presion = _ruido(vec2(largo * 7.0 + salto * 9.0, linea * 5.1 + semilla));
+	return vec4(franja, fwidth(u) * 2.0, trazo, presion);
+}
+
+float _tinta_de_rayado(float franja, float borde, float trazo, float presion, float presencia, float ancho) {
+	if (presencia <= 0.001) {
+		return 0.0;
+	}
+	ancho *= mix(1.0, 0.35 + presion * 1.1, rayado_presion);
+	float linea = 1.0 - smoothstep(ancho - borde, ancho + borde, franja);
+	linea = mix(linea, clamp(ancho, 0.0, 1.0), smoothstep(0.9, 2.2, borde));
+	float limite = mix(1.25, presencia * 1.25, rayado_cortado);
+	float visible = 1.0 - smoothstep(limite - 0.18, limite, trazo);
+	return linea * visible * smoothstep(0.0, 0.2, presencia);
+}
+
+float _presencia(float inicio, float oscuridad) {
+	return smoothstep(inicio - rayado_suavidad_bandas - 0.001, inicio + rayado_suavidad_bandas + 0.001, oscuridad);
+}
+
+// Opacidad de la tinta (0–1) para una oscuridad (0 = plena luz, 1 = lo más oscuro).
+float _tinta(float oscuridad) {
+	oscuridad = pow(clamp(oscuridad, 0.0, 1.0), rayado_curva_oscuridad);
+	float avance = clamp((oscuridad - rayado_inicio_1) / max(1.0 - rayado_inicio_1, 0.001), 0.0, 1.0);
+	float ancho = mix(rayado_grosor, rayado_grosor_max, pow(avance, rayado_curva_grosor));
+	float t1 = _tinta_de_rayado(v_franja.x, v_borde.x, v_azar.x, v_presion.x, _presencia(rayado_inicio_1, oscuridad), ancho);
+	float t2 = _tinta_de_rayado(v_franja.y, v_borde.y, v_azar.y, v_presion.y, _presencia(rayado_inicio_2, oscuridad), ancho);
+	float t3 = _tinta_de_rayado(v_franja.z, v_borde.z, v_azar.z, v_presion.z, _presencia(rayado_inicio_3, oscuridad), ancho);
+	return (1.0 - (1.0 - t1) * (1.0 - t2) * (1.0 - t3)) * rayado_opacidad * rayado_color.a;
+}
 
 // Una trama de líneas en espacio de pantalla. Devuelve 1 sobre la tinta.
 float _linea(vec2 p, float ang, float freq, float grosor) {
@@ -1178,6 +1513,30 @@ void fragment() {
 		ALBEDO = vec3(0.0);
 		EMISSION = col.rgb;
 	}
+	v_emision_base = EMISSION;
+	if (rayado_activo && !flat_albedo) {
+		// Líneas ancladas en el MUNDO (triplanar), igual que el CrosshatchEntorno.
+		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		vec3 wn = abs(normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz));
+		vec2 uv_r = wp.xy;
+		if (wn.x >= wn.y && wn.x >= wn.z) { uv_r = wp.zy; }
+		else if (wn.y >= wn.z) { uv_r = wp.xz; }
+		float salto = 0.0;
+		if (rayado_redibujos > 0.0) {
+			salto = _azar(vec2(floor(TIME * rayado_redibujos), 3.7)) * rayado_vibracion;
+		}
+		float ang = radians(rayado_angulo);
+		vec4 r1 = _preparar_rayado(uv_r, ang, rayado_lineas_por_metro, 0.0, salto);
+		vec4 r2 = _preparar_rayado(uv_r, ang + radians(88.0), rayado_lineas_por_metro * 0.92, 41.0, salto);
+		vec4 r3 = _preparar_rayado(uv_r, ang + radians(37.0), rayado_lineas_por_metro * 1.55, 97.0, salto);
+		v_franja = vec3(r1.x, r2.x, r3.x);
+		v_borde = vec3(r1.y, r2.y, r3.y);
+		v_azar = vec3(r1.z, r2.z, r3.z);
+		v_presion = vec3(r1.w, r2.w, r3.w);
+		// Sin ninguna luz encima: sombra total, con su rayado.
+		EMISSION = mix(EMISSION, rayado_color.rgb, _tinta(rayado_fuerza));
+	}
+	v_emision_final = EMISSION;
 	{ALFA}
 	ROUGHNESS = 1.0;
 	METALLIC = 0.0;
@@ -1203,6 +1562,21 @@ vec3 cel_color(vec3 total, float rim_mask) {
 	return (v_albedo * light + light * rim_mask * rim_intensity) * (1.0 - fidelity);
 }
 
+// Lo que light() deja en SPECULAR_LIGHT para una luz acumulada "total".
+// Sin rayado es el cel shading de siempre. Con rayado, se mezcla con la tinta
+// TODO lo que se ve (difuso + cel + emisión) y se resta lo que Godot suma por
+// su cuenta (ALBEDO × luz difusa y la EMISSION), así el resultado es exacto.
+vec3 color_final(vec3 total, float rim_mask, vec3 albedo) {
+	vec3 c = cel_color(total, rim_mask);
+	if (rayado_activo) {
+		float luz = clamp(lum(total) * light_multiplier * rayado_sensibilidad, 0.0, 1.0);
+		float a = _tinta((1.0 - luz) * rayado_fuerza);
+		vec3 debajo = albedo * total + c + v_emision_base;
+		c = mix(debajo, rayado_color.rgb, a) - albedo * total - v_emision_final;
+	}
+	return c;
+}
+
 void light() {
 	// En modo "solo color" no se procesa ninguna luz (Godot 4.7
 	// no permite 'return' dentro de light(), así que todo el cuerpo va en este if).
@@ -1220,7 +1594,7 @@ void light() {
 
 		vec3 before = DIFFUSE_LIGHT;
 		vec3 after = before + contrib;
-		vec3 highlights = SPECULAR_LIGHT - cel_color(before, rim_mask);
+		vec3 highlights = SPECULAR_LIGHT - color_final(before, rim_mask, ALBEDO);
 
 		float half_step = light_max / (2.0 * float(max(bands, 1)));
 		float lit_here = smoothstep(half_step - w, half_step + w, lum(contrib) * light_multiplier);
@@ -1240,7 +1614,7 @@ void light() {
 		}
 
 		DIFFUSE_LIGHT = after;
-		SPECULAR_LIGHT = cel_color(after, rim_mask) + highlights;
+		SPECULAR_LIGHT = color_final(after, rim_mask, ALBEDO) + highlights;
 	}
 }
 """
