@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-EstiloGraficoPortable="*uid://dmu7xwbeelw7k"
+EstiloGrafico="*uid://dmu7xwbeelw7k"
 Progreso="*uid://bkyeplcbombuf"
 
 [display]

@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://crs164vbo0mgw" path="res://Scenes/enlace.tscn" id="6_fq0cl"]
 [ext_resource type="Resource" uid="uid://clnd6unts6sq4" path="res://SO Barrios/Barracas.tres" id="6_grg3l"]
 [ext_resource type="FontFile" uid="uid://cxdcjay1o5hte" path="res://arte/fonts/Action Comics Black.ttf" id="6_v1gob"]
-[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/Palermo.tres" id="7_frkhe"]
+[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/palermo.tres" id="7_frkhe"]
 [ext_resource type="Script" uid="uid://bc4xhxlqgw3w6" path="res://Scripts/menu_inicio.gd" id="8_50glp"]
 [ext_resource type="AudioStream" uid="uid://ckyd3ht25pi8s" path="res://arte/sonidos/8bit-Combo.wav" id="9_4kpch"]
 [ext_resource type="Script" uid="uid://caq22b6one4gs" path="res://Scripts/pantalla_mejoras.gd" id="10_bmxlf"]
