@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bcdk5nq3ijpg1"]
+
+[ext_resource type="PackedScene" uid="uid://b40x2dc4xn1bj" path="res://arte/modelos/Palermo/PalermoEsquina2.glb" id="1_8gyfv"]
+[ext_resource type="Texture2D" uid="uid://suci46ynjjy1" path="res://arte/texturas/Palermo/Palermo_CalleAsfalto_BaseColor.png" id="2_mae3a"]
+[ext_resource type="Texture2D" uid="uid://b1bdqwkf04qc8" path="res://arte/texturas/Palermo/Palermo_AceraPalermo_BaseColor.png" id="3_wiqjb"]
+[ext_resource type="Texture2D" uid="uid://rjuywnhc5fix" path="res://arte/texturas/Palermo/Palermo_Palermo_BaseColor.png" id="4_xi5et"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ocvm2"]
+albedo_texture = ExtResource("2_mae3a")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1v5td"]
+albedo_texture = ExtResource("3_wiqjb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbp8j"]
+albedo_texture = ExtResource("4_xi5et")
+
+[node name="PalermoEsquina2" unique_id=1684960275 instance=ExtResource("1_8gyfv")]
+
+[node name="CalleAvenida_002" parent="." index="0" unique_id=777044762]
+material_override = SubResource("StandardMaterial3D_ocvm2")
+
+[node name="PalermoAceraEsquina" parent="." index="1" unique_id=1804429764]
+material_override = SubResource("StandardMaterial3D_1v5td")
+
+[node name="PalermoEsquina1" parent="." index="2" unique_id=463862528]
+material_override = SubResource("StandardMaterial3D_tbp8j")

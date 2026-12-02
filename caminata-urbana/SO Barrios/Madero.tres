@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Zona" format=3 uid="uid://c1ox8rqitacbc"]
+
+[ext_resource type="PackedScene" uid="uid://dad0cow530ssv" path="res://Scenes/Tramos/tramo_Madero.tscn" id="1_jji1k"]
+[ext_resource type="PackedScene" uid="uid://c105pe8a8mjy8" path="res://Scenes/obstaculo_cono.tscn" id="2_81e46"]
+[ext_resource type="Script" uid="uid://cuidu6fuaw47l" path="res://Scripts/zona.gd" id="3_8n3xh"]
+
+[resource]
+script = ExtResource("3_8n3xh")
+nombre = "MADERO"
+escena_tramo = ExtResource("1_jji1k")
+caida_por_tramo = 0.1
+ancho_calle = 3.0
+personas_requeridas = 12
+escenas_obstaculo = Array[PackedScene]([ExtResource("2_81e46")])
+metadata/_custom_type_script = "uid://cuidu6fuaw47l"

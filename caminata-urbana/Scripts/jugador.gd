@@ -180,6 +180,29 @@ func fallar() -> void:
 			seguidor.soltar()
 		seguidores.clear()
 
+
+# Chocó con un obstáculo de la calle: pierde velocidad y algunas personas del grupo
+func golpear(factor_velocidad: float, personas_perdidas: int) -> void:
+	velocidad_actual *= factor_velocidad
+	perder_personas(personas_perdidas)
+
+# Se van las últimas personas que se unieron (las de atrás del grupo)
+func perder_personas(cantidad: int) -> void:
+	var cantidad_real: int = mini(cantidad, combo)
+	if cantidad_real <= 0:
+		return
+
+	combo -= cantidad_real
+	var a_soltar: int = mini(cantidad_real, seguidores.size())
+	for i in a_soltar:
+		var seguidor: Node3D = seguidores.pop_back()
+		seguidor.soltar()
+
+	combo_cambiado.emit(combo)
+	
+
+
+
 # Un único lugar donde se aplican las mejoras
 func aplicar_mejora(mejora: Mejora) -> void:
 	match mejora.tipo:

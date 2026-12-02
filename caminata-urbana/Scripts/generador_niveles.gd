@@ -77,10 +77,27 @@ func _crear_segmento(indice: int) -> void:
 		var enlace: Enlace = segmento as Enlace
 		enlace.configurar(zona.personas_requeridas)
 	else:
-		# Solo los tramos llevan gente
 		var tramo: Tramo = segmento as Tramo
+
+		# Primero los obstáculos, así la gente después no aparece encima
+		var cantidad_obstaculos: int = _obstaculos_para(zona, pos_en_ciclo)
+		tramo.generar_obstaculos(zona.escenas_obstaculo, cantidad_obstaculos, zona.rango_jugador(), zona.separacion_obstaculos)
+
 		var cantidad: int = _personas_para(zona, pos_en_ciclo)
 		tramo.generar_personas(_escenas_para_tramo(cantidad), zona.ancho_calle)
+
+
+
+func _obstaculos_para(zona: Zona, indice_en_zona: int) -> int:
+	var base: float = maxf(zona.obstaculos_iniciales + indice_en_zona * zona.aumento_por_tramo, 0.0)
+	var cantidad: int = floori(base)
+	if randf() < base - cantidad:   # la parte decimal es la probabilidad de que salga uno más
+		cantidad += 1
+	return cantidad
+	
+	
+	
+
 
 # Rango lateral permitido en una posición X.
 # Dentro de una zona es constante; sobre el enlace pasa gradualmente del rango

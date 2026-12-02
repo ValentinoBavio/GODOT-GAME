@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://divukuii78vwd" path="res://Scenes/Tramos/tramo_Barracas.tscn" id="1_bggqh"]
 [ext_resource type="Script" uid="uid://cuidu6fuaw47l" path="res://Scripts/zona.gd" id="1_oufhv"]
+[ext_resource type="PackedScene" uid="uid://c105pe8a8mjy8" path="res://Scenes/obstaculo_cono.tscn" id="2_vvpqj"]
 
 [resource]
 script = ExtResource("1_oufhv")
-nombre = "Barracas"
+nombre = "BARRACAS"
 escena_tramo = ExtResource("1_bggqh")
 caida_por_tramo = 0.1
+escenas_obstaculo = Array[PackedScene]([ExtResource("2_vvpqj")])
 metadata/_custom_type_script = "uid://cuidu6fuaw47l"

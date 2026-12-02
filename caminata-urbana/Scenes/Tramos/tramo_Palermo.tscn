@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dyiwrea1lw3lq" path="res://Scripts/tramo.gd" id="1_ceeru"]
 [ext_resource type="PackedScene" uid="uid://dvr7ao5na1vw8" path="res://arte/modelos/Palermo/corredor_palermo.tscn" id="3_cmlbj"]
 [ext_resource type="PackedScene" uid="uid://bs5orynl4d4t8" path="res://arte/modelos/Palermo/palermo_esquina.tscn" id="3_grttg"]
+[ext_resource type="PackedScene" uid="uid://bcdk5nq3ijpg1" path="res://arte/modelos/Palermo/palermo_esquina_2.tscn" id="4_grttg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3dn38"]
 
@@ -16,14 +17,16 @@ mesh = SubResource("BoxMesh_3dn38")
 
 [node name="corredorPalermo" parent="." unique_id=1743421243 instance=ExtResource("3_cmlbj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.219, -3, -128.509)
-
-[node name="corredorPalermo3" parent="." unique_id=69361662 instance=ExtResource("3_cmlbj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.219, -3, -92.227936)
-visible = false
-
-[node name="corredorPalermo2" parent="." unique_id=485184431 instance=ExtResource("3_cmlbj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.219, -3, -164.02896)
 visible = false
 
 [node name="PalermoEsquina" parent="." unique_id=622822003 instance=ExtResource("3_grttg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.783646, -3, -181.36)
+
+[node name="PalermoEsquina3" parent="." unique_id=1251201426 instance=ExtResource("3_grttg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.711, -3, -252)
+
+[node name="PalermoEsquina2" parent="." unique_id=1684960275 instance=ExtResource("4_grttg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -81.75, -3, 160)
+
+[node name="PalermoEsquina4" parent="." unique_id=2049106698 instance=ExtResource("4_grttg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -81.75, -3, 230.58)

@@ -7,7 +7,7 @@
 script = ExtResource("1_vj21l")
 id = "combo"
 nombre = "Postal de Barracas"
-descripcion = "+30 DE COMBO AHORA MISMO"
+descripcion = "asdasdasd"
 icono = ExtResource("1_lqsro")
 tipo = 3
 valor = 30.0
