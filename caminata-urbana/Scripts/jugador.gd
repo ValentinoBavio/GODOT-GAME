@@ -6,23 +6,37 @@ signal combo_cambiado(nuevo_combo: int)
 signal combo_roto
 signal derrota
 signal dorada_recolectada
+signal recoleccion(exito: bool, cantidad: int)   # cada vez que se aprieta Espacio con efecto
 
 # Arranque
 @export var velocidad_inicial_minima: float = 6.0
-@export var velocidad_inicial_maxima: float = 14.0   # ~70% del techo base, para que arrancar perfecto no sea ya el máximo
+@export var velocidad_inicial_maxima: float = 14.0   # ~70% del techo base
 @export var velocidad_minima: float = 0.1            # por debajo de esto, perdés
 
 # Techo de velocidad: una base más algo por cada punto de combo
 @export var velocidad_maxima_base: float = 20.0
 @export var techo_por_combo: float = 0.3
+@export var suavizado_techo: float = 15.0   # cuánto baja por segundo la velocidad si el techo se achica
 
 # Empujón: cada empujón te acerca una fracción de lo que falta hasta el techo
 @export_range(0.0, 1.0, 0.01) var fraccion_impulso: float = 0.3
 @export var boost_por_persona: float = 0.01          # se suma a la fracción por cada punto de combo
-@export_range(0.0, 1.0, 0.01) var fraccion_maxima: float = 0.9   # tope de la fracción, por seguridad
+@export_range(0.0, 1.0, 0.01) var fraccion_maxima: float = 0.9
 
 @export var friccion: float = 3.0
 @export var factor_freno_fallo: float = 0.5
+@export var cooldown_fallo: float = 2.5     # segundos sin poder usar Espacio después de fallar
+
+# Feedback de la recolección
+@export var color_onda_acierto: Color = Color(0.25, 0.55, 1.0)   # azul
+@export var color_onda_fallo: Color = Color(1.0, 0.25, 0.25)     # rojo
+@export var altura_suelo_onda: float = 0.05                      # a qué altura del mundo se dibuja la onda
+
+# Movimiento lateral
+@export var rango_lateral: float = 3.5          # hasta dónde puede ir hacia cada lado
+@export var velocidad_lateral: float = 7.0
+@export var aceleracion_lateral: float = 60.0   # qué tan rápido arranca y frena de costado
+@export var invertir_lateral: bool = false      # activalo si A y D te quedan al revés en pantalla
 
 # Formación del grupo detrás del jugador
 @export var columnas_grupo: int = 3
@@ -30,14 +44,19 @@ signal dorada_recolectada
 @export var separacion_grupo: float = 1.2    # espacio entre personas
 
 var velocidad_actual: float = 0.0
+var velocidad_z: float = 0.0
 var combo: int = 0
 var jugando: bool = false
 var saltar_frame: bool = false
+var cooldown_restante: float = 0.0
 var seguidores: Array[Node3D] = []
 var esfera_area: SphereShape3D
 
 @onready var area_recoleccion: Area3D = $AreaRecoleccion
 @onready var forma_area: CollisionShape3D = $AreaRecoleccion/CollisionShape3D
+# Si estos dos nodos no existen todavía, el juego sigue funcionando, solo que sin sonido
+@onready var sonido_acierto: AudioStreamPlayer = get_node_or_null("SonidoAcierto")
+@onready var sonido_fallo: AudioStreamPlayer = get_node_or_null("SonidoFallo")
 
 func _ready() -> void:
 	# Copia propia de la forma del área: así el radio mejorado no queda para la próxima partida
@@ -45,6 +64,10 @@ func _ready() -> void:
 	forma_area.shape = esfera_area
 
 func iniciar(potencia: float) -> void:
+	# Las mejoras permanentes que ya conseguiste se aplican al empezar cada partida
+	for mejora in Progreso.permanentes_a_aplicar():
+		aplicar_mejora(mejora)
+
 	velocidad_actual = lerpf(velocidad_inicial_minima, velocidad_inicial_maxima, potencia)
 	jugando = true
 	saltar_frame = true
@@ -58,22 +81,42 @@ func _physics_process(delta: float) -> void:
 		saltar_frame = false
 		return
 
-	if Input.is_action_just_pressed("empujar"):
+	cooldown_restante = maxf(cooldown_restante - delta, 0.0)
+
+	if Input.is_action_just_pressed("empujar") and cooldown_restante <= 0.0:
 		empujar()
 
-	velocidad_actual = min(velocidad_actual, techo_velocidad())
+	# Si el techo bajó (por ejemplo al pagar un obstáculo), la velocidad baja de a poco y no de golpe
+	velocidad_actual = move_toward(velocidad_actual, minf(velocidad_actual, techo_velocidad()), suavizado_techo * delta)
 	velocidad_actual = move_toward(velocidad_actual, 0.0, friccion * delta)
 
 	if velocidad_actual <= velocidad_minima:
 		perder()
 		return
 
-	velocity = Vector3(velocidad_actual, 0.0, 0.0)
+	# Movimiento lateral: A y D, con un poco de aceleración
+	var direccion: float = Input.get_axis("mover_izquierda", "mover_derecha")
+	if invertir_lateral:
+		direccion = -direccion
+	velocidad_z = move_toward(velocidad_z, direccion * velocidad_lateral, aceleracion_lateral * delta)
+
+	velocity = Vector3(velocidad_actual, 0.0, velocidad_z)
 	move_and_slide()
+
+	# Límite lateral: si se pasa del rango, vuelve al borde y deja de empujar
+	var limite: float = rango_lateral_actual()
+	var z: float = clampf(global_position.z, -limite, limite)
+	if z != global_position.z:
+		global_position.z = z
+		velocidad_z = 0.0
 
 # La velocidad máxima de este momento: base + lo que sumó el combo
 func techo_velocidad() -> float:
 	return velocidad_maxima_base + techo_por_combo * combo
+
+# Un único lugar que decide el rango lateral en este momento
+func rango_lateral_actual() -> float:
+	return rango_lateral
 
 func empujar() -> void:
 	var recolectados: int = 0
@@ -93,8 +136,29 @@ func empujar() -> void:
 	elif not hay_dorada:
 		fallar()   # agarrar solo a la dorada no cuenta como fallo
 
+	# Feedback: la dorada también cuenta como acierto
+	var exito: bool = recolectados > 0 or hay_dorada
+	var cantidad: int = recolectados + (1 if hay_dorada else 0)
+	_feedback_recoleccion(exito, cantidad)
+	recoleccion.emit(exito, cantidad)
+
 	if hay_dorada:
 		dorada_recolectada.emit()
+
+# Onda en el piso (azul o roja, del tamaño real del área) y sonido
+func _feedback_recoleccion(exito: bool, cantidad: int) -> void:
+	var onda: Onda = Onda.new()
+	forma_area.add_child(onda)   # hija del área: la sigue mientras se expande
+	onda.position = Vector3(0.0, altura_suelo_onda - forma_area.global_position.y, 0.0)
+	onda.lanzar(esfera_area.radius, color_onda_acierto if exito else color_onda_fallo)
+
+	if exito:
+		if sonido_acierto != null:
+			# Más personas, más agudo (con tope)
+			sonido_acierto.pitch_scale = minf(1.0 + 0.06 * (cantidad - 1), 1.5)
+			sonido_acierto.play()
+	elif sonido_fallo != null:
+		sonido_fallo.play()
 
 func acertar(recolectados: int) -> void:
 	sumar_combo(recolectados)   # primero se suma, así el techo y la fracción ya cuentan el combo nuevo
@@ -107,6 +171,7 @@ func sumar_combo(cantidad: int) -> void:
 	combo_cambiado.emit(combo)
 
 func fallar() -> void:
+	cooldown_restante = cooldown_fallo
 	velocidad_actual *= factor_freno_fallo
 	if combo > 0:
 		combo = 0
@@ -127,6 +192,24 @@ func aplicar_mejora(mejora: Mejora) -> void:
 		Mejora.Tipo.COMBO_EXTRA:
 			sumar_combo(int(mejora.valor))
 
+# Se pasó el obstáculo: se gastan "cantidad" personas del grupo y se sigue
+func pasar_obstaculo(cantidad: int) -> void:
+	combo -= cantidad
+
+	# Se van las últimas personas que se unieron (las de atrás del grupo)
+	var a_soltar: int = mini(cantidad, seguidores.size())
+	for i in a_soltar:
+		var seguidor: Node3D = seguidores.pop_back()
+		seguidor.soltar()
+
+	combo_cambiado.emit(combo)
+
+# No alcanzaron las personas: frena en seco, y como la velocidad llega a 0, se pierde
+func chocar() -> void:
+	velocidad_actual = 0.0
+	velocidad_z = 0.0
+	velocity = Vector3.ZERO
+
 # Lugar del seguidor número "indice" detrás del jugador, en una grilla
 func posicion_slot(indice: int) -> Vector3:
 	var fila: int = floori(indice / float(columnas_grupo))
@@ -138,5 +221,6 @@ func posicion_slot(indice: int) -> Vector3:
 func perder() -> void:
 	jugando = false
 	velocidad_actual = 0.0
+	velocidad_z = 0.0
 	velocity = Vector3.ZERO
 	derrota.emit()

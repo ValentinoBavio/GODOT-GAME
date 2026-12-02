@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://c1f7o2d0mewef"]
+
+[ext_resource type="Script" uid="uid://boiw4mdaf156j" path="res://Scripts/tarjeta_inventario.gd" id="1_axtjr"]
+[ext_resource type="FontFile" uid="uid://rf2pxyxduvyd" path="res://arte/fonts/ClassicPersonalUse.ttf" id="2_qslre"]
+[ext_resource type="FontFile" uid="uid://cxdcjay1o5hte" path="res://arte/fonts/Action Comics Black.ttf" id="3_2qfhx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2qfhx"]
+bg_color = Color(1, 1, 1, 0.4117647)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.4745098, 1, 1, 0.42745098)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="TarjetaInventario" type="PanelContainer" unique_id=1067309285]
+custom_minimum_size = Vector2(220, 360)
+offset_right = 487.0
+offset_bottom = 399.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2qfhx")
+script = ExtResource("1_axtjr")
+
+[node name="Caja" type="VBoxContainer" parent="." unique_id=242622656]
+layout_mode = 2
+
+[node name="Icono" type="TextureRect" parent="Caja" unique_id=524766137]
+custom_minimum_size = Vector2(120, 200)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SEPARACION PAR FACHA3" type="TextureRect" parent="Caja" unique_id=2063345870]
+custom_minimum_size = Vector2(120, 5)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNombre" type="Label" parent="Caja" unique_id=942133134]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.99999994, 0.78782004, 0.17110404, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_qslre")
+theme_override_font_sizes/font_size = 20
+text = "testtestetetetetetetetetaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SEPARACION PAR FACHA2" type="TextureRect" parent="Caja" unique_id=687151370]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelDescripcion" type="Label" parent="Caja" unique_id=285741094]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.6595277, 0.77153754, 0.9973282, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 10
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_2qfhx")
+theme_override_font_sizes/font_size = 13
+text = "test"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="Bloqueo" type="ColorRect" parent="." unique_id=276704968]
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 0.28627452, 0.28627452, 0.3647059)

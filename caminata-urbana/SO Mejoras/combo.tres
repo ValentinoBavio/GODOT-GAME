@@ -1,13 +1,15 @@
 [gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://c1jsrjbwt70u6"]
 
-[ext_resource type="Texture2D" uid="uid://k5ttrc6j8hp2" path="res://arte/Sprites/Postal.png" id="1_lqsro"]
+[ext_resource type="Texture2D" uid="uid://bvgffyjgb1n4f" path="res://arte/Sprites/postalBarracas.jpg" id="1_lqsro"]
 [ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="1_vj21l"]
 
 [resource]
 script = ExtResource("1_vj21l")
-nombre = "Combo extra"
-descripcion = "+30 de combo ahora mismo"
+id = "combo"
+nombre = "Postal de Barracas"
+descripcion = "+30 DE COMBO AHORA MISMO"
+icono = ExtResource("1_lqsro")
 tipo = 3
 valor = 30.0
-icono = ExtResource("1_lqsro")
+permanente = false
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

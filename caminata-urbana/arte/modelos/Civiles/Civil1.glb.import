@@ -43,22 +43,22 @@ _subresources={
 "materials": {
 "Cabeza": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://arte/materiales/Cabeza.tres",
+"use_external/fallback_path": "res://arte/Materiales/Cabeza.tres",
 "use_external/path": "uid://co1ea2lknj52a"
 },
 "Manos": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://arte/materiales/Manos.tres",
+"use_external/fallback_path": "res://arte/Materiales/Manos.tres",
 "use_external/path": "uid://dns1ochykwlx7"
 },
 "Pelo": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://arte/materiales/Pelo.tres",
+"use_external/fallback_path": "res://arte/Materiales/Pelo.tres",
 "use_external/path": "uid://cij150beqaxgf"
 },
 "Torso": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://arte/materiales/Torso.tres",
+"use_external/fallback_path": "res://arte/Materiales/Torso.tres",
 "use_external/path": "uid://dvlup1vryxdcx"
 }
 }

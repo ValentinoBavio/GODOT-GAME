@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 @export var jugador: Jugador
-@export var pool: Array[Mejora] = []
+@export var repetir_permanentes: bool = false   # false = una permanente que ya tenés no vuelve a aparecer
 
 var ofrecidas: Array[Mejora] = []
 var botones: Array[Button] = []
@@ -33,8 +33,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_3: _elegir(2)
 
 func abrir() -> void:
+	var candidatas: Array[Mejora] = Progreso.candidatas(repetir_permanentes)
+	if candidatas.is_empty():
+		return   # no queda nada para ofrecer
+
 	get_tree().paused = true
-	_sortear()
+	_sortear(candidatas)
 
 	contenido.modulate.a = 0.0
 	contenido.show()
@@ -45,9 +49,9 @@ func abrir() -> void:
 	await tween.finished
 	eligiendo = true   # recién ahora se puede elegir, para evitar clicks por accidente
 
-func _sortear() -> void:
-	# Mezclar la pool y quedarse con las primeras 3 (sin repetir)
-	var mezcladas: Array = pool.duplicate()
+func _sortear(candidatas: Array[Mejora]) -> void:
+	# Mezclar las candidatas y quedarse con las primeras 3 (sin repetir)
+	var mezcladas: Array = candidatas.duplicate()
 	mezcladas.shuffle()
 
 	ofrecidas.clear()
@@ -62,8 +66,7 @@ func _sortear() -> void:
 			var etiqueta_desc: Label = botones[i].get_node("Caja/LabelDescripcion")
 
 			icono.texture = m.icono
-			#etiqueta_nombre.text = "[%d]  %s" % [i + 1, m.nombre]
-			etiqueta_nombre.text = m.nombre
+			etiqueta_nombre.text = "[%d]  %s" % [i + 1, m.nombre]
 			etiqueta_desc.text = m.descripcion
 			botones[i].show()
 		else:
@@ -73,7 +76,10 @@ func _elegir(indice: int) -> void:
 	if not eligiendo or indice >= ofrecidas.size():
 		return
 	eligiendo = false
-	jugador.aplicar_mejora(ofrecidas[indice])
+
+	var elegida: Mejora = ofrecidas[indice]
+	Progreso.registrar_eleccion(elegida)   # queda desbloqueada (y guardada si es permanente)
+	jugador.aplicar_mejora(elegida)        # y se aplica en esta partida
 	_cerrar_y_reanudar()
 
 func _cerrar_y_reanudar() -> void:

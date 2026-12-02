@@ -3,6 +3,7 @@ extends CanvasLayer
 enum Estado { INICIO, INVENTARIO, AJUSTES, JUGANDO }
 
 @export var jugador: Jugador
+@export var escena_tarjeta: PackedScene       # tarjeta_inventario.tscn
 @export var velocidad_medidor: float = 0.7   # barridos de 0 a 1 por segundo
 @export var curva_medidor: float = 2.5       # 1 = lineal, más alto = más "ease in"
 
@@ -14,6 +15,7 @@ var valor_medidor: float = 0.0
 @onready var barra: ProgressBar = $PanelPrincipal/BarraPotencia
 @onready var panel_inventario: Control = $PanelInventario
 @onready var panel_ajustes: Control = $PanelAjustes
+@onready var grilla: GridContainer = $PanelInventario/Contenido/Scroll/Grilla
 
 func _ready() -> void:
 	$PanelPrincipal/Botones/BotonInventario.pressed.connect(func(): _cambiar_estado(Estado.INVENTARIO))
@@ -46,3 +48,17 @@ func _cambiar_estado(nuevo: Estado) -> void:
 	panel_inventario.visible = (estado == Estado.INVENTARIO)
 	panel_ajustes.visible = (estado == Estado.AJUSTES)
 	visible = (estado != Estado.JUGANDO)   # al jugar se oculta todo el menú
+
+	if estado == Estado.INVENTARIO:
+		_actualizar_inventario()
+
+# Arma una tarjeta por cada mejora que existe; las no descubiertas quedan bloqueadas
+func _actualizar_inventario() -> void:
+	for hijo in grilla.get_children():
+		grilla.remove_child(hijo)
+		hijo.queue_free()
+
+	for mejora in Progreso.todas():
+		var tarjeta: TarjetaInventario = escena_tarjeta.instantiate()
+		grilla.add_child(tarjeta)
+		tarjeta.mostrar(mejora, Progreso.esta_descubierta(mejora))

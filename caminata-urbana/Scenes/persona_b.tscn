@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bqnhguv0cmm4p"]
+
+[ext_resource type="PackedScene" uid="uid://dqg3hpa87pqby" path="res://Scenes/persona.tscn" id="1_ckm5o"]
+[ext_resource type="PackedScene" uid="uid://bnglni2qogygy" path="res://arte/modelos/Civiles/Civil2.glb" id="2_mdly1"]
+
+[node name="Persona" unique_id=607060393 instance=ExtResource("1_ckm5o")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=92715226]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 1, 0)
+
+[node name="Civil1" parent="." index="2" unique_id=1578027982]
+visible = false
+
+[node name="Civil2" parent="." index="3" unique_id=1478412366 instance=ExtResource("2_mdly1")]

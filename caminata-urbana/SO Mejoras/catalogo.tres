@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatalogoMejoras" format=3 uid="uid://bw7eb8bnc4jky"]
+
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="1_4d4ju"]
+[ext_resource type="Resource" uid="uid://b41wv831wp55h" path="res://SO Mejoras/boost.tres" id="2_0rqqi"]
+[ext_resource type="Script" uid="uid://7etrrhurpv47" path="res://Scripts/catalogo_mejoras.gd" id="2_oeny7"]
+[ext_resource type="Resource" uid="uid://c1jsrjbwt70u6" path="res://SO Mejoras/combo.tres" id="3_6umqp"]
+[ext_resource type="Resource" uid="uid://b1htb7oopj1hw" path="res://SO Mejoras/radio.tres" id="4_c5cgp"]
+[ext_resource type="Resource" uid="uid://c2kag4d3mba5e" path="res://SO Mejoras/vel_maxima.tres" id="5_jcnjl"]
+
+[resource]
+script = ExtResource("2_oeny7")
+mejoras = Array[ExtResource("1_4d4ju")]([ExtResource("2_0rqqi"), ExtResource("3_6umqp"), ExtResource("4_c5cgp"), ExtResource("5_jcnjl")])
+metadata/_custom_type_script = "uid://7etrrhurpv47"

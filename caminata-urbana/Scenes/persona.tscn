@@ -15,6 +15,10 @@ height = 2.4140625
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_5vfxt")
+rigidez_min = 10.0
+rigidez_max = 30.0
+desorden = 1.0
+correccion_rotacion = 180.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1185628125]
 visible = false

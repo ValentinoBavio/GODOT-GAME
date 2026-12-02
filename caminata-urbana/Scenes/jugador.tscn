@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://brilthcyo57j3"]
 
 [ext_resource type="Script" uid="uid://cul17vnrh33h" path="res://Scripts/jugador.gd" id="1_5ydob"]
+[ext_resource type="AudioStream" uid="uid://p7pxda46knwb" path="res://arte/sonidos/Acierto acotado.wav" id="2_tn1hq"]
+[ext_resource type="AudioStream" uid="uid://rlci4gy7fiiy" path="res://arte/sonidos/Fallo.wav" id="3_a0p7g"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1ho7i"]
 
@@ -11,6 +13,10 @@
 [node name="Jugador" type="CharacterBody3D" unique_id=541470590]
 script = ExtResource("1_5ydob")
 friccion = 5.0
+cooldown_fallo = 0.5
+altura_suelo_onda = 1.0
+columnas_grupo = 5
+separacion_grupo = 2.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1896289525]
 mesh = SubResource("CapsuleMesh_1ho7i")
@@ -25,3 +31,9 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaRecoleccion" unique_id=842398443]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 2, 0, 0)
 shape = SubResource("SphereShape3D_3dn38")
+
+[node name="SonidoAcierto" type="AudioStreamPlayer" parent="." unique_id=1206627872]
+stream = ExtResource("2_tn1hq")
+
+[node name="SonidoFallo" type="AudioStreamPlayer" parent="." unique_id=618082579]
+stream = ExtResource("3_a0p7g")

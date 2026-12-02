@@ -5,9 +5,10 @@
 
 [resource]
 script = ExtResource("1_b27v2")
-nombre = "Boost por persona"
-descripcion = "Boost por persona aumentado"
+id = "boost"
+nombre = "Charly García"
+descripcion = "MAYOR BOOST POR PERSONA"
+icono = ExtResource("1_uf6m8")
 tipo = 2
 valor = 0.005
-icono = ExtResource("1_uf6m8")
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"
