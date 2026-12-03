@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvw3cr2ff7hj5"]
+
+[ext_resource type="Texture2D" uid="uid://cao878xuu0mub" path="res://arte/texturas/Madero/Madero_AceraMadero_BaseColor.png" id="1_uc2h2"]
+
+[resource]
+resource_name = "AceraMadero"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_uc2h2")
+roughness = 0.5

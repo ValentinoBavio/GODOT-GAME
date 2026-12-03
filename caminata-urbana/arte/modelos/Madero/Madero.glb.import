@@ -39,7 +39,25 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"AceraMadero": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arte/Materiales/Madero/AceraMadero.tres",
+"use_external/path": "uid://cvw3cr2ff7hj5"
+},
+"AguaMadero": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arte/Materiales/Madero/AguaMadero.tres",
+"use_external/path": "uid://4gdvby4nkuo"
+},
+"Madero": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://arte/Materiales/Madero/Madero.tres",
+"use_external/path": "uid://b26xxhw3wcrt1"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

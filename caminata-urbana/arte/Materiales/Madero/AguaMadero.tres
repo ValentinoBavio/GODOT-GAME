@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://4gdvby4nkuo"]
+
+[ext_resource type="Texture2D" uid="uid://fxqjv4mrr8dl" path="res://arte/texturas/Madero/Madero_AguaMadero_BaseColor.png" id="1_uti77"]
+
+[resource]
+resource_name = "AguaMadero"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_uti77")
+roughness = 0.5

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bcso61i4vooka"]
+
+[ext_resource type="Texture2D" uid="uid://87webdev4ufc" path="res://arte/texturas/ConectorSubte/ConectorSubte_Conector_BaseColor.png" id="1_km3w0"]
+
+[resource]
+resource_name = "Conector"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_km3w0")
+roughness = 0.5
