@@ -21,6 +21,8 @@ var valor_medidor: float = 0.0
 @onready var slider_sfx: HSlider = $PanelAjustes/Contenido/SliderSfx
 @onready var boton_reiniciar: Button = $PanelAjustes/Contenido/BotonReiniciar
 @onready var dialogo_reinicio: ConfirmationDialog = $DialogoReinicio
+@onready var sonido_boton: AudioStreamPlayer = $SonidoBoton
+
 
 func _ready() -> void:
 	$PanelPrincipal/Botones/BotonInventario.pressed.connect(func(): _cambiar_estado(Estado.INVENTARIO))
@@ -47,7 +49,16 @@ func _ready() -> void:
 	dialogo_reinicio.confirmed.connect(_on_reinicio_confirmado)
 
 	_cambiar_estado(Estado.INICIO)
+	
+	# Sonido al presionar botones
+	for boton in find_children("*", "Button", true, false):
+		boton.pressed.connect(_reproducir_sonido_boton)
 
+
+func _reproducir_sonido_boton() -> void:
+	sonido_boton.play()
+	
+	
 func _process(delta: float) -> void:
 	if estado != Estado.INICIO:
 		return

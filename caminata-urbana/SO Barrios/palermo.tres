@@ -8,9 +8,10 @@
 script = ExtResource("2_sxaxj")
 nombre = "PALERMO"
 escena_tramo = ExtResource("1_obfmu")
-personas_iniciales = 9.0
+personas_iniciales = 7.0
+caida_por_tramo = 0.1
 ancho_calle = 22.0
-personas_requeridas = 20
+personas_requeridas = 25
 escenas_obstaculo = Array[PackedScene]([ExtResource("2_rpkkm")])
 obstaculos_iniciales = 5.0
 separacion_obstaculos = 10.0

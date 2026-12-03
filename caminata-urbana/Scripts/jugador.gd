@@ -68,6 +68,9 @@ signal mejora_desbloqueada(mejora: Mejora)       # mejora conseguida por distanc
 @export var velocidad_anim_quieto: float = 0.0       # antes de arrancar (0 = congelado)
 @export var velocidad_anim_por_unidad: float = 0.08  # cuánto se acelera por unidad de velocidad
 
+@onready var sonido_choque: AudioStreamPlayer = get_node_or_null("SonidoChoque")
+
+
 var indicador_area: IndicadorArea
 var velocidad_actual: float = 0.0
 var velocidad_z: float = 0.0
@@ -253,12 +256,9 @@ func sumar_combo(cantidad: int) -> void:
 func fallar() -> void:
 	cooldown_restante = cooldown_fallo
 	velocidad_actual *= factor_freno_fallo
-	if combo > 0 and perder_personas_al_equivocarse:
-		combo = 0
-		combo_roto.emit()
-		for seguidor in seguidores:
-			seguidor.soltar()
-		seguidores.clear()
+
+	if perder_personas_al_equivocarse:
+		perder_personas(5)
 
 # Un único lugar donde se aplican las mejoras
 func aplicar_mejora(mejora: Mejora) -> void:
@@ -326,11 +326,17 @@ func chocar() -> void:
 	velocidad_z = 0.0
 	velocity = Vector3.ZERO
 
+	if sonido_choque != null:
+		sonido_choque.play()
+
 # Chocó con un obstáculo de la calle: pierde velocidad y algunas personas del grupo
 func golpear(factor_velocidad: float, personas_perdidas: int) -> void:
 	velocidad_actual *= factor_velocidad * factor_golpe_extra
 	velocidad_actual = maxf(velocidad_actual - perdida_fija_golpe, 0.0)
 	perder_personas(personas_perdidas)
+
+	if sonido_choque != null:
+		sonido_choque.play()
 
 # Se van las últimas personas que se unieron (las de atrás del grupo)
 func perder_personas(cantidad: int) -> void:

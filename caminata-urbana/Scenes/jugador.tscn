@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://p7pxda46knwb" path="res://arte/sonidos/Acierto acotado.wav" id="2_tn1hq"]
 [ext_resource type="AudioStream" uid="uid://rlci4gy7fiiy" path="res://arte/sonidos/Fallo.wav" id="3_a0p7g"]
 [ext_resource type="Material" uid="uid://dfl6pn8r56ma7" path="res://arte/Materiales/Corso/Corso.tres" id="3_iw3ti"]
+[ext_resource type="AudioStream" uid="uid://c3fw27yjbga7f" path="res://arte/sonidos/punchobstaculo.wav" id="5_n4xcq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e75dk"]
 
@@ -192,6 +193,7 @@ albedo_color = Color(0.9764706, 1, 0.7058824, 1)
 script = ExtResource("1_5ydob")
 friccion = 5.0
 cooldown_fallo = 0.5
+perder_personas_al_equivocarse = false
 altura_suelo_onda = 1.0
 columnas_grupo = 5
 separacion_grupo = 2.0
@@ -248,4 +250,8 @@ bus = &"SFX"
 
 [node name="SonidoFallo" type="AudioStreamPlayer" parent="." unique_id=618082579]
 stream = ExtResource("3_a0p7g")
+bus = &"SFX"
+
+[node name="SonidoChoque" type="AudioStreamPlayer" parent="." unique_id=1200558268]
+stream = ExtResource("5_n4xcq")
 bus = &"SFX"

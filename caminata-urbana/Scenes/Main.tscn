@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://crs164vbo0mgw" path="res://Scenes/enlace.tscn" id="6_fq0cl"]
 [ext_resource type="Resource" uid="uid://clnd6unts6sq4" path="res://SO Barrios/Barracas.tres" id="6_grg3l"]
 [ext_resource type="FontFile" uid="uid://cxdcjay1o5hte" path="res://arte/fonts/Action Comics Black.ttf" id="6_v1gob"]
-[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/palermo.tres" id="7_frkhe"]
+[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/Palermo.tres" id="7_frkhe"]
 [ext_resource type="Script" uid="uid://bc4xhxlqgw3w6" path="res://Scripts/menu_inicio.gd" id="8_50glp"]
 [ext_resource type="AudioStream" uid="uid://ckyd3ht25pi8s" path="res://arte/sonidos/8bit-Combo.wav" id="9_4kpch"]
 [ext_resource type="Script" uid="uid://caq22b6one4gs" path="res://Scripts/pantalla_mejoras.gd" id="10_bmxlf"]
@@ -20,10 +20,12 @@
 [ext_resource type="Resource" uid="uid://c1ox8rqitacbc" path="res://SO Barrios/Madero.tres" id="11_0sclb"]
 [ext_resource type="PackedScene" uid="uid://c1f7o2d0mewef" path="res://Scenes/tarjeta_inventario.tscn" id="16_2w5on"]
 [ext_resource type="FontFile" uid="uid://dabki6h2hftq3" path="res://arte/fonts/Papervibe.otf" id="18_0sclb"]
+[ext_resource type="AudioStream" uid="uid://r3uh32j3yu18" path="res://arte/sonidos/click1.wav" id="20_3tgeq"]
 [ext_resource type="Script" uid="uid://dkji2qtugbkke" path="res://Scripts/musica_adaptativa.gd" id="20_sxkr1"]
+[ext_resource type="AudioStream" uid="uid://dpe51atnr0rrb" path="res://arte/sonidos/sonidocuenta.wav" id="21_jyqft"]
 [ext_resource type="Material" uid="uid://c4lmo4ia732s2" path="res://Scripts/cielo_toon.tres" id="22_hwpts"]
 
-[sub_resource type="Shader" id="Shader_fq0cl"]
+[sub_resource type="Shader" id="Shader_3tgeq"]
 code = "
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_test_disabled, depth_draw_never, blend_mix, fog_disabled, shadows_disabled, ambient_light_disabled;
@@ -203,9 +205,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hwpts"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c4ay3"]
 render_priority = 5
-shader = SubResource("Shader_fq0cl")
+shader = SubResource("Shader_3tgeq")
 shader_parameter/ver_mapa = false
 shader_parameter/ao_radio = 1.251
 shader_parameter/ao_sesgo = 0.03
@@ -229,7 +231,7 @@ shader_parameter/trazo_cortado = 1.0
 shader_parameter/redibujos_por_segundo = 6.729
 shader_parameter/vibracion = 0.7
 
-[sub_resource type="QuadMesh" id="QuadMesh_jyqft"]
+[sub_resource type="QuadMesh" id="QuadMesh_aht7i"]
 size = Vector2(2, 2)
 
 [sub_resource type="Theme" id="Theme_rgh2o"]
@@ -320,7 +322,7 @@ velocidad_inicial_minima = 5.0
 velocidad_inicial_maxima = 10.0
 velocidad_maxima_base = 12.0
 friccion = 3.0
-perder_personas_al_equivocarse = false
+perder_personas_al_equivocarse = true
 intervalo_cobro = 3.0
 aceleracion_lateral = 30.0
 columnas_grupo = 6
@@ -332,7 +334,7 @@ script = ExtResource("2_vy5pj")
 posicion_cerca = Vector3(-1.5, 7.1, 5.6)
 posicion_lejos = Vector3(-20.605, 10, 7)
 fov_cerca = 59.485
-fov_lejos = 60.315
+fov_lejos = 70.0
 desplazamiento_cobro = Vector3(-15.68, 7.92, 0)
 fov_cobro = 7.035
 fov_por_persona = 1.0
@@ -340,12 +342,12 @@ fov_golpe_fallo = -2.0
 temblor_por_persona = 0.02
 
 [node name="CrosshatchEntorno" type="MeshInstance3D" parent="Jugador/Camera3D" unique_id=1979179809]
-material_override = SubResource("ShaderMaterial_hwpts")
+material_override = SubResource("ShaderMaterial_c4ay3")
 cast_shadow = 0
 extra_cull_margin = 16384.0
 custom_aabb = AABB(-100000, -100000, -100000, 200000, 200000, 200000)
 gi_mode = 0
-mesh = SubResource("QuadMesh_jyqft")
+mesh = SubResource("QuadMesh_aht7i")
 script = ExtResource("3_fq0cl")
 radio = 1.251
 fuerza_en_sombras = 0.213
@@ -561,8 +563,7 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jyqft")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3tgeq")
-text = "Inventario
-"
+text = "MEJORAS"
 
 [node name="BotonAjustes" type="Button" parent="MenuInicio/PanelPrincipal/Botones" unique_id=601347691]
 custom_minimum_size = Vector2(100, 100)
@@ -716,6 +717,10 @@ text = "Volver
 [node name="DialogoReinicio" type="ConfirmationDialog" parent="MenuInicio" unique_id=65534336]
 oversampling_override = 1.0
 position = Vector2i(0, 36)
+
+[node name="SonidoBoton" type="AudioStreamPlayer" parent="MenuInicio" unique_id=545468651]
+stream = ExtResource("20_3tgeq")
+bus = &"SFX"
 
 [node name="PantallaMejoras" type="CanvasLayer" parent="." unique_id=1663798524 node_paths=PackedStringArray("jugador")]
 process_mode = 3
@@ -982,6 +987,14 @@ theme_override_font_sizes/font_size = 52
 text = "3....2...1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SonidoCuenta" type="AudioStreamPlayer" parent="PantallaMejoras" unique_id=1829945924]
+stream = ExtResource("21_jyqft")
+bus = &"SFX"
+
+[node name="SonidoBoton" type="AudioStreamPlayer" parent="PantallaMejoras" unique_id=1981989786]
+stream = ExtResource("20_3tgeq")
+bus = &"SFX"
 
 [node name="Musica" type="Node" parent="." unique_id=1992090446]
 script = ExtResource("20_sxkr1")

@@ -12,17 +12,31 @@ var eligiendo: bool = false
 @onready var slot_1: Button = $Contenido/Slots/Slot1
 @onready var slot_2: Button = $Contenido/Slots/Slot2
 @onready var slot_3: Button = $Contenido/Slots/Slot3
+@onready var sonido_cuenta: AudioStreamPlayer = $SonidoCuenta
+@onready var sonido_boton: AudioStreamPlayer = $SonidoBoton
+
 
 func _ready() -> void:
 	hide()
 	label_cuenta.hide()
 	botones = [slot_1, slot_2, slot_3]
+	for boton in botones:
+		boton.pressed.connect(_reproducir_sonido_boton)
 
 	# bind(i) le agrega el número de slot a la función cuando se aprieta el botón
 	for i in botones.size():
 		botones[i].pressed.connect(_elegir.bind(i))
 
 	jugador.dorada_recolectada.connect(abrir)
+	
+
+
+func _reproducir_sonido_boton() -> void:
+	sonido_boton.play()
+	
+	
+	
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	# También se puede elegir con las teclas 1, 2 y 3
@@ -102,21 +116,28 @@ func _elegir(indice: int) -> void:
 
 func _cerrar_y_reanudar() -> void:
 	# 1. La pantalla se desvanece
-	var tween: Tween = create_tween()
-	tween.tween_property(contenido, "modulate:a", 0.0, 0.4)
+	var tween = create_tween()
+	tween.tween_property(contenido, "modulate:a", 0.0, 0.3)
 	await tween.finished
 	contenido.hide()
 
 	# 2. Cuenta atrás 3, 2, 1
 	label_cuenta.show()
+
 	for n in [3, 2, 1]:
 		label_cuenta.text = str(n)
 		label_cuenta.pivot_offset = label_cuenta.size / 2.0
 		label_cuenta.scale = Vector2(1.6, 1.6)
-		create_tween().tween_property(label_cuenta, "scale", Vector2.ONE, 0.4)
-		await get_tree().create_timer(1.0).timeout
 
-	# 3. El juego sigue por donde estaba
+		if sonido_cuenta != null:
+			sonido_cuenta.play()
+
+		var animacion = create_tween()
+		animacion.tween_property(label_cuenta, "scale", Vector2.ONE, 0.2)
+
+		await get_tree().create_timer(0.5).timeout
+
+	# 3. Reanudar
 	label_cuenta.hide()
 	hide()
 	get_tree().paused = false

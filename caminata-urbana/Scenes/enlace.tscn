@@ -41,3 +41,21 @@ font_size = 1000
 
 [node name="ConectorSubte" parent="." unique_id=198805955 instance=ExtResource("4_s7vli")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, 0)
+
+[node name="ConectorSubte2" parent="." unique_id=1088918597 instance=ExtResource("4_s7vli")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, -36.040203)
+
+[node name="ConectorSubte3" parent="." unique_id=398393138 instance=ExtResource("4_s7vli")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, 36.093044)
+
+[node name="ConectorSubte4" parent="." unique_id=1187828889 instance=ExtResource("4_s7vli")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, 72.39217)
+
+[node name="ConectorSubte5" parent="." unique_id=500137800 instance=ExtResource("4_s7vli")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, -71.966194)
+
+[node name="ConectorSubte6" parent="." unique_id=1056674537 instance=ExtResource("4_s7vli")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, -71.966194)
+
+[node name="ConectorSubte7" parent="." unique_id=1717207823 instance=ExtResource("4_s7vli")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, -71.966194)

@@ -8,8 +8,9 @@
 script = ExtResource("3_8n3xh")
 nombre = "MADERO"
 escena_tramo = ExtResource("1_jji1k")
-caida_por_tramo = 0.1
+personas_iniciales = 10.0
+caida_por_tramo = 0.2
 ancho_calle = 3.0
-personas_requeridas = 12
+personas_requeridas = 20
 escenas_obstaculo = Array[PackedScene]([ExtResource("2_81e46")])
 metadata/_custom_type_script = "uid://cuidu6fuaw47l"
