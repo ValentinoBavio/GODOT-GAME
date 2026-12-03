@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://crs164vbo0mgw" path="res://Scenes/enlace.tscn" id="6_fq0cl"]
 [ext_resource type="Resource" uid="uid://clnd6unts6sq4" path="res://SO Barrios/Barracas.tres" id="6_grg3l"]
 [ext_resource type="FontFile" uid="uid://cxdcjay1o5hte" path="res://arte/fonts/Action Comics Black.ttf" id="6_v1gob"]
-[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/Palermo.tres" id="7_frkhe"]
+[ext_resource type="Resource" uid="uid://cit4dhieby7io" path="res://SO Barrios/palermo.tres" id="7_frkhe"]
 [ext_resource type="Script" uid="uid://bc4xhxlqgw3w6" path="res://Scripts/menu_inicio.gd" id="8_50glp"]
 [ext_resource type="AudioStream" uid="uid://ckyd3ht25pi8s" path="res://arte/sonidos/8bit-Combo.wav" id="9_4kpch"]
 [ext_resource type="Script" uid="uid://caq22b6one4gs" path="res://Scripts/pantalla_mejoras.gd" id="10_bmxlf"]
@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://dkji2qtugbkke" path="res://Scripts/musica_adaptativa.gd" id="20_sxkr1"]
 [ext_resource type="AudioStream" uid="uid://dpe51atnr0rrb" path="res://arte/sonidos/sonidocuenta.wav" id="21_jyqft"]
 [ext_resource type="Material" uid="uid://c4lmo4ia732s2" path="res://Scripts/cielo_toon.tres" id="22_hwpts"]
+[ext_resource type="Script" uid="uid://y01edlig7naj" path="res://Scripts/pantalla_inicio.gd" id="25_c4ay3"]
 
 [sub_resource type="Shader" id="Shader_3tgeq"]
 code = "
@@ -318,8 +319,8 @@ glow_intensity = 0.0
 
 [node name="Jugador" parent="." unique_id=541470590 instance=ExtResource("1_r150o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -0.251)
-velocidad_inicial_minima = 5.0
-velocidad_inicial_maxima = 10.0
+velocidad_inicial_minima = 10.0
+velocidad_inicial_maxima = 15.0
 velocidad_maxima_base = 12.0
 friccion = 3.0
 perder_personas_al_equivocarse = true
@@ -1001,3 +1002,6 @@ script = ExtResource("20_sxkr1")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=645610978]
 environment = SubResource("Environment_fq0cl")
+
+[node name="PantallaInicio" type="CanvasLayer" parent="." unique_id=1774302856]
+script = ExtResource("25_c4ay3")
