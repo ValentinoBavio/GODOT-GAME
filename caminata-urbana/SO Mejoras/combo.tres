@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_vj21l")
 id = "combo"
-nombre = "Postal de Barracas"
+nombre = "POSTAL DE BARRACAS"
 descripcion = "+30 DE COMBO (solo dura 1 run)"
 icono = ExtResource("1_lqsro")
 tipo = 3

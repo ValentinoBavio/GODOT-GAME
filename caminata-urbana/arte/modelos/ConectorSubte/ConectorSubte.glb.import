@@ -43,7 +43,7 @@ _subresources={
 "materials": {
 "Conector": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://arte/materiales/ConectorSubte/Conector.tres",
+"use_external/fallback_path": "res://arte/Materiales/ConectorSubte/Conector.tres",
 "use_external/path": "uid://bcso61i4vooka"
 }
 }

@@ -85,7 +85,7 @@ func _cambiar_estado(nuevo: Estado) -> void:
 
 func _actualizar_record() -> void:
 	if label_record != null:
-		label_record.text = "RÉCORD: %d m" % Progreso.record_metros
+		label_record.text = "RÉCORD: %d km" % Progreso.record_metros
 
 # Arma una tarjeta por cada mejora que existe; las no descubiertas quedan bloqueadas
 func _actualizar_inventario() -> void:

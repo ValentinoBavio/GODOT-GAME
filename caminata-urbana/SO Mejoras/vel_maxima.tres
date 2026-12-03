@@ -6,8 +6,9 @@
 [resource]
 script = ExtResource("1_68pg0")
 id = "vel_maxima"
-nombre = "Abasto"
+nombre = "ABASTO"
 descripcion = "+8KM/H DE VELOCIDAD MAXIMA"
 icono = ExtResource("1_pkt6k")
 valor = 8.0
+rareza = 1
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_skmj6")
 id = "radio"
-nombre = "Café Tortoni"
+nombre = "CAFE TORTONI"
 descripcion = "MAYOR RADIO DE RECOLECCION"
 icono = ExtResource("1_go4dq")
 tipo = 1

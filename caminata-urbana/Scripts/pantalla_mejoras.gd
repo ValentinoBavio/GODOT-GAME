@@ -60,7 +60,7 @@ func _sortear(candidatas: Array[Mejora]) -> void:
 			var etiqueta_desc: Label = botones[i].get_node("Caja/LabelDescripcion")
 
 			icono.texture = m.icono
-			etiqueta_nombre.text = "[%d]  %s\n%s" % [i + 1, m.nombre, m.nombre_rareza()]
+			etiqueta_nombre.text = "%s\n\n%s" % [m.nombre, m.nombre_rareza()]
 			etiqueta_nombre.add_theme_color_override("font_color", m.color_rareza())
 			etiqueta_desc.text = m.descripcion
 			_aplicar_estilo_rareza(botones[i], m.color_rareza())
@@ -69,15 +69,21 @@ func _sortear(candidatas: Array[Mejora]) -> void:
 			botones[i].hide()
 
 # Borde del color de la rareza
+# Borde del color de la rareza
 func _aplicar_estilo_rareza(boton: Button, color: Color) -> void:
 	var normal: StyleBoxFlat = StyleBoxFlat.new()
-	normal.bg_color = Color(0.08, 0.08, 0.10, 0.95)
+	normal.bg_color = Color(0.16, 0.16, 0.20, 0.95)
 	normal.border_color = color
-	normal.set_border_width_all(4)
-	normal.set_corner_radius_all(10)
+
+	normal.border_width_left = 1
+	normal.border_width_right = 1
+	normal.border_width_top = 1
+	normal.border_width_bottom = 10
+
+	normal.set_corner_radius_all(50)
 
 	var resaltado: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
-	resaltado.bg_color = Color(0.16, 0.16, 0.20, 0.95)
+	resaltado.bg_color = Color(0.16, 0.66, 0.0, 0.45)
 
 	boton.add_theme_stylebox_override("normal", normal)
 	boton.add_theme_stylebox_override("hover", resaltado)

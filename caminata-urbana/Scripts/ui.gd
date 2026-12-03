@@ -53,7 +53,7 @@ func _on_mejora_desbloqueada(mejora: Mejora) -> void:
 	if label_desbloqueo == null:
 		return
 
-	label_desbloqueo.text = "¡Desbloqueaste %s!" % mejora.nombre
+	label_desbloqueo.text = "¡DESBLOQUEASTE!   -%s-" % mejora.nombre
 	label_desbloqueo.add_theme_color_override("font_color", mejora.color_rareza())
 	label_desbloqueo.modulate.a = 0.0
 	label_desbloqueo.show()
@@ -97,7 +97,7 @@ func _on_zona_cambiada(zona: Zona) -> void:
 	if not jugador.jugando:
 		return   # en el menú no se muestra nada
 
-	label_zona.text = "Entrando a %s" % zona.nombre
+	label_zona.text = "ENTRANDO A %s" % zona.nombre
 	label_zona.modulate.a = 0.0
 	label_zona.show()
 	tiempo_zona = 0.0
@@ -131,7 +131,7 @@ func _pulso() -> void:
 	create_tween().tween_property(label_combo, "scale", Vector2.ONE, 0.15)
 
 func _on_derrota() -> void:
-	label_derrota.text = "¡Perdiste!\nLlegaste a %d m" % int(jugador.global_position.x)
+	label_derrota.text = "¡Aún te queda mucho por explorar!\nRecorriste %d km" % int(jugador.global_position.x)
 	pantalla_derrota.show()
 
 func _on_reintentar_pressed() -> void:

@@ -28,11 +28,11 @@ func color_rareza() -> Color:
 func nombre_rareza() -> String:
 	match rareza:
 		Rareza.EPICO:
-			return "Épico"
+			return "ÉPICO"
 		Rareza.LEGENDARIO:
-			return "Legendario"
+			return "LEGENDARIO"
 		_:
-			return "Especial"
+			return "ESPECIAL"
 
 # Cómo se consigue (se muestra en las tarjetas bloqueadas del inventario)
 func texto_desbloqueo() -> String:

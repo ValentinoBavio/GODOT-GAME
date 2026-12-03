@@ -11,4 +11,5 @@ descripcion = "MAYOR BOOST POR PERSONA"
 icono = ExtResource("1_uf6m8")
 tipo = 2
 valor = 0.005
+rareza = 2
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

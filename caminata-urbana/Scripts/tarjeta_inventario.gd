@@ -21,8 +21,13 @@ func mostrar(mejora: Mejora, desbloqueada: bool) -> void:
 
 	# Borde del color de la rareza
 	var estilo: StyleBoxFlat = StyleBoxFlat.new()
-	estilo.bg_color = Color(0.08, 0.08, 0.10, 0.95)
+	estilo.bg_color = Color(0.0, 0.0, 0., 0.)
 	estilo.border_color = color
-	estilo.set_border_width_all(4)
-	estilo.set_corner_radius_all(10)
+	estilo.border_width_left = 2
+	estilo.border_width_right = 2
+	estilo.border_width_top = 2
+	estilo.border_width_bottom = 10
+
+	estilo.set_corner_radius_all(50)	
+	
 	add_theme_stylebox_override("panel", estilo)

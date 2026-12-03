@@ -25,18 +25,6 @@
 [sub_resource type="FontVariation" id="FontVariation_jw32o"]
 base_font = ExtResource("5_pbw6q")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vy5pj"]
-bg_color = Color(0.6, 0.6, 0.6, 0.27450982)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grg3l"]
-bg_color = Color(0.892239, 0.40183717, 0.1729801, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(0.62150794, 0.23339847, 0.18724144, 1)
-border_blend = true
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwpts"]
 bg_color = Color(0, 0, 0, 0.47058824)
 border_width_left = 1
@@ -44,10 +32,10 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 10
 border_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
-corner_radius_bottom_right = 100
-corner_radius_bottom_left = 100
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
 corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyqft"]
@@ -76,6 +64,18 @@ expand_margin_left = 6.0
 expand_margin_top = 6.0
 expand_margin_right = 6.0
 expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vy5pj"]
+bg_color = Color(0.6, 0.6, 0.6, 0.27450982)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grg3l"]
+bg_color = Color(0.892239, 0.40183717, 0.1729801, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.62150794, 0.23339847, 0.18724144, 1)
+border_blend = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sclb"]
 bg_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
@@ -118,10 +118,11 @@ jugador = NodePath("../Jugador")
 escenas_persona = Array[PackedScene]([ExtResource("4_pbw6q")])
 escena_dorada = ExtResource("5_2w5on")
 escena_enlace = ExtResource("6_fq0cl")
-cada_cuantas_dorada = 150
+cada_cuantas_dorada = 3
 zonas = Array[ExtResource("5_4kpch")]([ExtResource("6_grg3l"), ExtResource("11_0sclb"), ExtResource("7_frkhe")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2055104696 node_paths=PackedStringArray("jugador", "generador")]
+visible = false
 script = ExtResource("5_jw32o")
 jugador = NodePath("../Jugador")
 tono_maximo = 4.0
@@ -137,14 +138,14 @@ theme_override_constants/separation = 32
 [node name="LabelVelocidad" type="Label" parent="UI/HUD" unique_id=566455868]
 layout_mode = 2
 theme = SubResource("Theme_rgh2o")
-theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_colors/font_color = Color(0.99999994, 0.8600607, 0.13892734, 1)
 theme_override_fonts/font = SubResource("FontVariation_jw32o")
 theme_override_font_sizes/font_size = 40
 text = "0 KM/H"
 
 [node name="LabelCombo" type="Label" parent="UI/HUD" unique_id=851210198]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 1, 0.7254902, 1)
+theme_override_colors/font_color = Color(0.7294118, 0.64705884, 1, 1)
 theme_override_fonts/font = ExtResource("6_v1gob")
 theme_override_font_sizes/font_size = 30
 text = "COMBO "
@@ -164,9 +165,23 @@ grow_vertical = 2
 
 [node name="LabelDerrota" type="Label" parent="UI/PantallaDerrota" unique_id=1028764971]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 100
+text = "test"
+horizontal_alignment = 1
 
 [node name="BotonReintentar" type="Button" parent="UI/PantallaDerrota" unique_id=1732325755]
+custom_minimum_size = Vector2(100, 69)
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jyqft")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3tgeq")
 text = "Reintenar
 "
 
@@ -184,6 +199,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 23.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
 theme_override_fonts/font = ExtResource("6_v1gob")
 theme_override_font_sizes/font_size = 30
 text = "ENTRANDO A TEST"
@@ -195,22 +211,23 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -76.0
+offset_top = -418.0
 offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset = Vector2(-140, -80)
-theme_override_fonts/font = ExtResource("5_pbw6q")
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 20
+text = "TEST -"
 horizontal_alignment = 1
 
 [node name="MenuInicio" type="CanvasLayer" parent="." unique_id=261114749 node_paths=PackedStringArray("jugador")]
 visible = false
 script = ExtResource("8_50glp")
+jugador = NodePath("../Jugador")
 escena_tarjeta = ExtResource("16_2w5on")
 velocidad_medidor = 1.0
 curva_medidor = 3.0
-jugador = NodePath("../Jugador")
 
 [node name="PanelPrincipal" type="VBoxContainer" parent="MenuInicio" unique_id=446792798]
 anchors_preset = 5
@@ -440,9 +457,7 @@ position = Vector2i(0, 36)
 [node name="PantallaMejoras" type="CanvasLayer" parent="." unique_id=1663798524 node_paths=PackedStringArray("jugador")]
 process_mode = 3
 layer = 10
-visible = false
 script = ExtResource("10_bmxlf")
-repetir_permanentes = null
 jugador = NodePath("../Jugador")
 
 [node name="Contenido" type="Control" parent="PantallaMejoras" unique_id=1440571279]
@@ -466,9 +481,12 @@ color = Color(0, 0, 0, 0.3137255)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 100.0
-offset_bottom = 123.0
+offset_top = 44.0
+offset_bottom = 103.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 40
 text = "¡Elegi una mejora!"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -489,9 +507,10 @@ grow_vertical = 2
 theme_override_constants/separation = 30
 
 [node name="Slot1" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=973721801]
-custom_minimum_size = Vector2(200, 300)
+custom_minimum_size = Vector2(300, 400)
 layout_mode = 2
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
 
 [node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot1" unique_id=1912855752]
 layout_mode = 1
@@ -503,17 +522,41 @@ grow_vertical = 2
 pivot_offset = Vector2(100, 10)
 mouse_filter = 2
 
-[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=645775056]
-custom_minimum_size = Vector2(100, 200)
+[node name="LABEL VACIA PARA FACJHA" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=623166495]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=645775056]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="LABEL VACIA PARA FACJHA2" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=1728154499]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=1002353390]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
 text = "TEST NOMBRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LABEL VACIA PARA FACJHA3" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot1/Caja" unique_id=2086082559]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -521,17 +564,22 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 60)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
 text = "testestestestestestestestestestestestestestes"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Slot2" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=978871682]
-custom_minimum_size = Vector2(200, 300)
+[node name="Slot2" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=715316103]
+custom_minimum_size = Vector2(300, 400)
 layout_mode = 2
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
 
-[node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot2" unique_id=1597498143]
+[node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot2" unique_id=12632564]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -541,35 +589,64 @@ grow_vertical = 2
 pivot_offset = Vector2(100, 10)
 mouse_filter = 2
 
-[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=328833795]
-custom_minimum_size = Vector2(100, 200)
+[node name="LABEL VACIA PARA FACJHA" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=2136700297]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=1323103045]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=1570905826]
+[node name="LABEL VACIA PARA FACJHA2" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=474105194]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=404962830]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
 text = "TEST NOMBRE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LabelDescripcion" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=1795404520]
+[node name="LABEL VACIA PARA FACJHA3" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=1578147764]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelDescripcion" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot2/Caja" unique_id=739864428]
 custom_minimum_size = Vector2(0, 60)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
 text = "testestestestestestestestestestestestestestes"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Slot3" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=282409218]
-custom_minimum_size = Vector2(200, 300)
+[node name="Slot3" type="Button" parent="PantallaMejoras/Contenido/Slots" unique_id=849540875]
+custom_minimum_size = Vector2(300, 400)
 layout_mode = 2
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
 
-[node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot3" unique_id=423249003]
+[node name="Caja" type="VBoxContainer" parent="PantallaMejoras/Contenido/Slots/Slot3" unique_id=1346343323]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -579,24 +656,52 @@ grow_vertical = 2
 pivot_offset = Vector2(100, 10)
 mouse_filter = 2
 
-[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=2023015705]
-custom_minimum_size = Vector2(100, 200)
+[node name="LABEL VACIA PARA FACJHA" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=785651124]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icono" type="TextureRect" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=2020913444]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=2001277177]
+[node name="LABEL VACIA PARA FACJHA2" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=444592880]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelNombre" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=200360944]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
 text = "TEST NOMBRE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LabelDescripcion" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=821892629]
+[node name="LABEL VACIA PARA FACJHA3" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=1813956366]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelDescripcion" type="Label" parent="PantallaMejoras/Contenido/Slots/Slot3/Caja" unique_id=1579722406]
 custom_minimum_size = Vector2(0, 60)
 custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
 text = "testestestestestestestestestestestestestestes"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -608,6 +713,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 0.24705882, 1)
+theme_override_fonts/font = ExtResource("5_pbw6q")
 theme_override_font_sizes/font_size = 52
 text = "3....2...1"
 horizontal_alignment = 1
