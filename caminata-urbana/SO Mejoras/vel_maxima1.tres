@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://c2kag4d3mba5e"]
+
+[ext_resource type="Texture2D" uid="uid://djbbfa7cml077" path="res://arte/Sprites/images.jpg" id="1_kgqab"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_ylbqt"]
+
+[resource]
+script = ExtResource("2_ylbqt")
+id = "vel_maxima1"
+nombre = "ABASTO"
+descripcion = "+1KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_kgqab")
+desbloqueo = 1
+metros_requeridos = 10
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

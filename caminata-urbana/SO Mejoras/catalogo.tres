@@ -5,10 +5,13 @@
 [ext_resource type="Script" uid="uid://7etrrhurpv47" path="res://Scripts/catalogo_mejoras.gd" id="2_oeny7"]
 [ext_resource type="Resource" uid="uid://c1jsrjbwt70u6" path="res://SO Mejoras/combo.tres" id="3_6umqp"]
 [ext_resource type="Resource" uid="uid://b1htb7oopj1hw" path="res://SO Mejoras/radio.tres" id="4_c5cgp"]
-[ext_resource type="Resource" uid="uid://c2kag4d3mba5e" path="res://SO Mejoras/vel_maxima.tres" id="5_jcnjl"]
-[ext_resource type="Resource" uid="uid://g18bljlgljmk" path="res://SO Mejoras/vel_maximasdaa.tres" id="6_6umqp"]
+[ext_resource type="Resource" uid="uid://c2kag4d3mba5e" path="res://SO Mejoras/vel_maxima1.tres" id="5_gyi26"]
+[ext_resource type="Resource" uid="uid://buguhd35flxe4" path="res://SO Mejoras/vel_maxima2.tres" id="6_e4xkd"]
+[ext_resource type="Resource" uid="uid://boesevbd8pyqa" path="res://SO Mejoras/vel_maxima3.tres" id="7_hgr6x"]
+[ext_resource type="Resource" uid="uid://birq3hrpyexpg" path="res://SO Mejoras/vel_maxima4.tres" id="8_1feni"]
+[ext_resource type="Resource" uid="uid://bgpvrgld6b808" path="res://SO Mejoras/vel_maxima5.tres" id="9_p4pvu"]
 
 [resource]
 script = ExtResource("2_oeny7")
-mejoras = Array[ExtResource("1_4d4ju")]([ExtResource("2_0rqqi"), ExtResource("3_6umqp"), ExtResource("4_c5cgp"), ExtResource("5_jcnjl"), ExtResource("6_6umqp")])
+mejoras = Array[ExtResource("1_4d4ju")]([ExtResource("2_0rqqi"), ExtResource("3_6umqp"), ExtResource("4_c5cgp"), ExtResource("5_gyi26"), ExtResource("6_e4xkd"), ExtResource("7_hgr6x"), ExtResource("8_1feni"), ExtResource("9_p4pvu")])
 metadata/_custom_type_script = "uid://7etrrhurpv47"

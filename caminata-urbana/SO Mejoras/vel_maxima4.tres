@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://birq3hrpyexpg"]
+
+[ext_resource type="Texture2D" uid="uid://cl5cwpx80sb6q" path="res://arte/Sprites/lugares/MuseoAutomovil.jpg" id="1_4rrri"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_kcfke"]
+
+[resource]
+script = ExtResource("2_kcfke")
+id = "vel_maxima4"
+nombre = "MUSEO AUTOMOVIL"
+descripcion = "+1 KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_4rrri")
+desbloqueo = 1
+metros_requeridos = 50
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

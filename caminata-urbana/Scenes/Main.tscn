@@ -93,8 +93,12 @@ shadow_color = Color(0, 0, 0, 1)
 [node name="Main" type="Node3D" unique_id=1672154823]
 
 [node name="Jugador" parent="." unique_id=541470590 instance=ExtResource("1_r150o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -0.251)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -0.251)
+velocidad_inicial_minima = 5.0
+velocidad_inicial_maxima = 10.0
+velocidad_maxima_base = 12.0
 friccion = 3.0
+aceleracion_lateral = 30.0
 columnas_grupo = 6
 separacion_grupo = 1.3
 
@@ -120,6 +124,7 @@ escena_dorada = ExtResource("5_2w5on")
 escena_enlace = ExtResource("6_fq0cl")
 cada_cuantas_dorada = 150
 zonas = Array[ExtResource("5_4kpch")]([ExtResource("6_grg3l"), ExtResource("11_0sclb"), ExtResource("7_frkhe")])
+distancia_zona = 1500.0
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2055104696 node_paths=PackedStringArray("jugador", "generador")]
 script = ExtResource("5_jw32o")

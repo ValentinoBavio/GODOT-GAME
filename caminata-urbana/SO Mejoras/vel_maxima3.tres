@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://boesevbd8pyqa"]
+
+[ext_resource type="Texture2D" uid="uid://v3gx33lbmkor" path="res://arte/Sprites/lugares/tranviaHistoricoBA.jpg" id="1_40yf1"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_y7usn"]
+
+[resource]
+script = ExtResource("2_y7usn")
+id = "vel_maxima3"
+nombre = "TRANVIA HISTORICO"
+descripcion = "+1 KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_40yf1")
+desbloqueo = 1
+metros_requeridos = 35
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

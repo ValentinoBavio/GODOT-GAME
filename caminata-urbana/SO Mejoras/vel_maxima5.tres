@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://bgpvrgld6b808"]
+
+[ext_resource type="Texture2D" uid="uid://b8ygyanyn6xy0" path="res://arte/Sprites/lugares/Torre_Monumental.jpg" id="1_1y28p"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_3jj0y"]
+
+[resource]
+script = ExtResource("2_3jj0y")
+id = "vel_maxima5"
+nombre = "TORRE MONUMENTAL"
+descripcion = "+2KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_1y28p")
+valor = 2.0
+desbloqueo = 1
+metros_requeridos = 80
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

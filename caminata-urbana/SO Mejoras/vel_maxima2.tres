@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://buguhd35flxe4"]
+
+[ext_resource type="Texture2D" uid="uid://5awfpyvbg5cp" path="res://arte/Sprites/lugares/murga.jpg" id="1_2c6ga"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_ih8v2"]
+
+[resource]
+script = ExtResource("2_ih8v2")
+id = "vel_maxima2"
+nombre = "MURGA"
+descripcion = "+1.5KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_2c6ga")
+valor = 1.5
+desbloqueo = 1
+metros_requeridos = 20
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

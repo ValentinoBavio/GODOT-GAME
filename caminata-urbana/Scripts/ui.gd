@@ -53,7 +53,7 @@ func _on_mejora_desbloqueada(mejora: Mejora) -> void:
 	if label_desbloqueo == null:
 		return
 
-	label_desbloqueo.text = "¡DESBLOQUEASTE!   -%s-" % mejora.nombre
+	label_desbloqueo.text = "DESBLOQUEASTE!   -%s-" % mejora.nombre
 	label_desbloqueo.add_theme_color_override("font_color", mejora.color_rareza())
 	label_desbloqueo.modulate.a = 0.0
 	label_desbloqueo.show()
