@@ -34,6 +34,8 @@ shape = SubResource("SphereShape3D_3dn38")
 
 [node name="SonidoAcierto" type="AudioStreamPlayer" parent="." unique_id=1206627872]
 stream = ExtResource("2_tn1hq")
+bus = &"SFX"
 
 [node name="SonidoFallo" type="AudioStreamPlayer" parent="." unique_id=618082579]
 stream = ExtResource("3_a0p7g")
+bus = &"SFX"

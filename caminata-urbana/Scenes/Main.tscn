@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://dqg3hpa87pqby" path="res://Scenes/persona.tscn" id="4_pbw6q"]
 [ext_resource type="PackedScene" uid="uid://d2ejqph6nj1tv" path="res://Scenes/persona_dorada.tscn" id="5_2w5on"]
 [ext_resource type="Script" uid="uid://cuidu6fuaw47l" path="res://Scripts/zona.gd" id="5_4kpch"]
-[ext_resource type="PackedScene" uid="uid://bqnhguv0cmm4p" path="res://Scenes/persona_b.tscn" id="5_346fj"]
 [ext_resource type="Script" uid="uid://e17ei04euj81" path="res://Scripts/ui.gd" id="5_jw32o"]
 [ext_resource type="FontFile" uid="uid://1ich0okrlbmi" path="res://arte/fonts/Action Comics.ttf" id="5_pbw6q"]
 [ext_resource type="PackedScene" uid="uid://crs164vbo0mgw" path="res://Scenes/enlace.tscn" id="6_fq0cl"]
@@ -62,7 +61,7 @@ transform = Transform3D(1, 0, 0, 0, 0.60483766, 0.7963488, 0, -0.7963488, 0.6048
 [node name="GeneradorNiveles" type="Node3D" parent="." unique_id=1572891530 node_paths=PackedStringArray("jugador")]
 script = ExtResource("2_idj7w")
 jugador = NodePath("../Jugador")
-escenas_persona = Array[PackedScene]([ExtResource("4_pbw6q"), ExtResource("5_346fj")])
+escenas_persona = Array[PackedScene]([ExtResource("4_pbw6q")])
 escena_dorada = ExtResource("5_2w5on")
 escena_enlace = ExtResource("6_fq0cl")
 cada_cuantas_dorada = 150
@@ -117,9 +116,11 @@ text = "Reintenar
 
 [node name="SonidoCombo" type="AudioStreamPlayer" parent="UI" unique_id=2079517612]
 stream = ExtResource("9_4kpch")
+bus = &"SFX"
 
 [node name="SonidoComboRoto" type="AudioStreamPlayer" parent="UI" unique_id=1625239953]
 stream = ExtResource("10_grg3l")
+bus = &"SFX"
 
 [node name="LabelZona" type="Label" parent="UI" unique_id=33098807]
 custom_minimum_size = Vector2(0, 500)
@@ -133,12 +134,26 @@ text = "ENTRANDO A TEST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="LabelDesbloqueo" type="Label" parent="UI" unique_id=1361380153]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -76.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(-140, -80)
+theme_override_fonts/font = ExtResource("5_pbw6q")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
 [node name="MenuInicio" type="CanvasLayer" parent="." unique_id=261114749 node_paths=PackedStringArray("jugador")]
 script = ExtResource("8_50glp")
-jugador = NodePath("../Jugador")
 escena_tarjeta = ExtResource("16_2w5on")
 velocidad_medidor = 1.0
 curva_medidor = 3.0
+jugador = NodePath("../Jugador")
 
 [node name="PanelPrincipal" type="VBoxContainer" parent="MenuInicio" unique_id=446792798]
 anchors_preset = 5
@@ -152,7 +167,12 @@ grow_horizontal = 2
 [node name="LabelTitulo" type="Label" parent="MenuInicio/PanelPrincipal" unique_id=663359925]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "CAMINATA URBANA"
+text = "CORSO"
+
+[node name="LabelRecord" type="Label" parent="MenuInicio/PanelPrincipal" unique_id=1465722263]
+layout_mode = 2
+text = "record: 10000 metros"
+horizontal_alignment = 1
 
 [node name="BarraPotencia" type="ProgressBar" parent="MenuInicio/PanelPrincipal" unique_id=24919808]
 custom_minimum_size = Vector2(400, 40)
@@ -234,16 +254,45 @@ layout_mode = 2
 text = "Ajustes (próximamente)"
 horizontal_alignment = 1
 
+[node name="LabelMusica" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=122609577]
+layout_mode = 2
+text = "musica"
+horizontal_alignment = 1
+
+[node name="SliderMusica" type="HSlider" parent="MenuInicio/PanelAjustes/Contenido" unique_id=731008340]
+custom_minimum_size = Vector2(320, 28)
+layout_mode = 2
+focus_mode = 0
+
+[node name="LabelSfx" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=2128480411]
+layout_mode = 2
+text = "Efectos"
+horizontal_alignment = 1
+
+[node name="SliderSfx" type="HSlider" parent="MenuInicio/PanelAjustes/Contenido" unique_id=1782138279]
+custom_minimum_size = Vector2(320, 28)
+layout_mode = 2
+focus_mode = 0
+
+[node name="BotonReiniciar" type="Button" parent="MenuInicio/PanelAjustes/Contenido" unique_id=1009915539]
+layout_mode = 2
+text = "Reiniciar progreso"
+
 [node name="BotonVolverAjustes" type="Button" parent="MenuInicio/PanelAjustes/Contenido" unique_id=274987257]
 layout_mode = 2
 focus_mode = 0
 text = "Volver
 "
 
+[node name="DialogoReinicio" type="ConfirmationDialog" parent="MenuInicio" unique_id=65534336]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+
 [node name="PantallaMejoras" type="CanvasLayer" parent="." unique_id=1663798524 node_paths=PackedStringArray("jugador")]
 process_mode = 3
 layer = 10
 script = ExtResource("10_bmxlf")
+repetir_permanentes = null
 jugador = NodePath("../Jugador")
 
 [node name="Contenido" type="Control" parent="PantallaMejoras" unique_id=1440571279]

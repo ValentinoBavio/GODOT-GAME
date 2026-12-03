@@ -37,8 +37,8 @@ func abrir() -> void:
 	if candidatas.is_empty():
 		return   # no queda nada para ofrecer
 
+	_sortear(candidatas)   # se prepara todo antes de pausar
 	get_tree().paused = true
-	_sortear(candidatas)
 
 	contenido.modulate.a = 0.0
 	contenido.show()
@@ -50,13 +50,7 @@ func abrir() -> void:
 	eligiendo = true   # recién ahora se puede elegir, para evitar clicks por accidente
 
 func _sortear(candidatas: Array[Mejora]) -> void:
-	# Mezclar las candidatas y quedarse con las primeras 3 (sin repetir)
-	var mezcladas: Array = candidatas.duplicate()
-	mezcladas.shuffle()
-
-	ofrecidas.clear()
-	for i in mini(botones.size(), mezcladas.size()):
-		ofrecidas.append(mezcladas[i])
+	ofrecidas = Progreso.sortear(candidatas, botones.size())
 
 	for i in botones.size():
 		if i < ofrecidas.size():
@@ -66,11 +60,29 @@ func _sortear(candidatas: Array[Mejora]) -> void:
 			var etiqueta_desc: Label = botones[i].get_node("Caja/LabelDescripcion")
 
 			icono.texture = m.icono
-			etiqueta_nombre.text = "%s" % [m.nombre]
+			etiqueta_nombre.text = "[%d]  %s\n%s" % [i + 1, m.nombre, m.nombre_rareza()]
+			etiqueta_nombre.add_theme_color_override("font_color", m.color_rareza())
 			etiqueta_desc.text = m.descripcion
+			_aplicar_estilo_rareza(botones[i], m.color_rareza())
 			botones[i].show()
 		else:
 			botones[i].hide()
+
+# Borde del color de la rareza
+func _aplicar_estilo_rareza(boton: Button, color: Color) -> void:
+	var normal: StyleBoxFlat = StyleBoxFlat.new()
+	normal.bg_color = Color(0.08, 0.08, 0.10, 0.95)
+	normal.border_color = color
+	normal.set_border_width_all(4)
+	normal.set_corner_radius_all(10)
+
+	var resaltado: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
+	resaltado.bg_color = Color(0.16, 0.16, 0.20, 0.95)
+
+	boton.add_theme_stylebox_override("normal", normal)
+	boton.add_theme_stylebox_override("hover", resaltado)
+	boton.add_theme_stylebox_override("pressed", resaltado)
+
 
 func _elegir(indice: int) -> void:
 	if not eligiendo or indice >= ofrecidas.size():

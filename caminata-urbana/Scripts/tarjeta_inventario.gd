@@ -7,7 +7,22 @@ extends PanelContainer
 @onready var bloqueo: Control = $Bloqueo
 
 func mostrar(mejora: Mejora, desbloqueada: bool) -> void:
+	var color: Color = mejora.color_rareza()
+
 	icono.texture = mejora.icono
-	etiqueta_nombre.text = mejora.nombre
+	etiqueta_nombre.text = "%s\n%s" % [mejora.nombre, mejora.nombre_rareza()]
+	etiqueta_nombre.add_theme_color_override("font_color", color)
+
+	# Las bloqueadas explican cómo se consiguen
 	etiqueta_desc.text = mejora.descripcion
-	bloqueo.visible = not desbloqueada   # las que nunca elegiste quedan tapadas
+	if not desbloqueada:
+		etiqueta_desc.text += "\n\n" + mejora.texto_desbloqueo()
+	bloqueo.visible = not desbloqueada   # las que nunca conseguiste quedan tapadas
+
+	# Borde del color de la rareza
+	var estilo: StyleBoxFlat = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.08, 0.08, 0.10, 0.95)
+	estilo.border_color = color
+	estilo.set_border_width_all(4)
+	estilo.set_corner_radius_all(10)
+	add_theme_stylebox_override("panel", estilo)

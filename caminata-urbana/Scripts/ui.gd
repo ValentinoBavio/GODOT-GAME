@@ -16,7 +16,9 @@ var combo_mostrado: float = 0.0   # el valor que se va viendo, que persigue al r
 var ultimo_entero: int = 0
 var tween_zona: Tween
 var tiempo_zona: float = 0.0
+var tween_desbloqueo: Tween
 
+@onready var label_desbloqueo: Label = get_node_or_null("LabelDesbloqueo")
 @onready var label_velocidad: Label = $HUD/LabelVelocidad
 @onready var label_combo: Label = $HUD/LabelCombo
 @onready var pantalla_derrota: Control = $PantallaDerrota
@@ -32,14 +34,41 @@ func _ready() -> void:
 	hud.hide()
 	label_zona.hide()
 	label_zona.modulate.a = 0.0
+	if label_desbloqueo != null:
+		label_desbloqueo.hide()
+		label_desbloqueo.modulate.a = 0.0
 	generador.zona_cambiada.connect(_on_zona_cambiada)
 	jugador.partida_iniciada.connect(hud.show)
+	jugador.mejora_desbloqueada.connect(_on_mejora_desbloqueada)
 	label_combo.text = "Combo: 0"
 
 	jugador.combo_cambiado.connect(_on_combo_cambiado)
 	jugador.combo_roto.connect(_on_combo_roto)
 	jugador.derrota.connect(_on_derrota)
 	boton_reintentar.pressed.connect(_on_reintentar_pressed)
+	
+	
+
+func _on_mejora_desbloqueada(mejora: Mejora) -> void:
+	if label_desbloqueo == null:
+		return
+
+	label_desbloqueo.text = "¡Desbloqueaste %s!" % mejora.nombre
+	label_desbloqueo.add_theme_color_override("font_color", mejora.color_rareza())
+	label_desbloqueo.modulate.a = 0.0
+	label_desbloqueo.show()
+
+	if tween_desbloqueo:
+		tween_desbloqueo.kill()
+
+	tween_desbloqueo = create_tween()
+	tween_desbloqueo.tween_property(label_desbloqueo, "modulate:a", 1.0, 0.3)
+	tween_desbloqueo.tween_interval(2.5)
+	tween_desbloqueo.tween_property(label_desbloqueo, "modulate:a", 0.0, 0.6)
+	tween_desbloqueo.tween_callback(label_desbloqueo.hide)
+	
+	
+
 
 func _process(delta: float) -> void:
 	label_velocidad.text = "KM/H: %.1f" % jugador.velocidad_actual

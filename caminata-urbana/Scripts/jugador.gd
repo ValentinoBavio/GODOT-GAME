@@ -7,6 +7,7 @@ signal combo_roto
 signal derrota
 signal dorada_recolectada
 signal recoleccion(exito: bool, cantidad: int)   # cada vez que se aprieta Espacio con efecto
+signal mejora_desbloqueada(mejora: Mejora)       # mejora conseguida por distancia
 
 # Arranque
 @export var velocidad_inicial_minima: float = 6.0
@@ -51,6 +52,8 @@ var saltar_frame: bool = false
 var cooldown_restante: float = 0.0
 var seguidores: Array[Node3D] = []
 var esfera_area: SphereShape3D
+var x_inicio: float = 0.0
+var ultimo_metro: int = -1
 
 @onready var area_recoleccion: Area3D = $AreaRecoleccion
 @onready var forma_area: CollisionShape3D = $AreaRecoleccion/CollisionShape3D
@@ -64,6 +67,9 @@ func _ready() -> void:
 	forma_area.shape = esfera_area
 
 func iniciar(potencia: float) -> void:
+	Progreso.iniciar_partida()
+	x_inicio = global_position.x
+
 	# Las mejoras permanentes que ya conseguiste se aplican al empezar cada partida
 	for mejora in Progreso.permanentes_a_aplicar():
 		aplicar_mejora(mejora)
@@ -88,6 +94,7 @@ func _physics_process(delta: float) -> void:
 
 	# Si el techo bajó (por ejemplo al pagar un obstáculo), la velocidad baja de a poco y no de golpe
 	velocidad_actual = move_toward(velocidad_actual, minf(velocidad_actual, techo_velocidad()), suavizado_techo * delta)
+	# Fricción: la velocidad baja sola con el tiempo
 	velocidad_actual = move_toward(velocidad_actual, 0.0, friccion * delta)
 
 	if velocidad_actual <= velocidad_minima:
@@ -110,6 +117,8 @@ func _physics_process(delta: float) -> void:
 		global_position.z = z
 		velocidad_z = 0.0
 
+	_revisar_distancia()
+
 # La velocidad máxima de este momento: base + lo que sumó el combo
 func techo_velocidad() -> float:
 	return velocidad_maxima_base + techo_por_combo * combo
@@ -117,6 +126,22 @@ func techo_velocidad() -> float:
 # Un único lugar que decide el rango lateral en este momento
 func rango_lateral_actual() -> float:
 	return rango_lateral
+
+# Metros recorridos desde que empezó la partida
+func distancia_recorrida() -> float:
+	return maxf(global_position.x - x_inicio, 0.0)
+
+# Una vez por metro: actualiza el récord y otorga las mejoras por distancia que correspondan
+func _revisar_distancia() -> void:
+	var metros: int = int(distancia_recorrida())
+	if metros == ultimo_metro:
+		return
+	ultimo_metro = metros
+
+	Progreso.registrar_distancia(metros)
+	for mejora in Progreso.mejoras_por_distancia(metros):
+		aplicar_mejora(mejora)
+		mejora_desbloqueada.emit(mejora)
 
 func empujar() -> void:
 	var recolectados: int = 0
@@ -164,7 +189,8 @@ func acertar(recolectados: int) -> void:
 	sumar_combo(recolectados)   # primero se suma, así el techo y la fracción ya cuentan el combo nuevo
 	var techo: float = techo_velocidad()
 	var fraccion: float = minf(fraccion_impulso + boost_por_persona * combo, fraccion_maxima)
-	velocidad_actual += (techo - velocidad_actual) * fraccion
+	# maxf: si la velocidad está por encima del techo (justo después de pagar un obstáculo), acertar no la baja
+	velocidad_actual += maxf(techo - velocidad_actual, 0.0) * fraccion
 
 func sumar_combo(cantidad: int) -> void:
 	combo += cantidad
@@ -180,6 +206,27 @@ func fallar() -> void:
 			seguidor.soltar()
 		seguidores.clear()
 
+# Un único lugar donde se aplican las mejoras
+func aplicar_mejora(mejora: Mejora) -> void:
+	match mejora.tipo:
+		Mejora.Tipo.VELOCIDAD_MAXIMA:
+			velocidad_maxima_base += mejora.valor
+		Mejora.Tipo.RADIO_RECOLECCION:
+			esfera_area.radius += mejora.valor
+		Mejora.Tipo.BOOST_POR_PERSONA:
+			boost_por_persona += mejora.valor
+		Mejora.Tipo.COMBO_EXTRA:
+			sumar_combo(int(mejora.valor))
+
+# Se pasó el obstáculo del enlace: se gastan "cantidad" personas del grupo y se sigue
+func pasar_obstaculo(cantidad: int) -> void:
+	perder_personas(cantidad)
+
+# No alcanzaron las personas: frena en seco, y como la velocidad llega a 0, se pierde
+func chocar() -> void:
+	velocidad_actual = 0.0
+	velocidad_z = 0.0
+	velocity = Vector3.ZERO
 
 # Chocó con un obstáculo de la calle: pierde velocidad y algunas personas del grupo
 func golpear(factor_velocidad: float, personas_perdidas: int) -> void:
@@ -199,39 +246,6 @@ func perder_personas(cantidad: int) -> void:
 		seguidor.soltar()
 
 	combo_cambiado.emit(combo)
-	
-
-
-
-# Un único lugar donde se aplican las mejoras
-func aplicar_mejora(mejora: Mejora) -> void:
-	match mejora.tipo:
-		Mejora.Tipo.VELOCIDAD_MAXIMA:
-			velocidad_maxima_base += mejora.valor
-		Mejora.Tipo.RADIO_RECOLECCION:
-			esfera_area.radius += mejora.valor
-		Mejora.Tipo.BOOST_POR_PERSONA:
-			boost_por_persona += mejora.valor
-		Mejora.Tipo.COMBO_EXTRA:
-			sumar_combo(int(mejora.valor))
-
-# Se pasó el obstáculo: se gastan "cantidad" personas del grupo y se sigue
-func pasar_obstaculo(cantidad: int) -> void:
-	combo -= cantidad
-
-	# Se van las últimas personas que se unieron (las de atrás del grupo)
-	var a_soltar: int = mini(cantidad, seguidores.size())
-	for i in a_soltar:
-		var seguidor: Node3D = seguidores.pop_back()
-		seguidor.soltar()
-
-	combo_cambiado.emit(combo)
-
-# No alcanzaron las personas: frena en seco, y como la velocidad llega a 0, se pierde
-func chocar() -> void:
-	velocidad_actual = 0.0
-	velocidad_z = 0.0
-	velocity = Vector3.ZERO
 
 # Lugar del seguidor número "indice" detrás del jugador, en una grilla
 func posicion_slot(indice: int) -> Vector3:
@@ -242,6 +256,7 @@ func posicion_slot(indice: int) -> Vector3:
 	return Vector3(x, 0.0, z)
 
 func perder() -> void:
+	Progreso.guardar()   # guarda el récord de metros
 	jugando = false
 	velocidad_actual = 0.0
 	velocidad_z = 0.0
