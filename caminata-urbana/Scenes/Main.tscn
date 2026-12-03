@@ -37,6 +37,59 @@ border_width_bottom = 10
 border_color = Color(0.62150794, 0.23339847, 0.18724144, 1)
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwpts"]
+bg_color = Color(0, 0, 0, 0.47058824)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 10
+border_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyqft"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 10
+border_color = Color(0.8901961, 0.8901961, 0.7372549, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3tgeq"]
+bg_color = Color(0.10980392, 0.10980392, 0.10980392, 0.39215687)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 10
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sclb"]
+bg_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 1
+border_width_bottom = 10
+border_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+shadow_color = Color(0, 0, 0, 1)
+
 [node name="Main" type="Node3D" unique_id=1672154823]
 
 [node name="Jugador" parent="." unique_id=541470590 instance=ExtResource("1_r150o")]
@@ -69,7 +122,6 @@ cada_cuantas_dorada = 150
 zonas = Array[ExtResource("5_4kpch")]([ExtResource("6_grg3l"), ExtResource("11_0sclb"), ExtResource("7_frkhe")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2055104696 node_paths=PackedStringArray("jugador", "generador")]
-visible = false
 script = ExtResource("5_jw32o")
 jugador = NodePath("../Jugador")
 tono_maximo = 4.0
@@ -85,16 +137,16 @@ theme_override_constants/separation = 32
 [node name="LabelVelocidad" type="Label" parent="UI/HUD" unique_id=566455868]
 layout_mode = 2
 theme = SubResource("Theme_rgh2o")
-theme_override_colors/font_color = Color(0.73333335, 1, 1, 1)
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
 theme_override_fonts/font = SubResource("FontVariation_jw32o")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 40
 text = "0 KM/H"
 
 [node name="LabelCombo" type="Label" parent="UI/HUD" unique_id=851210198]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0.6313726, 1)
+theme_override_colors/font_color = Color(0, 1, 0.7254902, 1)
 theme_override_fonts/font = ExtResource("6_v1gob")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 30
 text = "COMBO "
 
 [node name="PantallaDerrota" type="VBoxContainer" parent="UI" unique_id=435159187]
@@ -153,6 +205,7 @@ theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
 [node name="MenuInicio" type="CanvasLayer" parent="." unique_id=261114749 node_paths=PackedStringArray("jugador")]
+visible = false
 script = ExtResource("8_50glp")
 escena_tarjeta = ExtResource("16_2w5on")
 velocidad_medidor = 1.0
@@ -188,7 +241,7 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("18_0sclb")
-theme_override_font_sizes/font_size = 240
+theme_override_font_sizes/font_size = 200
 
 [node name="BarraPotencia" type="ProgressBar" parent="MenuInicio/PanelPrincipal" unique_id=24919808]
 custom_minimum_size = Vector2(400, 40)
@@ -208,8 +261,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 0.81960785, 1)
 theme_override_fonts/font = ExtResource("18_0sclb")
-theme_override_font_sizes/font_size = 30
-text = "apreta \"ESPACIO\" para arrancar"
+theme_override_font_sizes/font_size = 50
+text = "Toca \"ESPACIO\" para empezar"
 
 [node name="Botones" type="HBoxContainer" parent="MenuInicio/PanelPrincipal" unique_id=2073508141]
 layout_mode = 2
@@ -221,6 +274,13 @@ theme_override_constants/separation = 800
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 focus_mode = 0
+theme_override_colors/font_color = Color(0.9843137, 0.9843137, 0.80784315, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jyqft")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3tgeq")
 text = "Inventario
 "
 
@@ -229,11 +289,16 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 8
 focus_mode = 0
+theme_override_colors/font_color = Color(0.9254902, 0.9254902, 0.7647059, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jyqft")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3tgeq")
 text = "Ajustes
 "
 
 [node name="PanelInventario" type="PanelContainer" parent="MenuInicio" unique_id=2057986271]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -245,11 +310,14 @@ layout_mode = 2
 
 [node name="LabelInventario" type="Label" parent="MenuInicio/PanelInventario/Contenido" unique_id=1831759681]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
 text = "Inventario"
 horizontal_alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="MenuInicio/PanelInventario/Contenido" unique_id=675522775]
-custom_minimum_size = Vector2(760, 570)
+custom_minimum_size = Vector2(760, 550)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
@@ -260,13 +328,20 @@ theme_override_constants/v_separation = 16
 columns = 5
 
 [node name="BotonVolverInventario" type="Button" parent="MenuInicio/PanelInventario/Contenido" unique_id=1824037249]
+custom_minimum_size = Vector2(100, 10)
 layout_mode = 2
+size_flags_horizontal = 4
 focus_mode = 0
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jyqft")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3tgeq")
 text = "Volver
 "
 
 [node name="PanelAjustes" type="PanelContainer" parent="MenuInicio" unique_id=1172304281]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -278,36 +353,83 @@ layout_mode = 2
 
 [node name="LabelAjustes" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=1689116295]
 layout_mode = 2
-text = "Ajustes (próximamente)"
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 40
+text = "Ajustes"
 horizontal_alignment = 1
+
+[node name="LABEL VACIA PARA FACHA3" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=1745543016]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 50
 
 [node name="LabelMusica" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=122609577]
 layout_mode = 2
-text = "musica"
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 40
+text = "Musica"
 horizontal_alignment = 1
 
 [node name="SliderMusica" type="HSlider" parent="MenuInicio/PanelAjustes/Contenido" unique_id=731008340]
 custom_minimum_size = Vector2(320, 28)
 layout_mode = 2
+size_flags_horizontal = 4
 focus_mode = 0
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0sclb")
 
 [node name="LabelSfx" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=2128480411]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 40
 text = "Efectos"
 horizontal_alignment = 1
 
 [node name="SliderSfx" type="HSlider" parent="MenuInicio/PanelAjustes/Contenido" unique_id=1782138279]
 custom_minimum_size = Vector2(320, 28)
 layout_mode = 2
+size_flags_horizontal = 4
 focus_mode = 0
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0sclb")
+
+[node name="LABEL VACIA PARA FACHA5" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=170847476]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 50
 
 [node name="BotonReiniciar" type="Button" parent="MenuInicio/PanelAjustes/Contenido" unique_id=1009915539]
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6313726, 0, 0, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jyqft")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3tgeq")
 text = "Reiniciar progreso"
 
-[node name="BotonVolverAjustes" type="Button" parent="MenuInicio/PanelAjustes/Contenido" unique_id=274987257]
+[node name="LABEL VACIA PARA FACHA2" type="Label" parent="MenuInicio/PanelAjustes/Contenido" unique_id=817559587]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 140
+
+[node name="BotonVolverAjustes" type="Button" parent="MenuInicio/PanelAjustes/Contenido" unique_id=274987257]
+custom_minimum_size = Vector2(100, 10)
+layout_mode = 2
+size_flags_horizontal = 4
 focus_mode = 0
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwpts")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jyqft")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3tgeq")
 text = "Volver
 "
 
