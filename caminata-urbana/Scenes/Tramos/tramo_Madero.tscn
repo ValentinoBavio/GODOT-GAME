@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://dyiwrea1lw3lq" path="res://Scripts/tramo.gd" id="1_v13mf"]
 [ext_resource type="Material" uid="uid://b26xxhw3wcrt1" path="res://arte/Materiales/Madero/Madero.tres" id="2_hrmfh"]
 [ext_resource type="Material" uid="uid://cvw3cr2ff7hj5" path="res://arte/Materiales/Madero/AceraMadero.tres" id="3_4vhkb"]
-[ext_resource type="Material" uid="uid://4gdvby4nkuo" path="res://arte/Materiales/Madero/AguaMadero.tres" id="4_cu5th"]
+[ext_resource type="Texture2D" uid="uid://fxqjv4mrr8dl" path="res://arte/texturas/Madero/Madero_AguaMadero_BaseColor.png" id="4_cu5th"]
 [ext_resource type="PackedScene" uid="uid://dhb4ituetsph1" path="res://arte/modelos/Madero/maderoesquina2.tscn" id="5_4vhkb"]
+[ext_resource type="Material" path="res://arte/Materiales/Madero/agua_toon.tres" id="6_wkl7y"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3dn38"]
+size = Vector3(1, 1, 2.1690674)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rf3yc"]
 resource_name = "Madero"
@@ -66,6 +68,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xvcch")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7kwnc"]
+resource_name = "AguaMadero"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("4_cu5th")
+roughness = 0.5
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_ys2ve"]
 resource_name = "Madero_Cube_080"
 _surfaces = [{
@@ -114,7 +123,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 6,
 "index_data": PackedByteArray("AAABAAIAAAADAAEA"),
-"material": ExtResource("4_cu5th"),
+"material": SubResource("StandardMaterial3D_7kwnc"),
 "name": "AguaMadero",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -135,7 +144,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.0547724)
 script = ExtResource("1_v13mf")
 
 [node name="piso" type="MeshInstance3D" parent="." unique_id=1204737390]
-transform = Transform3D(60, 0, 0, 0, 0.2, 0, 0, 0, 5, 0, -0.1, 0)
+transform = Transform3D(60, 0, 0, 0, 0.2, 0, 0, 0, 5, 0, -0.1, -1.6964722)
+visible = false
 mesh = SubResource("BoxMesh_3dn38")
 
 [node name="Madero2" type="Node3D" parent="." unique_id=580002063]
@@ -166,5 +176,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.04565, -3, -166.86087)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1512168823]
 transform = Transform3D(60, 0, 0, 0, 1, 0, 0, 0, 10, 0, -4.599306, 16.1857)
+material_override = ExtResource("6_wkl7y")
 mesh = SubResource("BoxMesh_1ho7i")
 surface_material_override/0 = SubResource("StandardMaterial3D_j1gc3")

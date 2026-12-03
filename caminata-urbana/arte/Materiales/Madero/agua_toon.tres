@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://devc2mys20bb0"]
+
+[ext_resource type="Shader" uid="uid://dygnfa22cgbec" path="res://Scripts/agua_toon.gdshader" id="1_35yyt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_35yyt")
+shader_parameter/color_agua = Color(0.298273, 0.49845994, 0.99269, 1)
+shader_parameter/color_agua_borde = Color(0.12733477, 0.33254895, 0.97193915, 1)
+shader_parameter/color_espuma = Color(0.73482865, 0.8206308, 0.99830085, 1)
+shader_parameter/opacidad = 1.0
+shader_parameter/tamano_celda = 3.2300001501651203
+shader_parameter/ancho_linea = 0.01200000057
+shader_parameter/suavidad = 0.026000001235
+shader_parameter/redondeo = 0.2150000102125
+shader_parameter/ondulado = 0.2690000127775
+shader_parameter/ancho_sombra_borde = 0.2190000104025
+shader_parameter/velocidad = 0.7010000332975
+shader_parameter/movimiento_celdas = 0.75200003572
+shader_parameter/corriente = Vector2(0.03, 0.015)
+shader_parameter/espuma_orilla = true
+shader_parameter/ancho_orilla = 0.53600002546
+shader_parameter/suavidad_orilla = 0.0
+shader_parameter/altura_olas = 0.202000009595
+shader_parameter/largo_olas = 20.0

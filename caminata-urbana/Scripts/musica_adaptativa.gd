@@ -9,15 +9,21 @@ extends Node
 ## ║  fade-out cuando baja la intensidad.                                       ║
 ## ║                                                                            ║
 ## ║  CÓMO SE DECIDE:                                                           ║
-## ║   1. Cada 0,2 s se mide la INTENSIDAD (0 a 100), mezclando:                ║
-## ║        · gente en la fila  ÷ personas_para_maximo                          ║
-## ║        · velocidad real entre velocidad_sin_intensidad y _para_maximo      ║
-## ║      con los pesos peso_gente / peso_velocidad. Se suaviza.                ║
+## ║   1. Cada 0,2 s se mide la INTENSIDAD (0 a 100) según qué tan rápido vas:  ║
+## ║        velocidad real entre velocidad_sin_intensidad y _para_maximo        ║
+## ║      (opcional: sumarle la gente con peso_gente, que arranca en 0).        ║
+## ║      Se suaviza.                                                           ║
 ## ║   2. Con N capas, la capa k entra al llegar a:                             ║
 ## ║        intensidad_para_maximo × (k / N) ^ curva_de_capas                   ║
 ## ║   3. Las capas son una PILA: entran en orden y salen en orden inverso,     ║
 ## ║      escalonadas.                                                          ║
 ## ║   4. Si se rompe el combo (se va toda la fila) las capas caen RÁPIDO.      ║
+## ║                                                                            ║
+## ║  RADIO VIEJA: con el juego en pausa o el jugador QUIETO (antes de arrancar,║
+## ║  después de perder) la música pierde graves y brillo                       ║
+## ║  (filtros en el bus). Al volver, los graves regresan de a poco, como       ║
+## ║  salir de abajo del agua. Detecta get_tree().paused solo; si tu menú no    ║
+## ║  pausa el árbol, llamá a set_pausa(true / false) desde el menú.            ║
 ## ║                                                                            ║
 ## ║  USO: agregá este nodo a la escena principal y poné los archivos en la     ║
 ## ║  carpeta indicada (Base.mp3, Capa1.mp3, Capa2.mp3…).                       ║
@@ -29,6 +35,7 @@ signal capas_cambiadas(activas: int, total: int)
 
 const EXTENSIONES: PackedStringArray = ["wav", "ogg", "mp3", "qoa"]
 const SILENCIO_DB: float = -80.0
+const NOMBRE_FILTRO: String = "RadioVieja"
 
 @export_group("Pistas")
 ## Carpeta con las pistas. "Base" primero y después Capa1, Capa2… (por el número).
@@ -49,17 +56,17 @@ const SILENCIO_DB: float = -80.0
 @export var usar_limitador: bool = true
 
 @export_group("Intensidad")
-## Cuánto pesa la cantidad de gente en la fila (frente a la velocidad).
-@export_range(0.0, 1.0, 0.05) var peso_gente: float = 0.6
-## Cuánto pesa la velocidad (frente a la gente).
-@export_range(0.0, 1.0, 0.05) var peso_velocidad: float = 0.4
+## Cuánto pesa la velocidad. Por defecto la música depende SOLO de la velocidad.
+@export_range(0.0, 1.0, 0.05) var peso_velocidad: float = 1.0
+## Opcional: cuánto pesa la gente en la fila (0 = no cuenta).
+@export_range(0.0, 1.0, 0.05) var peso_gente: float = 0.0
 ## Combo (gente en la fila) para que la parte "gente" llegue al 100%.
 @export_range(1, 500, 1) var personas_para_maximo: int = 30
 ## Velocidad que cuenta como 0%. El Jugador arranca entre 6 y 14.
 @export var velocidad_sin_intensidad: float = 6.0
 ## Velocidad que cuenta como 100%. El techo es 20 + 0,3 por persona en la fila
 ## (con 30 personas, 29). Mirá tu velocidad real en el debug (F2).
-@export var velocidad_para_maximo: float = 25.0
+@export var velocidad_para_maximo: float = 24.0
 
 @export_group("Escalada")
 ## Intensidad con la que suenan TODAS las capas.
@@ -92,6 +99,28 @@ const SILENCIO_DB: float = -80.0
 ## Cuánto dura el modo "caída rápida" después de romperse el combo.
 @export_range(0.1, 10.0, 0.1, "suffix:s") var duracion_caida: float = 2.0
 
+@export_group("Radio vieja (pausa)")
+## Activa el efecto de radio al pausar.
+@export var usar_radio: bool = true
+## También suena a radio cuando el jugador no se mueve: antes de arrancar,
+## después de perder, o si se frena del todo.
+@export var radio_con_jugador_quieto: bool = true
+## Por debajo de esta velocidad se considera que el jugador está quieto.
+## (Durante el cobro del enlace no se activa: ahí la velocidad no baja.)
+@export_range(0.0, 5.0, 0.05) var velocidad_quieto: float = 0.5
+## Corte de graves en pausa: todo lo que está por DEBAJO de esto se va.
+## Más alto = suena más finito.
+@export_range(100.0, 3000.0, 10.0, "suffix:Hz") var radio_corte_graves: float = 900.0
+## Corte de agudos en pausa: todo lo que está por ENCIMA de esto se va.
+## Una radio vieja no tiene brillo; más bajo = más "lata".
+@export_range(1500.0, 20000.0, 50.0, "suffix:Hz") var radio_corte_agudos: float = 4000.0
+## Cuánto baja el volumen de la música en pausa.
+@export_range(-24.0, 0.0, 0.5, "suffix:dB") var radio_volumen_db: float = -4.0
+## Cuánto tarda en sonar a radio al pausar (rápido, se nota al toque).
+@export_range(0.0, 5.0, 0.05, "suffix:s") var radio_entrada: float = 0.25
+## Cuánto tardan en volver los graves al despausar (el "salir del agua").
+@export_range(0.0, 10.0, 0.05, "suffix:s") var radio_salida: float = 1.5
+
 @export_group("Prueba")
 ## Ignora al jugador y usa la intensidad de abajo (para escuchar la escalada).
 @export var usar_intensidad_manual: bool = false
@@ -122,6 +151,11 @@ var _caida_restante: float = 0.0       # > 0 = modo caída rápida (combo roto).
 var _jugador: Jugador = null
 var _personas: int = 0                 # Combo del jugador (gente en la fila).
 var _velocidad: float = 0.0            # Velocidad real con la que avanza.
+var _pausa_manual: bool = false        # La que se pide con set_pausa().
+var _radio: float = 0.0                # 0 = música normal, 1 = radio vieja.
+var _pasa_altos: AudioEffectHighPassFilter = null   # Saca los graves.
+var _pasa_bajos: AudioEffectLowPassFilter = null    # Saca los agudos.
+var _indice_bus: int = -1
 var _etiqueta: Label = null
 var _capa_debug: CanvasLayer = null
 
@@ -144,6 +178,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_reloj += delta
 	_caida_restante = maxf(_caida_restante - delta, 0.0)
+	_avanzar_radio(delta)
 	_medir(delta)
 	_decidir_capas()
 	_avanzar_fades(delta)
@@ -179,6 +214,11 @@ func get_umbral_de_capa(k: int) -> float:
 	if n <= 0:
 		return 0.0
 	return intensidad_para_maximo * pow(float(k) / float(n), curva_de_capas)
+
+
+## Para menús que NO pausan el árbol: set_pausa(true) al abrir, set_pausa(false) al cerrar.
+func set_pausa(en_pausa: bool) -> void:
+	_pausa_manual = en_pausa
 
 
 # ─── Jugador y señales ───────────────────────────────────────────────────────
@@ -404,6 +444,8 @@ func _preparar_bus() -> void:
 			var limitador := AudioEffectLimiter.new()
 			limitador.ceiling_db = -1.0
 			AudioServer.add_bus_effect(indice, limitador)
+	_indice_bus = indice
+	_agregar_filtros_radio()
 	_aplicar_volumen()
 
 
@@ -412,7 +454,8 @@ func _aplicar_volumen() -> void:
 		return
 	var indice: int = AudioServer.get_bus_index(nombre_del_bus)
 	if indice != -1:
-		AudioServer.set_bus_volume_db(indice, volumen_db)
+		# En pausa se le resta un poco de volumen (radio_volumen_db), de a poco.
+		AudioServer.set_bus_volume_db(indice, volumen_db + radio_volumen_db * _radio)
 
 
 ## Un solo stream que contiene a todas las pistas: nunca se desfasan entre sí.
@@ -433,6 +476,71 @@ func _construir_reproductor() -> void:
 	_reproductor.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_reproductor)
 	_reproductor.play()
+
+
+# ─── Radio vieja ─────────────────────────────────────────────────────────────
+
+## Agrega los dos filtros al bus de música (al principio, antes del limitador).
+## Arrancan apagados: no colorean el sonido hasta que se pausa.
+func _agregar_filtros_radio() -> void:
+	# Los buses sobreviven al reiniciar la escena: se borran los filtros que
+	# haya dejado una partida anterior, así no se apilan.
+	for i in range(AudioServer.get_bus_effect_count(_indice_bus) - 1, -1, -1):
+		if AudioServer.get_bus_effect(_indice_bus, i).resource_name == NOMBRE_FILTRO:
+			AudioServer.remove_bus_effect(_indice_bus, i)
+	_pasa_bajos = AudioEffectLowPassFilter.new()
+	_pasa_bajos.resource_name = NOMBRE_FILTRO
+	_pasa_bajos.cutoff_hz = 20000.0
+	_pasa_bajos.resonance = 0.6
+	AudioServer.add_bus_effect(_indice_bus, _pasa_bajos, 0)
+	_pasa_altos = AudioEffectHighPassFilter.new()
+	_pasa_altos.resource_name = NOMBRE_FILTRO
+	_pasa_altos.cutoff_hz = 20.0
+	_pasa_altos.resonance = 0.7   # Un poquito de "pico" en el corte: suena más a parlante chico.
+	_pasa_altos.db = AudioEffectFilter.FILTER_24DB   # Corte bien marcado.
+	AudioServer.add_bus_effect(_indice_bus, _pasa_altos, 0)
+	_encender_filtros(false)
+
+
+func _encender_filtros(encender: bool) -> void:
+	for i in AudioServer.get_bus_effect_count(_indice_bus):
+		var efecto: AudioEffect = AudioServer.get_bus_effect(_indice_bus, i)
+		if efecto == _pasa_altos or efecto == _pasa_bajos:
+			AudioServer.set_bus_effect_enabled(_indice_bus, i, encender)
+
+
+## ¿Hay que sonar como radio ahora?
+func _quiere_radio() -> bool:
+	if not usar_radio:
+		return false
+	if get_tree().paused or _pausa_manual:
+		return true
+	if radio_con_jugador_quieto and _jugador != null and is_instance_valid(_jugador):
+		# velocidad_actual (sin escala_cobro): en el cobro se congela, no baja.
+		return not _jugador.jugando or _jugador.velocidad_actual < velocidad_quieto
+	return false
+
+
+## Mueve _radio de 0 a 1 (o al revés) y lleva los filtros a ese punto.
+func _avanzar_radio(delta: float) -> void:
+	if _pasa_altos == null:
+		return
+	var meta: float = 1.0 if _quiere_radio() else 0.0
+	if is_equal_approx(_radio, meta):
+		return
+	var duracion: float = radio_entrada if meta > _radio else radio_salida
+	var anterior: float = _radio
+	_radio = move_toward(_radio, meta, delta / maxf(duracion, 0.001))
+	if anterior == 0.0:
+		_encender_filtros(true)
+	# El oído escucha las frecuencias en escala "logarítmica": por eso se mezcla
+	# con log/exp; si no, los graves volverían todos de golpe al final.
+	var t: float = smoothstep(0.0, 1.0, _radio)
+	_pasa_altos.cutoff_hz = exp(lerpf(log(20.0), log(radio_corte_graves), t))
+	_pasa_bajos.cutoff_hz = exp(lerpf(log(20000.0), log(radio_corte_agudos), t))
+	_aplicar_volumen()
+	if _radio == 0.0:
+		_encender_filtros(false)   # Ya volvió del todo: los filtros se apagan.
 
 
 # ─── Debug ───────────────────────────────────────────────────────────────────
@@ -461,6 +569,9 @@ func _actualizar_debug() -> void:
 	texto += "gente %d/%d · velocidad %.1f (%.1f → %.1f)%s\n" % [
 			_personas, personas_para_maximo, _velocidad, velocidad_sin_intensidad, velocidad_para_maximo,
 			"  · CAÍDA" if _caida_restante > 0.0 else ""]
+	if _radio > 0.0:
+		texto += "RADIO %d%% · graves desde %d Hz · agudos hasta %d Hz\n" % [
+				roundi(_radio * 100.0), roundi(_pasa_altos.cutoff_hz), roundi(_pasa_bajos.cutoff_hz)]
 	if _jugador == null:
 		texto += "(no encontré al Jugador todavía)\n"
 	for i in _pistas.size():

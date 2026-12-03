@@ -13,6 +13,7 @@ roughness = 0.3
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3dn38"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1ho7i"]
+height = 1.6083984
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_j1iy1"]
 height = 3.149414
@@ -31,6 +32,7 @@ material_override = SubResource("StandardMaterial3D_ucw8w")
 mesh = SubResource("CapsuleMesh_3dn38")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=92715226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49169922, 0)
 shape = SubResource("CapsuleShape3D_1ho7i")
 
 [node name="Indicador" type="Node3D" parent="." unique_id=1099249378]
@@ -50,4 +52,4 @@ text = "ESPECIAL"
 font = ExtResource("2_p02r3")
 
 [node name="Sketchfab_Scene" parent="." unique_id=321480039 instance=ExtResource("3_23wky")]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.03996384, -0.37251186, 0.2544322)
+transform = Transform3D(0.016, 0, 0, 0, 0.016, 0, 0, 0, 0.016, 0.017799437, -0.07235223, -0.028961837)

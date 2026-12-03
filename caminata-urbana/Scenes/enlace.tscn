@@ -15,7 +15,7 @@ size = Vector3(1, 1, 5.8273926)
 script = ExtResource("1_0olgw")
 
 [node name="piso" type="MeshInstance3D" parent="." unique_id=1739411766]
-transform = Transform3D(60, 0, 0, 0, 0.2, 0, 0, 0, 5, 0, -0.1, 0)
+transform = Transform3D(60.000004, 0, 0, 0, 0.2, 0, 0, 0, 5, 0, -0.1, 0)
 mesh = SubResource("BoxMesh_pf7qq")
 
 [node name="Obstaculo" type="Area3D" parent="." unique_id=865638063]
@@ -40,4 +40,4 @@ font = ExtResource("4_orejl")
 font_size = 1000
 
 [node name="ConectorSubte" parent="." unique_id=198805955 instance=ExtResource("4_s7vli")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -3, 0)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -3, 0)

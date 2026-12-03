@@ -1,0 +1,41 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c4lmo4ia732s2"]
+
+[ext_resource type="Shader" uid="uid://cpud4624ha3n5" path="res://Scripts/cielo_toon.gdshader" id="1_cielo"]
+
+[resource]
+shader = ExtResource("1_cielo")
+shader_parameter/color_cenit = Color(0.1, 0.7, 0.98, 1)
+shader_parameter/color_horizonte = Color(0.44, 0.78, 1, 1)
+shader_parameter/color_suelo = Color(0, 0.62, 0.99, 1)
+shader_parameter/altura_bruma = 0.07500000286398
+shader_parameter/curva_degrade = 0.60300002538262
+shader_parameter/nubes_activas = true
+shader_parameter/cobertura = 0.47600002261
+shader_parameter/escala = 8.0
+shader_parameter/detalle_borde = 0.738000035055
+shader_parameter/deformacion = 0.494000023465
+shader_parameter/suavidad_borde = 0.0
+shader_parameter/direccion_viento = Vector2(1, 0.3)
+shader_parameter/velocidad = 0.09200000437
+shader_parameter/velocidad_cambio = 0.03600000171
+shader_parameter/curvatura = 0.88400004129148
+shader_parameter/fundido_horizonte = 0.7970000378575
+shader_parameter/nube_luz = Color(0.933207, 0.933207, 0.9332069, 1)
+shader_parameter/nube_media = Color(0.9349115, 0.89691764, 0.799595, 1)
+shader_parameter/nube_sombra = Color(0.3060905, 0.67949337, 0.9014258, 1)
+shader_parameter/nube_brillo_sol = Color(0.9703956, 0.80338806, 0.72172445, 1)
+shader_parameter/cantidad_sombra = 0.554000026315
+shader_parameter/cantidad_luz = 0.4330000205675
+shader_parameter/alcance_brillo_sol = 0.1670000079325
+shader_parameter/direccion_sol_manual = Vector3(1.12, 1.175, -0.775)
+shader_parameter/dibujar_sol = true
+shader_parameter/color_sol = Color(1, 0.98, 0.85, 1)
+shader_parameter/tamano_sol = 0.110000005225
+shader_parameter/halo_sol = 0.3050000144875
+shader_parameter/ciclo_dia_noche = true
+shader_parameter/noche_cenit = Color(0.02, 0.04, 0.16, 1)
+shader_parameter/noche_horizonte = Color(0.1, 0.14, 0.35, 1)
+shader_parameter/color_atardecer = Color(1, 0.55, 0.35, 1)
+shader_parameter/nube_noche = Color(0.22, 0.24, 0.45, 1)
+shader_parameter/cantidad_estrellas = 0.5
+shader_parameter/nubes_en_reflejos = false

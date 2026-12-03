@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://brilthcyo57j3" path="res://Scenes/jugador.tscn" id="1_r150o"]
 [ext_resource type="Script" uid="uid://btwwc5vfbtnwk" path="res://Scripts/generador_niveles.gd" id="2_idj7w"]
 [ext_resource type="Script" uid="uid://bf00gqc5i75y2" path="res://Scripts/camera_3d.gd" id="2_vy5pj"]
+[ext_resource type="Script" uid="uid://5uvdwv726hmj" path="res://Scripts/crosshatch_entorno.gd" id="3_fq0cl"]
 [ext_resource type="PackedScene" uid="uid://dqg3hpa87pqby" path="res://Scenes/persona.tscn" id="4_pbw6q"]
 [ext_resource type="PackedScene" uid="uid://d2ejqph6nj1tv" path="res://Scenes/persona_dorada.tscn" id="5_2w5on"]
 [ext_resource type="Script" uid="uid://cuidu6fuaw47l" path="res://Scripts/zona.gd" id="5_4kpch"]
@@ -20,6 +21,216 @@
 [ext_resource type="PackedScene" uid="uid://c1f7o2d0mewef" path="res://Scenes/tarjeta_inventario.tscn" id="16_2w5on"]
 [ext_resource type="FontFile" uid="uid://dabki6h2hftq3" path="res://arte/fonts/Papervibe.otf" id="18_0sclb"]
 [ext_resource type="Script" uid="uid://dkji2qtugbkke" path="res://Scripts/musica_adaptativa.gd" id="20_sxkr1"]
+[ext_resource type="Material" uid="uid://c4lmo4ia732s2" path="res://Scripts/cielo_toon.tres" id="22_hwpts"]
+
+[sub_resource type="Shader" id="Shader_fq0cl"]
+code = "
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_test_disabled, depth_draw_never, blend_mix, fog_disabled, shadows_disabled, ambient_light_disabled;
+// Saltea los píxeles marcados por los personajes (lo pone el script).
+stencil_mode read, compare_not_equal, 1;
+
+uniform sampler2D tex_prof : hint_depth_texture, repeat_disable, filter_nearest;
+uniform bool ver_mapa = false;
+
+uniform float ao_radio = 0.6;
+uniform float ao_sesgo = 0.03;
+uniform float ao_intensidad = 1.4;
+uniform int ao_muestras = 24;
+
+uniform vec4 color_tinta : source_color = vec4(0.06, 0.06, 0.08, 1.0);
+uniform float opacidad = 0.92;
+uniform float inicio_rayado_1 = 0.2;
+uniform float inicio_rayado_2 = 0.45;
+uniform float inicio_rayado_3 = 0.7;
+uniform float suavidad_de_bandas = 0.1;
+uniform float curva_de_oscuridad = 1.0;
+uniform float grosor = 0.14;
+uniform float grosor_en_lo_mas_oscuro = 0.5;
+uniform float curva_de_grosor = 1.4;
+uniform float lineas_por_metro = 30.0;
+uniform float angulo_grados = 40.0;
+uniform float temblor = 0.6;
+uniform float presion_irregular = 0.6;
+uniform float trazo_cortado = 0.6;
+uniform float redibujos_por_segundo = 5.0;
+uniform float vibracion = 0.25;
+
+void vertex() {
+	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
+}
+
+float azar(vec2 p) {
+	vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+float ruido(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(azar(i), azar(i + vec2(1.0, 0.0)), f.x),
+			mix(azar(i + vec2(0.0, 1.0)), azar(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+// --- Rayado: el mismo de shading_personaje y del cel shading del mundo -------
+vec4 preparar_rayado(vec2 uv, float angulo, float frecuencia, float semilla, float salto) {
+	vec2 a_lo_largo = vec2(cos(angulo), sin(angulo));
+	vec2 a_traves = vec2(-a_lo_largo.y, a_lo_largo.x);
+	float largo = dot(uv, a_lo_largo);
+	float u = dot(uv, a_traves) * frecuencia;
+	u += (ruido(uv * 2.3 + semilla + salto * 7.0) - 0.5) * temblor * 1.6;
+	u += (ruido(uv * 9.0 + semilla * 1.3 + salto * 11.0) - 0.5) * temblor * 0.5;
+	float linea = floor(u);
+	float franja = abs(fract(u) - 0.5) * 2.0;
+	float trazo = ruido(vec2(largo * 3.1 + salto * 5.0, linea * 13.7 + semilla));
+	float presion = ruido(vec2(largo * 7.0 + salto * 9.0, linea * 5.1 + semilla));
+	return vec4(franja, fwidth(u) * 2.0, trazo, presion);
+}
+
+float tinta_de_rayado(float franja, float borde, float trazo, float presion, float presencia, float ancho) {
+	if (presencia <= 0.001) { return 0.0; }
+	ancho *= mix(1.0, 0.35 + presion * 1.1, presion_irregular);
+	float linea = 1.0 - smoothstep(ancho - borde, ancho + borde, franja);
+	linea = mix(linea, clamp(ancho, 0.0, 1.0), smoothstep(0.9, 2.2, borde));
+	float limite = mix(1.25, presencia * 1.25, trazo_cortado);
+	float visible = 1.0 - smoothstep(limite - 0.18, limite, trazo);
+	return linea * visible * smoothstep(0.0, 0.2, presencia);
+}
+
+float presencia_de_banda(float inicio, float oscuridad) {
+	return smoothstep(inicio - suavidad_de_bandas - 0.001, inicio + suavidad_de_bandas + 0.001, oscuridad);
+}
+
+float tinta_total(vec4 r1, vec4 r2, vec4 r3, float oscuridad) {
+	oscuridad = pow(clamp(oscuridad, 0.0, 1.0), curva_de_oscuridad);
+	float avance = clamp((oscuridad - inicio_rayado_1) / max(1.0 - inicio_rayado_1, 0.001), 0.0, 1.0);
+	float ancho = mix(grosor, grosor_en_lo_mas_oscuro, pow(avance, curva_de_grosor));
+	float t1 = tinta_de_rayado(r1.x, r1.y, r1.z, r1.w, presencia_de_banda(inicio_rayado_1, oscuridad), ancho);
+	float t2 = tinta_de_rayado(r2.x, r2.y, r2.z, r2.w, presencia_de_banda(inicio_rayado_2, oscuridad), ancho);
+	float t3 = tinta_de_rayado(r3.x, r3.y, r3.z, r3.w, presencia_de_banda(inicio_rayado_3, oscuridad), ancho);
+	return 1.0 - (1.0 - t1) * (1.0 - t2) * (1.0 - t3);
+}
+
+// Reconstruye la posición en espacio de vista desde una UV de pantalla.
+vec3 reconstruir(vec2 uv, mat4 ip) {
+	float d = texture(tex_prof, uv).r;
+	vec4 v = ip * vec4(vec3(uv * 2.0 - 1.0, d), 1.0);
+	return v.xyz / v.w;
+}
+
+// Una muestra del hemisferio (fija por índice, en espacio tangente z+).
+vec3 muestra_kernel(int i, int n) {
+	float fi = float(i);
+	vec3 k = normalize(vec3(azar(vec2(fi, 0.3)) * 2.0 - 1.0,
+			azar(vec2(fi, 1.7)) * 2.0 - 1.0,
+			azar(vec2(fi, 2.9)) * 0.9 + 0.1));
+	float escala = fi / float(n);
+	return k * mix(0.1, 1.0, escala * escala);
+}
+
+void fragment() {
+	float d = texture(tex_prof, SCREEN_UV).r;
+	// Cielo (profundidad 0 con Z invertida): nada que rayar.
+	if (d <= 0.00001) {
+		ALBEDO = color_tinta.rgb;
+		ALPHA = 0.0;
+	} else {
+		mat4 ip = INV_PROJECTION_MATRIX;
+		vec2 px = 1.0 / VIEWPORT_SIZE;
+		vec3 P = reconstruir(SCREEN_UV, ip);
+		// Normal desde la profundidad, eligiendo el vecino más cercano por eje
+		// (evita artefactos en las siluetas).
+		vec3 Pr = reconstruir(SCREEN_UV + vec2(px.x, 0.0), ip);
+		vec3 Pl = reconstruir(SCREEN_UV - vec2(px.x, 0.0), ip);
+		vec3 Pu = reconstruir(SCREEN_UV + vec2(0.0, px.y), ip);
+		vec3 Pd = reconstruir(SCREEN_UV - vec2(0.0, px.y), ip);
+		vec3 dx = P - Pl;
+		if (abs(Pr.z - P.z) < abs(P.z - Pl.z)) { dx = Pr - P; }
+		vec3 dy = P - Pd;
+		if (abs(Pu.z - P.z) < abs(P.z - Pd.z)) { dy = Pu - P; }
+		vec3 N = normalize(cross(dx, dy));
+		if (dot(N, P) > 0.0) { N = -N; }
+
+		// Marco TBN con rotación al azar por píxel (rompe el bandeo).
+		float rot = azar(SCREEN_UV * VIEWPORT_SIZE) * 6.2831853;
+		vec3 rvec = vec3(cos(rot), sin(rot), 0.0);
+		vec3 tangente = normalize(rvec - N * dot(rvec, N));
+		vec3 bitangente = cross(N, tangente);
+		mat3 TBN = mat3(tangente, bitangente, N);
+
+		// SSAO: proyecta cada muestra y compara con la profundidad real.
+		int n = clamp(ao_muestras, 4, 64);
+		float occ = 0.0;
+		for (int i = 0; i < n; i++) {
+			vec3 sp = P + (TBN * muestra_kernel(i, n)) * ao_radio;
+			vec4 off = PROJECTION_MATRIX * vec4(sp, 1.0);
+			vec2 suv = (off.xy / off.w) * 0.5 + 0.5;
+			if (suv.x < 0.0 || suv.x > 1.0 || suv.y < 0.0 || suv.y > 1.0) { continue; }
+			vec3 escena = reconstruir(suv, ip);
+			float rango = smoothstep(0.0, 1.0, ao_radio / max(abs(P.z - escena.z), 1e-4));
+			if (escena.z >= sp.z + ao_sesgo) { occ += rango; }
+		}
+		float oscuridad = clamp(occ / float(n) * ao_intensidad, 0.0, 1.0);
+
+		if (ver_mapa) {
+			ALBEDO = vec3(1.0 - oscuridad);
+			ALPHA = 1.0;
+		} else {
+			// Líneas ancladas en el MUNDO (triplanar), las mismas que usa el
+			// cel shading del mundo en las sombras: los dos rayados coinciden.
+			vec3 wp = (INV_VIEW_MATRIX * vec4(P, 1.0)).xyz;
+			vec3 wn = normalize((INV_VIEW_MATRIX * vec4(N, 0.0)).xyz);
+			vec3 an = abs(wn);
+			vec2 uv = wp.xy;
+			if (an.x >= an.y && an.x >= an.z) { uv = wp.zy; }
+			else if (an.y >= an.z) { uv = wp.xz; }
+
+			float salto = 0.0;
+			if (redibujos_por_segundo > 0.0) {
+				salto = azar(vec2(floor(TIME * redibujos_por_segundo), 3.7)) * vibracion;
+			}
+			float ang = radians(angulo_grados);
+			vec4 r1 = preparar_rayado(uv, ang, lineas_por_metro, 0.0, salto);
+			vec4 r2 = preparar_rayado(uv, ang + radians(88.0), lineas_por_metro * 0.92, 41.0, salto);
+			vec4 r3 = preparar_rayado(uv, ang + radians(37.0), lineas_por_metro * 1.55, 97.0, salto);
+
+			ALBEDO = color_tinta.rgb;
+			ALPHA = tinta_total(r1, r2, r3, oscuridad) * opacidad * color_tinta.a;
+		}
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hwpts"]
+render_priority = 5
+shader = SubResource("Shader_fq0cl")
+shader_parameter/ver_mapa = false
+shader_parameter/ao_radio = 1.251
+shader_parameter/ao_sesgo = 0.03
+shader_parameter/ao_intensidad = 1.4
+shader_parameter/ao_muestras = 24
+shader_parameter/color_tinta = Color(0, 0, 0, 1)
+shader_parameter/opacidad = 1.0
+shader_parameter/inicio_rayado_1 = 0.275
+shader_parameter/inicio_rayado_2 = 0.377
+shader_parameter/inicio_rayado_3 = 0.835
+shader_parameter/suavidad_de_bandas = 0.5
+shader_parameter/curva_de_oscuridad = 1.246
+shader_parameter/grosor = 0.239
+shader_parameter/grosor_en_lo_mas_oscuro = 0.427
+shader_parameter/curva_de_grosor = 4.0
+shader_parameter/lineas_por_metro = 18.715
+shader_parameter/angulo_grados = 37.349999999999994
+shader_parameter/temblor = 0.391
+shader_parameter/presion_irregular = 1.0
+shader_parameter/trazo_cortado = 1.0
+shader_parameter/redibujos_por_segundo = 6.729
+shader_parameter/vibracion = 0.7
+
+[sub_resource type="QuadMesh" id="QuadMesh_jyqft"]
+size = Vector2(2, 2)
 
 [sub_resource type="Theme" id="Theme_rgh2o"]
 
@@ -91,6 +302,16 @@ corner_radius_bottom_right = 1
 corner_radius_bottom_left = 10
 shadow_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Sky" id="Sky_hwpts"]
+sky_material = ExtResource("22_hwpts")
+
+[sub_resource type="Environment" id="Environment_fq0cl"]
+background_mode = 2
+sky = SubResource("Sky_hwpts")
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.0
+glow_intensity = 0.0
+
 [node name="Main" type="Node3D" unique_id=1672154823]
 
 [node name="Jugador" parent="." unique_id=541470590 instance=ExtResource("1_r150o")]
@@ -99,24 +320,61 @@ velocidad_inicial_minima = 5.0
 velocidad_inicial_maxima = 10.0
 velocidad_maxima_base = 12.0
 friccion = 3.0
+perder_personas_al_equivocarse = false
 intervalo_cobro = 3.0
 aceleracion_lateral = 30.0
 columnas_grupo = 6
 separacion_grupo = 1.3
 
 [node name="Camera3D" type="Camera3D" parent="Jugador" unique_id=1095310448]
-transform = Transform3D(0.41804436, 0.67886853, -0.6036361, 1.3788248e-08, 0.6644853, 0.74730146, 0.90842664, -0.31240517, 0.27778432, -1.5, 5.1, 5)
+transform = Transform3D(0.15515701, 0.51027405, -0.8459001, -0.008698509, 0.8569422, 0.5153394, 0.9878516, -0.07260045, 0.1373991, -4.1945906, 6.6919208, 3.3465495)
 script = ExtResource("2_vy5pj")
 posicion_cerca = Vector3(-1.5, 7.1, 5.6)
 posicion_lejos = Vector3(-20.605, 10, 7)
-fov_cerca = 60.0
-velocidad_referencia = 50.0
+fov_cerca = 59.485
+fov_lejos = 60.315
+desplazamiento_cobro = Vector3(-15.68, 7.92, 0)
+fov_cobro = 7.035
 fov_por_persona = 1.0
 fov_golpe_fallo = -2.0
 temblor_por_persona = 0.02
 
+[node name="CrosshatchEntorno" type="MeshInstance3D" parent="Jugador/Camera3D" unique_id=1979179809]
+material_override = SubResource("ShaderMaterial_hwpts")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+custom_aabb = AABB(-100000, -100000, -100000, 200000, 200000, 200000)
+gi_mode = 0
+mesh = SubResource("QuadMesh_jyqft")
+script = ExtResource("3_fq0cl")
+radio = 1.251
+fuerza_en_sombras = 0.213
+sensibilidad_sombras = 0.5820000000000001
+color_tinta = Color(0, 0, 0, 1)
+opacidad = 1.0
+inicio_rayado_1 = 0.275
+inicio_rayado_2 = 0.377
+inicio_rayado_3 = 0.835
+suavidad_de_bandas = 0.5
+curva_de_oscuridad = 1.246
+grosor = 0.239
+grosor_en_lo_mas_oscuro = 0.427
+curva_de_grosor = 4.0
+lineas_por_metro = 18.715
+angulo_grados = 37.349999999999994
+temblor = 0.391
+presion_irregular = 1.0
+trazo_cortado = 1.0
+redibujos_por_segundo = 6.729
+vibracion = 0.7
+metadata/_custom_type_script = "uid://5uvdwv726hmj"
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1129386973]
-transform = Transform3D(1, 0, 0, 0, 0.60483766, 0.7963488, 0, -0.7963488, 0.60483766, 0, -0.3233571, 7.0691657)
+transform = Transform3D(-0.9077775, 0.38076913, -0.17594002, 0, 0.41945204, 0.9077775, 0.41945207, 0.82405996, -0.38076913, 0, -0.3233571, 7.0691657)
+light_energy = 1.846
+shadow_enabled = true
+shadow_normal_bias = 0.1
+shadow_blur = 1.369
 
 [node name="GeneradorNiveles" type="Node3D" parent="." unique_id=1572891530 node_paths=PackedStringArray("jugador")]
 script = ExtResource("2_idj7w")
@@ -727,3 +985,6 @@ vertical_alignment = 1
 
 [node name="Musica" type="Node" parent="." unique_id=1992090446]
 script = ExtResource("20_sxkr1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=645610978]
+environment = SubResource("Environment_fq0cl")
