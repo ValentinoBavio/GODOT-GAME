@@ -23,8 +23,22 @@
 [ext_resource type="Resource" uid="uid://bugombf4a165k" path="res://SO Mejoras/vel_maxima9.tres" id="20_a4avd"]
 [ext_resource type="Resource" uid="uid://4gmvlhvfm0jc" path="res://SO Mejoras/vel_maxima10.tres" id="21_kncpq"]
 [ext_resource type="Resource" uid="uid://cei6tviqqfvvl" path="res://SO Mejoras/combo6.tres" id="22_jvpid"]
+[ext_resource type="Resource" uid="uid://b41wv831wp55h" path="res://SO Mejoras/boost1.tres" id="23_u6byj"]
+[ext_resource type="Resource" uid="uid://cd0xj71si330y" path="res://SO Mejoras/boost2.tres" id="24_a4tob"]
+[ext_resource type="Resource" uid="uid://bb2heiscv2uxb" path="res://SO Mejoras/boost3.tres" id="25_a4avd"]
+[ext_resource type="Resource" uid="uid://th1na02ltcs3" path="res://SO Mejoras/boost4.tres" id="26_kncpq"]
+[ext_resource type="Resource" uid="uid://dv7etugmnbftw" path="res://SO Mejoras/boost5.tres" id="27_eeq5k"]
+[ext_resource type="Resource" uid="uid://c1jsrjbwt70u6" path="res://SO Mejoras/combo1.tres" id="27_k3esl"]
+[ext_resource type="Resource" uid="uid://1mkjlwwa6otn" path="res://SO Mejoras/combo2.tres" id="28_fnihm"]
+[ext_resource type="Resource" uid="uid://c5ui7fxs6ioyn" path="res://SO Mejoras/combo3.tres" id="29_jp0wd"]
+[ext_resource type="Resource" uid="uid://h6wx1i2ed0r1" path="res://SO Mejoras/combo4.tres" id="30_ml00g"]
+[ext_resource type="Resource" uid="uid://bho1yl3eg8t3b" path="res://SO Mejoras/combo5.tres" id="31_tr6yu"]
+[ext_resource type="Resource" uid="uid://285gecho2ivm" path="res://SO Mejoras/combo7.tres" id="33_m3rcl"]
+[ext_resource type="Resource" uid="uid://dvol3jvqyfrrk" path="res://SO Mejoras/combo8.tres" id="34_cemol"]
+[ext_resource type="Resource" uid="uid://c20uv4moo48e3" path="res://SO Mejoras/combo9.tres" id="35_nlvyo"]
+[ext_resource type="Resource" uid="uid://qtki0kls4ose" path="res://SO Mejoras/combo10.tres" id="36_esdvw"]
 
 [resource]
 script = ExtResource("2_oeny7")
-mejoras = Array[ExtResource("1_4d4ju")]([ExtResource("5_gyi26"), ExtResource("6_e4xkd"), ExtResource("7_hgr6x"), ExtResource("8_1feni"), ExtResource("9_p4pvu"), ExtResource("7_c5cgp"), ExtResource("8_hgr6x"), ExtResource("9_1feni"), ExtResource("10_p4pvu"), ExtResource("11_02ur6"), ExtResource("12_sku7g"), ExtResource("13_jvpid"), ExtResource("14_j53b2"), ExtResource("15_15721"), ExtResource("16_wh6jl"), ExtResource("17_hi1v2"), ExtResource("18_u6byj"), ExtResource("19_a4tob"), ExtResource("20_a4avd"), ExtResource("21_kncpq"), ExtResource("22_jvpid")])
+mejoras = Array[ExtResource("1_4d4ju")]([ExtResource("5_gyi26"), ExtResource("6_e4xkd"), ExtResource("7_hgr6x"), ExtResource("8_1feni"), ExtResource("9_p4pvu"), ExtResource("7_c5cgp"), ExtResource("8_hgr6x"), ExtResource("9_1feni"), ExtResource("10_p4pvu"), ExtResource("11_02ur6"), ExtResource("12_sku7g"), ExtResource("13_jvpid"), ExtResource("14_j53b2"), ExtResource("15_15721"), ExtResource("16_wh6jl"), ExtResource("17_hi1v2"), ExtResource("18_u6byj"), ExtResource("19_a4tob"), ExtResource("20_a4avd"), ExtResource("21_kncpq"), ExtResource("23_u6byj"), ExtResource("24_a4tob"), ExtResource("25_a4avd"), ExtResource("26_kncpq"), ExtResource("27_eeq5k"), ExtResource("27_k3esl"), ExtResource("28_fnihm"), ExtResource("29_jp0wd"), ExtResource("30_ml00g"), ExtResource("31_tr6yu"), ExtResource("22_jvpid"), ExtResource("33_m3rcl"), ExtResource("34_cemol"), ExtResource("35_nlvyo"), ExtResource("36_esdvw")])
 metadata/_custom_type_script = "uid://7etrrhurpv47"

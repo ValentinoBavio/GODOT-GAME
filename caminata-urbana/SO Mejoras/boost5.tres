@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://dv7etugmnbftw"]
+
+[ext_resource type="Texture2D" uid="uid://c1wg760oewgje" path="res://arte/Sprites/PERSONAS/moriaCasan.jpg" id="1_10lh4"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_21ev1"]
+
+[resource]
+script = ExtResource("2_21ev1")
+id = "boost5"
+nombre = "MORIA CASAN"
+descripcion = "MAYOR BOOST POR PERSONA"
+icono = ExtResource("1_10lh4")
+tipo = 2
+valor = 0.005
+rareza = 2
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"
