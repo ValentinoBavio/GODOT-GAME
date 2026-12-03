@@ -19,5 +19,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, -3, -128.493)
 [node name="BarracasMesh2" parent="." unique_id=1653061405 instance=ExtResource("2_jl606")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, -3, -164.20053)
 
+[node name="BarracasMesh4" parent="." unique_id=637465375 instance=ExtResource("2_jl606")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, -3, -199.93823)
+
 [node name="BarracasMesh3" parent="." unique_id=687340979 instance=ExtResource("2_jl606")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, -3, -92.94066)
+
+[node name="BarracasMesh5" parent="." unique_id=449388114 instance=ExtResource("2_jl606")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, -3, -56.45964)

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dhb4ituetsph1"]
+
+[ext_resource type="PackedScene" uid="uid://cahoso7j42vqe" path="res://arte/modelos/Madero/MaderoEsquina2.glb" id="1_pcukq"]
+[ext_resource type="Material" uid="uid://cvw3cr2ff7hj5" path="res://arte/Materiales/Madero/AceraMadero.tres" id="2_yxovc"]
+[ext_resource type="Material" uid="uid://b26xxhw3wcrt1" path="res://arte/Materiales/Madero/Madero.tres" id="3_wad3m"]
+
+[node name="MaderoEsquina22" unique_id=1694126505 instance=ExtResource("1_pcukq")]
+
+[node name="MaderoAcera2" parent="." index="0" unique_id=1883564931]
+material_override = ExtResource("2_yxovc")
+
+[node name="MaderoEsquina2" parent="." index="1" unique_id=1190720157]
+material_override = ExtResource("3_wad3m")
