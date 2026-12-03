@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_b27v2")
 id = "boost"
-nombre = "Charly García"
+nombre = "CHARLY GARCIA"
 descripcion = "MAYOR BOOST POR PERSONA"
 icono = ExtResource("1_uf6m8")
 tipo = 2

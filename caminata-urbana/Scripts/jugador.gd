@@ -28,6 +28,12 @@ signal mejora_desbloqueada(mejora: Mejora)       # mejora conseguida por distanc
 @export var factor_freno_fallo: float = 0.5
 @export var cooldown_fallo: float = 2.5     # segundos sin poder usar Espacio después de fallar
 
+# Cobro del obstáculo del enlace
+@export var factor_velocidad_cobro: float = 0.15   # a qué fracción de la velocidad avanza durante el cobro (0 = se detiene)
+@export var suavizado_cobro: float = 4.0           # qué tan rápido se frena y se recupera
+@export var intervalo_cobro: float = 0.09          # segundos entre una persona y la siguiente
+@export var duracion_maxima_cobro: float = 2.5     # tope del conteo: si el costo es grande, va más rápido
+
 # Feedback de la recolección
 @export var color_onda_acierto: Color = Color(0.25, 0.55, 1.0)   # azul
 @export var color_onda_fallo: Color = Color(1.0, 0.25, 0.25)     # rojo
@@ -54,6 +60,8 @@ var seguidores: Array[Node3D] = []
 var esfera_area: SphereShape3D
 var x_inicio: float = 0.0
 var ultimo_metro: int = -1
+var cobrando: bool = false      # true mientras se paga el obstáculo del enlace
+var escala_cobro: float = 1.0   # 1 = velocidad normal; baja durante el cobro
 
 @onready var area_recoleccion: Area3D = $AreaRecoleccion
 @onready var forma_area: CollisionShape3D = $AreaRecoleccion/CollisionShape3D
@@ -89,17 +97,23 @@ func _physics_process(delta: float) -> void:
 
 	cooldown_restante = maxf(cooldown_restante - delta, 0.0)
 
-	if Input.is_action_just_pressed("empujar") and cooldown_restante <= 0.0:
+	# Mientras se cobra el obstáculo no se puede recolectar
+	if Input.is_action_just_pressed("empujar") and cooldown_restante <= 0.0 and not cobrando:
 		empujar()
 
-	# Si el techo bajó (por ejemplo al pagar un obstáculo), la velocidad baja de a poco y no de golpe
-	velocidad_actual = move_toward(velocidad_actual, minf(velocidad_actual, techo_velocidad()), suavizado_techo * delta)
-	# Fricción: la velocidad baja sola con el tiempo
-	velocidad_actual = move_toward(velocidad_actual, 0.0, friccion * delta)
+	# Durante el cobro la velocidad se congela (no baja por fricción), así que no se puede perder
+	if not cobrando:
+		# Si el techo bajó (por ejemplo al pagar un obstáculo), la velocidad baja de a poco y no de golpe
+		velocidad_actual = move_toward(velocidad_actual, minf(velocidad_actual, techo_velocidad()), suavizado_techo * delta)
+		# Fricción: la velocidad baja sola con el tiempo
+		velocidad_actual = move_toward(velocidad_actual, 0.0, friccion * delta)
 
-	if velocidad_actual <= velocidad_minima:
-		perder()
-		return
+		if velocidad_actual <= velocidad_minima:
+			perder()
+			return
+
+	# Se avanza más despacio mientras se cobra, y se vuelve al ritmo normal después
+	escala_cobro = move_toward(escala_cobro, factor_velocidad_cobro if cobrando else 1.0, suavizado_cobro * delta)
 
 	# Movimiento lateral: A y D, con un poco de aceleración
 	var direccion: float = Input.get_axis("mover_izquierda", "mover_derecha")
@@ -107,7 +121,7 @@ func _physics_process(delta: float) -> void:
 		direccion = -direccion
 	velocidad_z = move_toward(velocidad_z, direccion * velocidad_lateral, aceleracion_lateral * delta)
 
-	velocity = Vector3(velocidad_actual, 0.0, velocidad_z)
+	velocity = Vector3(velocidad_actual * escala_cobro, 0.0, velocidad_z)
 	move_and_slide()
 
 	# Límite lateral: si se pasa del rango, vuelve al borde y deja de empujar
@@ -189,7 +203,7 @@ func acertar(recolectados: int) -> void:
 	sumar_combo(recolectados)   # primero se suma, así el techo y la fracción ya cuentan el combo nuevo
 	var techo: float = techo_velocidad()
 	var fraccion: float = minf(fraccion_impulso + boost_por_persona * combo, fraccion_maxima)
-	# maxf: si la velocidad está por encima del techo (justo después de pagar un obstáculo), acertar no la baja
+	# maxf: si la velocidad está por encima del techo, acertar no la baja
 	velocidad_actual += maxf(techo - velocidad_actual, 0.0) * fraccion
 
 func sumar_combo(cantidad: int) -> void:
@@ -218,9 +232,37 @@ func aplicar_mejora(mejora: Mejora) -> void:
 		Mejora.Tipo.COMBO_EXTRA:
 			sumar_combo(int(mejora.valor))
 
-# Se pasó el obstáculo del enlace: se gastan "cantidad" personas del grupo y se sigue
-func pasar_obstaculo(cantidad: int) -> void:
-	perder_personas(cantidad)
+# Cobro del obstáculo del enlace: se descuentan las personas de a una, mientras el jugador
+# avanza despacio. Si alcanzan, el obstáculo se rompe; si no, se pierde.
+# (El obstáculo se recibe como Node para no depender de su clase)
+func iniciar_cobro(requeridas: int, obstaculo: Node) -> void:
+	if cobrando:
+		return
+	cobrando = true
+
+	# Una persona cada "intervalo", pero sin pasarse del tiempo máximo
+	var intervalo: float = minf(intervalo_cobro, duracion_maxima_cobro / maxf(requeridas, 1))
+
+	# Pausa corta para que se note el zoom de la cámara antes de empezar a contar
+	await get_tree().create_timer(0.35).timeout
+
+	var pagadas: int = 0
+	while pagadas < requeridas and combo > 0:
+		perder_personas(1)   # baja el combo, suelta una persona y avisa a la UI
+		pagadas += 1
+		obstaculo.actualizar_restante(requeridas - pagadas)
+		await get_tree().create_timer(intervalo).timeout
+
+	var exito: bool = pagadas >= requeridas
+
+	# Pausa final con el número ya descontado
+	await get_tree().create_timer(0.3).timeout
+
+	cobrando = false
+	if exito:
+		obstaculo.romper()
+	else:
+		chocar()
 
 # No alcanzaron las personas: frena en seco, y como la velocidad llega a 0, se pierde
 func chocar() -> void:

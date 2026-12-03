@@ -8,6 +8,11 @@ extends Camera3D
 @export_range(0.0, 1.0, 0.05) var seguimiento_lateral: float = 0.4   # 0 = no sigue, 1 = sigue todo
 @export var suavizado: float = 3.0
 
+# Cobro del obstáculo del enlace: la cámara se aleja un poco
+@export var desplazamiento_cobro: Vector3 = Vector3(-3.0, 1.5, 3.0)   # cuánto se aleja
+@export var fov_cobro: float = 6.0       # grados extra de FOV durante el cobro
+@export var velocidad_cobro: float = 2.5 # qué tan rápido se aleja y vuelve
+
 # Golpe al recolectar
 @export var fov_por_persona: float = 1.5      # grados extra de FOV por persona recolectada
 @export var fov_golpe_maximo: float = 8.0     # tope del golpe
@@ -21,6 +26,7 @@ extends Camera3D
 var fov_suave: float = 75.0   # el FOV de base (zoom por velocidad), ya suavizado
 var fov_extra: float = 0.0    # el golpe, que se suma encima
 var temblor: float = 0.0
+var peso_cobro: float = 0.0   # 0 = cámara normal, 1 = alejada por el cobro
 
 func _ready() -> void:
 	fov_suave = fov
@@ -30,7 +36,11 @@ func _process(delta: float) -> void:
 	var t: float = clampf(jugador.velocidad_actual / velocidad_referencia, 0.0, 1.0)
 	var factor: float = 1.0 - exp(-suavizado * delta)
 
-	var objetivo_pos: Vector3 = posicion_cerca.lerp(posicion_lejos, t)
+	# Alejamiento por el cobro: sube mientras se cobra y baja al terminar
+	peso_cobro = move_toward(peso_cobro, 1.0 if jugador.cobrando else 0.0, velocidad_cobro * delta)
+	var alejamiento: float = smoothstep(0.0, 1.0, peso_cobro)
+
+	var objetivo_pos: Vector3 = posicion_cerca.lerp(posicion_lejos, t) + desplazamiento_cobro * alejamiento
 	position.x = lerpf(position.x, objetivo_pos.x, factor)
 	position.y = lerpf(position.y, objetivo_pos.y, factor)
 
@@ -39,7 +49,8 @@ func _process(delta: float) -> void:
 	global_position.z = lerpf(global_position.z, objetivo_z, factor)
 
 	# El FOV de base se suaviza como siempre...
-	fov_suave = lerpf(fov_suave, lerpf(fov_cerca, fov_lejos, t), factor)
+	var fov_objetivo: float = lerpf(fov_cerca, fov_lejos, t) + fov_cobro * alejamiento
+	fov_suave = lerpf(fov_suave, fov_objetivo, factor)
 
 	# ...y el golpe se suma encima, sin suavizar, y se apaga rápido
 	var recuperacion: float = 1.0 - exp(-recuperacion_golpe * delta)

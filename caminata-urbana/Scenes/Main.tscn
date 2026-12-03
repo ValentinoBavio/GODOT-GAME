@@ -81,13 +81,13 @@ border_blend = true
 bg_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
 border_width_left = 10
 border_width_top = 10
-border_width_right = 1
+border_width_right = 10
 border_width_bottom = 10
 border_color = Color(0.8627451, 0.8627451, 0.7176471, 1)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
-corner_radius_bottom_right = 100
-corner_radius_bottom_left = 100
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 10
 shadow_color = Color(0, 0, 0, 1)
 
 [node name="Main" type="Node3D" unique_id=1672154823]
@@ -118,11 +118,10 @@ jugador = NodePath("../Jugador")
 escenas_persona = Array[PackedScene]([ExtResource("4_pbw6q")])
 escena_dorada = ExtResource("5_2w5on")
 escena_enlace = ExtResource("6_fq0cl")
-cada_cuantas_dorada = 3
+cada_cuantas_dorada = 150
 zonas = Array[ExtResource("5_4kpch")]([ExtResource("6_grg3l"), ExtResource("11_0sclb"), ExtResource("7_frkhe")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2055104696 node_paths=PackedStringArray("jugador", "generador")]
-visible = false
 script = ExtResource("5_jw32o")
 jugador = NodePath("../Jugador")
 tono_maximo = 4.0
@@ -222,7 +221,6 @@ text = "TEST -"
 horizontal_alignment = 1
 
 [node name="MenuInicio" type="CanvasLayer" parent="." unique_id=261114749 node_paths=PackedStringArray("jugador")]
-visible = false
 script = ExtResource("8_50glp")
 jugador = NodePath("../Jugador")
 escena_tarjeta = ExtResource("16_2w5on")
@@ -342,7 +340,7 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
-columns = 5
+columns = 4
 
 [node name="BotonVolverInventario" type="Button" parent="MenuInicio/PanelInventario/Contenido" unique_id=1824037249]
 custom_minimum_size = Vector2(100, 10)

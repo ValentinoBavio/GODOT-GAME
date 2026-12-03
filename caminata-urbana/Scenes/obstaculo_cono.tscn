@@ -50,6 +50,7 @@ shadow_mesh = SubResource("ArrayMesh_hkw3t")
 collision_layer = 0
 script = ExtResource("1_hkw3t")
 radio = 0.5
+personas_perdidas = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1328291714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052197814, 0.4742509, 0)

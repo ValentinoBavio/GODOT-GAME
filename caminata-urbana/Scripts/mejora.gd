@@ -37,5 +37,5 @@ func nombre_rareza() -> String:
 # Cómo se consigue (se muestra en las tarjetas bloqueadas del inventario)
 func texto_desbloqueo() -> String:
 	if desbloqueo == Desbloqueo.DISTANCIA:
-		return "Se desbloquea al llegar a %d m" % metros_requeridos
-	return "Se consigue con una persona especial"
+		return "Se desbloquea al llegar a %d km" % metros_requeridos
+	return "Se encuentra paseando por CABA"

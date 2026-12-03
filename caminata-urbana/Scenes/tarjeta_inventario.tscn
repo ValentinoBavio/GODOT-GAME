@@ -98,7 +98,9 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="Bloqueo" type="ColorRect" parent="." unique_id=276704968]
-visible = false
+custom_minimum_size = Vector2(220, 300)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
-color = Color(1, 0.28627452, 0.28627452, 0.3647059)
+color = Color(0, 0, 0, 1)

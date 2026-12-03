@@ -40,7 +40,7 @@ func _ready() -> void:
 	generador.zona_cambiada.connect(_on_zona_cambiada)
 	jugador.partida_iniciada.connect(hud.show)
 	jugador.mejora_desbloqueada.connect(_on_mejora_desbloqueada)
-	label_combo.text = "Combo: 0"
+	label_combo.text = "COMBO: 0"
 
 	jugador.combo_cambiado.connect(_on_combo_cambiado)
 	jugador.combo_roto.connect(_on_combo_roto)
@@ -79,8 +79,7 @@ func _process(delta: float) -> void:
 	# Solo actualizamos el texto cuando el entero cambia
 	var entero: int = roundi(combo_mostrado)
 	if entero != ultimo_entero:
-		if entero > ultimo_entero:       # solo suena al subir, no al caer a 0
-			_sonar_combo(entero)
+		_sonar_combo(entero)   # suena al subir y al bajar: el tono sigue al número
 		ultimo_entero = entero
 		label_combo.text = "COMBO: %d" % entero
 		_pulso()
@@ -122,6 +121,9 @@ func _on_combo_roto() -> void:
 	sonido_combo_roto.play()
 	combo_objetivo = 0
 	combo_mostrado = 0.0
+	ultimo_entero = 0   # así el salto a 0 no dispara el tic del contador
+	label_combo.text = "COMBO: 0"
+	_pulso()
 	label_combo.modulate = Color.RED
 	create_tween().tween_property(label_combo, "modulate", Color.WHITE, 0.5)
 
