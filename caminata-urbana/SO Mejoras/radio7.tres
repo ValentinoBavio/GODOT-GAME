@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://b5sii83ubb0nh"]
+
+[ext_resource type="Texture2D" uid="uid://cy22mpexqam73" path="res://arte/Sprites/lugares/mercado de pulgas.jpg" id="1_vha0l"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_fpl2p"]
+
+[resource]
+script = ExtResource("2_fpl2p")
+id = "radio7"
+nombre = "MERCADO DE PULGAS"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_vha0l")
+tipo = 1
+valor = 0.05
+metros_requeridos = 270
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

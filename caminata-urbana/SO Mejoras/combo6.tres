@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://cei6tviqqfvvl"]
+
+[ext_resource type="Texture2D" uid="uid://bxuoobm1yw17e" path="res://arte/Sprites/PERSONAS/CarlosGardel.jpg" id="1_8yy51"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_0to4p"]
+
+[resource]
+script = ExtResource("2_0to4p")
+id = "combo6"
+nombre = "CARLOS GARDEL"
+descripcion = "EMPIEZA CON +30 DE COMBO LAS RUNS"
+icono = ExtResource("1_8yy51")
+tipo = 3
+valor = 30.0
+rareza = 2
+desbloqueo = 1
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

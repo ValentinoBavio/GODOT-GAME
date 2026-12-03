@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://285gecho2ivm"]
+
+[ext_resource type="Texture2D" uid="uid://do77wckkdoxwn" path="res://arte/Sprites/lugares/puentemujer.jpg" id="1_plapw"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_f12sv"]
+
+[resource]
+script = ExtResource("2_f12sv")
+id = "combo7"
+nombre = "PUNETE DE LA MUJER"
+descripcion = "+23 DE COMBO (solo dura 1 run)"
+icono = ExtResource("1_plapw")
+tipo = 3
+valor = 23.0
+permanente = false
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

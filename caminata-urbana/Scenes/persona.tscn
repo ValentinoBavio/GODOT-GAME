@@ -16,5 +16,6 @@ velocidad_anim_quieta = 1.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=92715226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2798592, 0)
 shape = SubResource("CapsuleShape3D_1ho7i")
+debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Civil1" parent="." unique_id=2128695500 instance=ExtResource("2_lb2bb")]

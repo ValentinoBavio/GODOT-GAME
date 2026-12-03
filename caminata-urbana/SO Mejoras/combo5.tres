@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://bho1yl3eg8t3b"]
+
+[ext_resource type="Texture2D" uid="uid://dkksh0lbwkm2b" path="res://arte/Sprites/lugares/las violetas.jpg" id="1_dwugh"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_iwi66"]
+
+[resource]
+script = ExtResource("2_iwi66")
+id = "combo5"
+nombre = "POSTAL DE LAS VIOLETAS"
+descripcion = "+25 DE COMBO (solo dura 1 run)"
+icono = ExtResource("1_dwugh")
+tipo = 3
+valor = 25.0
+permanente = false
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

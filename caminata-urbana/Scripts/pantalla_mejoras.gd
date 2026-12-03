@@ -60,7 +60,7 @@ func _sortear(candidatas: Array[Mejora]) -> void:
 			var etiqueta_desc: Label = botones[i].get_node("Caja/LabelDescripcion")
 
 			icono.texture = m.icono
-			etiqueta_nombre.text = "%s\n\n%s" % [m.nombre, m.nombre_rareza()]
+			etiqueta_nombre.text = "%s\n\n\n%s" % [m.nombre, m.nombre_rareza()]
 			etiqueta_nombre.add_theme_color_override("font_color", m.color_rareza())
 			etiqueta_desc.text = m.descripcion
 			_aplicar_estilo_rareza(botones[i], m.color_rareza())

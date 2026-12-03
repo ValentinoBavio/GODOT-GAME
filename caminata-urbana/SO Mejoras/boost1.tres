@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://b41wv831wp55h"]
+
+[ext_resource type="Texture2D" uid="uid://bna2b2m0hl5nj" path="res://arte/Sprites/PERSONAS/charlyGarcia.jpg" id="1_haqrt"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_bieln"]
+
+[resource]
+script = ExtResource("2_bieln")
+id = "boost1"
+nombre = "CHARLY GARCIA"
+descripcion = "MAYOR BOOST POR PERSONA"
+icono = ExtResource("1_haqrt")
+tipo = 2
+valor = 0.005
+rareza = 1
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

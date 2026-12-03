@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://cd0xj71si330y"]
+
+[ext_resource type="Texture2D" uid="uid://ckgi0fc1ng3nr" path="res://arte/Sprites/PERSONAS/LeyendaTorreFantasma.jpg" id="1_anbhn"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_fjuun"]
+
+[resource]
+script = ExtResource("2_fjuun")
+id = "boost2"
+nombre = "LEYENDA TORRE FANTASMA"
+descripcion = "DURANTE LA RUN TU BOOST SE DUPLICA"
+icono = ExtResource("1_anbhn")
+tipo = 2
+valor = 0.4
+permanente = false
+rareza = 2
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

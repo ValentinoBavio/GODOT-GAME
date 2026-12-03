@@ -50,6 +50,11 @@ signal mejora_desbloqueada(mejora: Mejora)       # mejora conseguida por distanc
 @export var distancia_grupo: float = 1.5     # qué tan atrás empieza la primera fila
 @export var separacion_grupo: float = 1.2    # espacio entre personas
 
+# Aro que muestra el alcance real de la recolección
+@export var mostrar_indicador_area: bool = true
+@export var color_indicador_area: Color = Color(0.6, 0.8, 1.0, 0.4)
+
+var indicador_area: IndicadorArea
 var velocidad_actual: float = 0.0
 var velocidad_z: float = 0.0
 var combo: int = 0
@@ -73,6 +78,13 @@ func _ready() -> void:
 	# Copia propia de la forma del área: así el radio mejorado no queda para la próxima partida
 	esfera_area = forma_area.shape.duplicate() as SphereShape3D
 	forma_area.shape = esfera_area
+		# Aro permanente que marca el alcance de la recolección (un poco más abajo que la onda, para que no se pisen)
+	if mostrar_indicador_area:
+		indicador_area = IndicadorArea.new()
+		forma_area.add_child(indicador_area)
+		indicador_area.configurar(color_indicador_area)
+		indicador_area.position = Vector3(0.0, altura_suelo_onda - 0.02 - forma_area.global_position.y, 0.0)
+		indicador_area.actualizar_radio(esfera_area.radius)
 
 func iniciar(potencia: float) -> void:
 	Progreso.iniciar_partida()
@@ -227,6 +239,8 @@ func aplicar_mejora(mejora: Mejora) -> void:
 			velocidad_maxima_base += mejora.valor
 		Mejora.Tipo.RADIO_RECOLECCION:
 			esfera_area.radius += mejora.valor
+			if indicador_area != null:
+				indicador_area.actualizar_radio(esfera_area.radius)
 		Mejora.Tipo.BOOST_POR_PERSONA:
 			boost_por_persona += mejora.valor
 		Mejora.Tipo.COMBO_EXTRA:

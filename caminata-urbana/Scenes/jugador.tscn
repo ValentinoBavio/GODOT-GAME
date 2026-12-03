@@ -1,10 +1,9 @@
 [gd_scene format=4 uid="uid://brilthcyo57j3"]
 
 [ext_resource type="Script" uid="uid://cul17vnrh33h" path="res://Scripts/jugador.gd" id="1_5ydob"]
-[ext_resource type="Material" uid="uid://dfl6pn8r56ma7" path="res://arte/Materiales/Corso/Corso.tres" id="2_n4xcq"]
 [ext_resource type="AudioStream" uid="uid://p7pxda46knwb" path="res://arte/sonidos/Acierto acotado.wav" id="2_tn1hq"]
 [ext_resource type="AudioStream" uid="uid://rlci4gy7fiiy" path="res://arte/sonidos/Fallo.wav" id="3_a0p7g"]
-[ext_resource type="Material" uid="uid://dfl6pn8r56ma7" path="res://arte/materiales/Corso/Corso.tres" id="3_iw3ti"]
+[ext_resource type="Material" uid="uid://dfl6pn8r56ma7" path="res://arte/Materiales/Corso/Corso.tres" id="3_iw3ti"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e75dk"]
 
@@ -200,31 +199,32 @@ separacion_grupo = 2.0
 [node name="Corso" type="Node3D" parent="." unique_id=1636948410]
 
 [node name="Cabeza" type="MeshInstance3D" parent="Corso" unique_id=821183812]
-transform = Transform3D(-1.3971474, 0.2181838, -0.014109982, 0.21827486, 1.3971782, -0.008543136, 0.012622544, -0.010618295, -1.4140551, -0.08285795, 2.0614214, 0.002922628)
-material_override = ExtResource("2_n4xcq")
+transform = Transform3D(-1.3971474, 0.2181838, -0.014109982, 0.21827486, 1.3971782, -0.008543136, 0.012622544, -0.010618295, -1.4140551, 0.09878582, 2.0562534, -0.0005833954)
+material_override = ExtResource("3_iw3ti")
 mesh = SubResource("ArrayMesh_6d7tw")
 
 [node name="Mano1" type="MeshInstance3D" parent="Corso" unique_id=1172640392]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.05117117, 0.90789276, -0.84452724)
-material_override = ExtResource("2_n4xcq")
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.06709911, 0.90272486, 0.8468665)
+material_override = ExtResource("3_iw3ti")
 mesh = SubResource("ArrayMesh_o654u")
 
 [node name="Mano2" type="MeshInstance3D" parent="Corso" unique_id=1204921193]
-transform = Transform3D(-1.4141512, -5.0039266e-09, 1.2352771e-07, 0, 1.4129926, 0.05723826, -1.2362905e-07, 0.05723826, -1.4129926, 0.15771264, 0.89083624, 0.84678656)
-material_override = ExtResource("2_n4xcq")
+transform = Transform3D(-1.4141512, -5.0039266e-09, 1.2352771e-07, 0, 1.4129926, 0.05723826, -1.2362905e-07, 0.05723826, -1.4129926, -0.14178486, 0.8856683, -0.8444473)
+material_override = ExtResource("3_iw3ti")
 mesh = SubResource("ArrayMesh_1amhg")
 
 [node name="Torso" type="MeshInstance3D" parent="Corso" unique_id=1470302098]
-transform = Transform3D(-1.4127297, 0.0633933, 1.2362905e-07, 0.0633933, 1.4127297, 0, -1.2350475e-07, 5.542018e-09, -1.4141513, 0.008172203, 1.4084165, -0.0005034774)
-material_override = ExtResource("2_n4xcq")
+transform = Transform3D(-1.4127297, 0.0633933, 1.2362905e-07, 0.0633933, 1.4127297, 0, -1.2350475e-07, 5.542018e-09, -1.4141513, 0.0077556595, 1.4032487, 0.002842718)
+material_override = ExtResource("3_iw3ti")
 mesh = SubResource("ArrayMesh_8pped")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Corso" unique_id=1282284488]
 libraries/ = SubResource("AnimationLibrary_2yker")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=247308815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2207031, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7390127, 0)
 shape = SubResource("CapsuleShape3D_q6ki6")
+debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="AreaRecoleccion" type="Area3D" parent="." unique_id=1097014107]
 collision_layer = 0
@@ -233,8 +233,7 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaRecoleccion" unique_id=842398443]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2, 0, 0)
 shape = SubResource("SphereShape3D_3dn38")
-debug_color = Color(0, 0.6, 0.69803923, 0)
-debug_fill = false
+debug_color = Color(0, 0.6, 0.69803923, 0.24705882)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AreaRecoleccion/CollisionShape3D" unique_id=430879113]
 transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 0, 0)

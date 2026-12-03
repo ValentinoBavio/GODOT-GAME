@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://bp5ug0s2xhpjh"]
+
+[ext_resource type="Texture2D" uid="uid://rgjacimjvmq8" path="res://arte/Sprites/Objetos/monumentoSanMartin.jpg" id="1_vgwy0"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_kwf68"]
+
+[resource]
+script = ExtResource("2_kwf68")
+id = "radio3"
+nombre = "MONUMENTO SAN MARTIN"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_vgwy0")
+tipo = 1
+valor = 0.1
+desbloqueo = 1
+metros_requeridos = 200
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

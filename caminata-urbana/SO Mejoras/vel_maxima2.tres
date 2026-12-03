@@ -11,5 +11,5 @@ descripcion = "+1.5KM/H DE VELOCIDAD MAXIMA"
 icono = ExtResource("1_2c6ga")
 valor = 1.5
 desbloqueo = 1
-metros_requeridos = 20
+metros_requeridos = 100
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

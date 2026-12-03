@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://cqhxy4yc6b06q"]
+
+[ext_resource type="Texture2D" uid="uid://dfoutnntk0ktg" path="res://arte/Sprites/Objetos/Buque_Museo_Fragata_Presidente_Sarmiento.jpg" id="1_d0b6m"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_nsj6c"]
+
+[resource]
+script = ExtResource("2_nsj6c")
+id = "radio4"
+nombre = "FRAGATA SARMIENTO"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_d0b6m")
+tipo = 1
+valor = 0.1
+desbloqueo = 1
+metros_requeridos = 230
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

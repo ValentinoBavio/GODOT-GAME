@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://qtki0kls4ose"]
+
+[ext_resource type="Texture2D" uid="uid://dpubpf7s6ffoe" path="res://arte/Sprites/Objetos/CASAMINIMA.jpg" id="1_o2hxy"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_s68x5"]
+
+[resource]
+script = ExtResource("2_s68x5")
+id = "combo10"
+nombre = "CASA MINIMA"
+descripcion = "+33 DE COMBO (solo dura 1 run)"
+icono = ExtResource("1_o2hxy")
+tipo = 3
+valor = 7.0
+permanente = false
+desbloqueo = 1
+metros_requeridos = 1210
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

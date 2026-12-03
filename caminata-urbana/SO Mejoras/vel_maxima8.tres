@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://dess0dn11pfut"]
+
+[ext_resource type="Texture2D" uid="uid://cuijyvjm4s7gi" path="res://arte/Sprites/Objetos/monumentoaEspania.jpg" id="1_5xyvx"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_04ie6"]
+
+[resource]
+script = ExtResource("2_04ie6")
+id = "vel_maxima8"
+nombre = "MONUMENTO CARTA MAGNA"
+descripcion = "+2 KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_5xyvx")
+valor = 2.0
+metros_requeridos = 300
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

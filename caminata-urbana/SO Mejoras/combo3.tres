@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://c5ui7fxs6ioyn"]
+
+[ext_resource type="Texture2D" uid="uid://caotwmwulfw7b" path="res://arte/Sprites/lugares/constitucion.jpg" id="1_h4fd0"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_vo0ys"]
+
+[resource]
+script = ExtResource("2_vo0ys")
+id = "combo3"
+nombre = "POSTAL DE CONSTITUCION"
+descripcion = "+50 DE COMBO (solo dura 1 run)"
+icono = ExtResource("1_h4fd0")
+tipo = 3
+valor = 50.0
+permanente = false
+rareza = 2
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

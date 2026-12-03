@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://c20uv4moo48e3"]
+
+[ext_resource type="Texture2D" uid="uid://jtkpc0hf0ks8" path="res://arte/Sprites/lugares/planetario.jpg" id="1_bi71k"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_27q0v"]
+
+[resource]
+script = ExtResource("2_27q0v")
+id = "combo9"
+nombre = "PLANETARIO"
+descripcion = "EMPIEZA CON +7 DE COMBO LAS RUNS"
+icono = ExtResource("1_bi71k")
+tipo = 3
+valor = 7.0
+rareza = 1
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

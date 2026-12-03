@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://b4rcx585ups1g"]
+
+[ext_resource type="Texture2D" uid="uid://w0mvcfg0gxmn" path="res://arte/Sprites/Objetos/floralis_generica_buenos_aires.jpg" id="1_1o0nk"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_arry7"]
+
+[resource]
+script = ExtResource("2_arry7")
+id = "radio2"
+nombre = "FLORALIS GENERICA"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_1o0nk")
+tipo = 1
+valor = 0.1
+desbloqueo = 1
+metros_requeridos = 140
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

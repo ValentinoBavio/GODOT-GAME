@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://c1jsrjbwt70u6"]
+
+[ext_resource type="Texture2D" uid="uid://bvgffyjgb1n4f" path="res://arte/Sprites/postalBarracas.jpg" id="1_tr7fo"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_sjgyf"]
+
+[resource]
+script = ExtResource("2_sjgyf")
+id = "combo1"
+nombre = "POSTAL DE BARRACAS"
+descripcion = "+30 DE COMBO (solo dura 1 run)"
+icono = ExtResource("1_tr7fo")
+tipo = 3
+valor = 30.0
+permanente = false
+rareza = 1
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

@@ -43,7 +43,7 @@ _subresources={
 "materials": {
 "Corso": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://arte/materiales/Corso/Corso.tres",
+"use_external/fallback_path": "res://arte/Materiales/Corso/Corso.tres",
 "use_external/path": "uid://dfl6pn8r56ma7"
 }
 }

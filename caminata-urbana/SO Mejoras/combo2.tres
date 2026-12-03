@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://1mkjlwwa6otn"]
+
+[ext_resource type="Texture2D" uid="uid://dln6xejanspee" path="res://arte/Sprites/lugares/BarrioChinoDeBA.jpg" id="1_g5dlh"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_8ddkq"]
+
+[resource]
+script = ExtResource("2_8ddkq")
+id = "combo2"
+nombre = "POSTAL DE BARRIO CHINO"
+descripcion = "+20 DE COMBO (solo dura 1 run)"
+icono = ExtResource("1_g5dlh")
+tipo = 3
+valor = 20.0
+permanente = false
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://b1htb7oopj1hw"]
+
+[ext_resource type="Texture2D" uid="uid://c1csrgrnlx3tk" path="res://arte/Sprites/Objetos/Fuente_de_las_Nereidas.jpg" id="1_q712o"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_3xn56"]
+
+[resource]
+script = ExtResource("2_3xn56")
+id = "radio1"
+nombre = "FUENTE NEREIDAS"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_q712o")
+tipo = 1
+valor = 0.15
+desbloqueo = 1
+metros_requeridos = 70
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

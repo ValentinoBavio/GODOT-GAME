@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://b73h56m1k7ext"]
+
+[ext_resource type="Texture2D" uid="uid://b13pqc30h3nbw" path="res://arte/Sprites/Objetos/obelisco.jpeg" id="1_xvkwh"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_8hgxm"]
+
+[resource]
+script = ExtResource("2_8hgxm")
+id = "vel_maxima7"
+nombre = "OBELISCO"
+descripcion = "+5 KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_xvkwh")
+valor = 5.0
+rareza = 2
+metros_requeridos = 300
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

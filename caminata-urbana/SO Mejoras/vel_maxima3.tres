@@ -10,5 +10,5 @@ nombre = "TRANVIA HISTORICO"
 descripcion = "+1 KM/H DE VELOCIDAD MAXIMA"
 icono = ExtResource("1_40yf1")
 desbloqueo = 1
-metros_requeridos = 35
+metros_requeridos = 160
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

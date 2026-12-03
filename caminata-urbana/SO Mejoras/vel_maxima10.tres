@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://4gmvlhvfm0jc"]
+
+[ext_resource type="Texture2D" uid="uid://u7hlvi4v8i0p" path="res://arte/Sprites/Objetos/palacioBarolo.jpg" id="1_rf6xo"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_suxhs"]
+
+[resource]
+script = ExtResource("2_suxhs")
+id = "vel_maxima10"
+nombre = "PUENTE TRANSBORDADOR"
+descripcion = "+2.5 KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_rf6xo")
+valor = 2.5
+rareza = 1
+metros_requeridos = 300
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

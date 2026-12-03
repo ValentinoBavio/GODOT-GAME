@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://btgddqloi0mpt"]
+
+[ext_resource type="Texture2D" uid="uid://c631q3mdgqjk3" path="res://arte/Sprites/lugares/ParqueChacabuco.jpg" id="1_7h4ow"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_uacep"]
+
+[resource]
+script = ExtResource("2_uacep")
+id = "radio8"
+nombre = "POSTAL DE CHACABUCO"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_7h4ow")
+tipo = 1
+valor = 0.05
+metros_requeridos = 270
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

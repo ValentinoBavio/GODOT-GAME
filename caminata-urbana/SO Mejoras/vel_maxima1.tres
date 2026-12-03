@@ -10,5 +10,5 @@ nombre = "ABASTO"
 descripcion = "+1KM/H DE VELOCIDAD MAXIMA"
 icono = ExtResource("1_kgqab")
 desbloqueo = 1
-metros_requeridos = 10
+metros_requeridos = 50
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

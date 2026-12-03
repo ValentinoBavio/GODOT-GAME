@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://bb2heiscv2uxb"]
+
+[ext_resource type="Texture2D" uid="uid://eytcbwtmxm4s" path="res://arte/Sprites/PERSONAS/Jorge_Luis_Borges.jpg" id="1_t2m4o"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_o7b88"]
+
+[resource]
+script = ExtResource("2_o7b88")
+id = "boost1"
+nombre = "JORGE LUIS BORGES"
+descripcion = "MAYOR BOOST POR PERSONA"
+icono = ExtResource("1_t2m4o")
+tipo = 2
+valor = 0.005
+rareza = 2
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

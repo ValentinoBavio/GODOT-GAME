@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://v4xfm06p6cx0"]
+
+[ext_resource type="Texture2D" uid="uid://b4wp266exj5g6" path="res://arte/Sprites/lugares/Cabildo_de_Buenos_Aires.jpg" id="1_vpjnc"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_bhlqi"]
+
+[resource]
+script = ExtResource("2_bhlqi")
+id = "radio10"
+nombre = "CABILDO"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_vpjnc")
+tipo = 1
+valor = 0.15
+rareza = 1
+metros_requeridos = 270
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://dup5cal4wwqwo"]
+
+[ext_resource type="Texture2D" uid="uid://bt7aw4p2oly30" path="res://arte/Sprites/lugares/CemenenterioRecoleta.jpg" id="1_vapaf"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_tkr48"]
+
+[resource]
+script = ExtResource("2_tkr48")
+id = "radio9"
+nombre = "CEMENTERIO DE RECOLETA"
+descripcion = "MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_vapaf")
+tipo = 1
+valor = 0.05
+metros_requeridos = 270
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

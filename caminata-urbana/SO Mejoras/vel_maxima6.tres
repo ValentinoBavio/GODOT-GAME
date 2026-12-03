@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://da36uwgambx62"]
+
+[ext_resource type="Texture2D" uid="uid://dscupvi2stuje" path="res://arte/Sprites/Objetos/mafalda.jpg" id="1_40w2x"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_pbv4k"]
+
+[resource]
+script = ExtResource("2_pbv4k")
+id = "vel_maxima6"
+nombre = "ESTATUA MAFALDA"
+descripcion = "+3KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_40w2x")
+valor = 3.0
+rareza = 1
+metros_requeridos = 300
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

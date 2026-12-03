@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ttlhr2khcjbi" path="res://Scripts/enlace.gd" id="1_0olgw"]
 [ext_resource type="Script" uid="uid://c8h0yy8fp85ye" path="res://Scripts/obstaculo.gd" id="2_pf7qq"]
 [ext_resource type="PackedScene" uid="uid://bp3dnmtxeaiu3" path="res://arte/modelos/Enlace/barrera.glb" id="3_36ofw"]
+[ext_resource type="FontFile" uid="uid://cxdcjay1o5hte" path="res://arte/fonts/Action Comics Black.ttf" id="4_orejl"]
+[ext_resource type="PackedScene" uid="uid://l1ck6ehpqa8u" path="res://arte/modelos/ConectorSubte/ConectorSubte.glb" id="4_s7vli"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_pf7qq"]
 
@@ -27,9 +29,15 @@ shape = SubResource("BoxShape3D_pf7qq")
 
 [node name="BarreraMesh" parent="Obstaculo" unique_id=1275353300 instance=ExtResource("3_36ofw")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 166.42749, 7.6293945e-06, 72.98549)
+visible = false
 
 [node name="Texto" type="Label3D" parent="Obstaculo" unique_id=9365911]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.325085, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.812622, 4.1053247, 3.8302214e-06)
 billboard = 1
+modulate = Color(0.1764706, 0.6392157, 0.1882353, 1)
 text = "10"
-font_size = 500
+font = ExtResource("4_orejl")
+font_size = 1000
+
+[node name="ConectorSubte" parent="." unique_id=198805955 instance=ExtResource("4_s7vli")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -3, 0)

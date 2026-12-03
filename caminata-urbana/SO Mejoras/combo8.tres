@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://dvol3jvqyfrrk"]
+
+[ext_resource type="Texture2D" uid="uid://bibfh1ikl317v" path="res://arte/Sprites/lugares/feria-mataderos.jpg" id="1_7xamc"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_qvp03"]
+
+[resource]
+script = ExtResource("2_qvp03")
+id = "combo8"
+nombre = "FERIA DE MATADEROS"
+descripcion = "EMPIEZA CON +5 DE COMBO LAS RUNS"
+icono = ExtResource("1_7xamc")
+tipo = 3
+valor = 5.0
+rareza = 1
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

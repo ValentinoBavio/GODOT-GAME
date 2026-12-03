@@ -10,5 +10,5 @@ nombre = "MUSEO AUTOMOVIL"
 descripcion = "+1 KM/H DE VELOCIDAD MAXIMA"
 icono = ExtResource("1_4rrri")
 desbloqueo = 1
-metros_requeridos = 50
+metros_requeridos = 180
 metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

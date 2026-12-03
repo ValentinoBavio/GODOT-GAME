@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://bugombf4a165k"]
+
+[ext_resource type="Texture2D" uid="uid://qgcv0wc64h7b" path="res://arte/Sprites/Objetos/puenteTransbordador.jpeg" id="1_vlesr"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_k0qqy"]
+
+[resource]
+script = ExtResource("2_k0qqy")
+id = "vel_maxima9"
+nombre = "PUENTE TRANSBORDADOR"
+descripcion = "+1.5 KM/H DE VELOCIDAD MAXIMA"
+icono = ExtResource("1_vlesr")
+valor = 1.5
+metros_requeridos = 300
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

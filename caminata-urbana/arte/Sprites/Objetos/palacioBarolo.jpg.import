@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wa857rk62exb"
-valid=false
+uid="uid://u7hlvi4v8i0p"
+path="res://.godot/imported/palacioBarolo.jpg-6970da022217bc3269c34cf3b1e02b0d.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://arte/Sprites/lugares/caminito.jpg"
+source_file="res://arte/Sprites/Objetos/palacioBarolo.jpg"
+dest_files=["res://.godot/imported/palacioBarolo.jpg-6970da022217bc3269c34cf3b1e02b0d.ctex"]
 
 [params]
 

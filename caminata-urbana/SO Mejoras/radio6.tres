@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://bne8d2k80kat7"]
+
+[ext_resource type="Texture2D" uid="uid://6red4pkykt8o" path="res://arte/Sprites/lugares/teatro_colon_ensayo_san_nicolas.jpg" id="1_prvh5"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_kolvl"]
+
+[resource]
+script = ExtResource("2_kolvl")
+id = "radio6"
+nombre = "TEATRO COLON"
+descripcion = "MUCHO MAYOR RADIO DE RECOLECCION"
+icono = ExtResource("1_prvh5")
+tipo = 1
+valor = 0.2
+rareza = 2
+metros_requeridos = 270
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"

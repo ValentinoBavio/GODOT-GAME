@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Mejora" format=3 uid="uid://h6wx1i2ed0r1"]
+
+[ext_resource type="Texture2D" uid="uid://883ljr77kf2g" path="res://arte/Sprites/lugares/EstacionCoghlan.jpg" id="1_bwra3"]
+[ext_resource type="Script" uid="uid://bn1sv4otiqw7r" path="res://Scripts/mejora.gd" id="2_5an1k"]
+
+[resource]
+script = ExtResource("2_5an1k")
+id = "combo4"
+nombre = "POSTAL DE COGHLAN"
+descripcion = "+15 DE COMBO (solo dura 1 run)"
+icono = ExtResource("1_bwra3")
+tipo = 3
+valor = 15.0
+permanente = false
+metadata/_custom_type_script = "uid://bn1sv4otiqw7r"
