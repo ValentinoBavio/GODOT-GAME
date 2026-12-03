@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://bjmdvx5dmw6u8" path="res://arte/sonidos/comboRoto.wav" id="10_grg3l"]
 [ext_resource type="Resource" uid="uid://c1ox8rqitacbc" path="res://SO Barrios/Madero.tres" id="11_0sclb"]
 [ext_resource type="PackedScene" uid="uid://c1f7o2d0mewef" path="res://Scenes/tarjeta_inventario.tscn" id="16_2w5on"]
+[ext_resource type="FontFile" uid="uid://dabki6h2hftq3" path="res://arte/fonts/Papervibe.otf" id="18_0sclb"]
 
 [sub_resource type="Theme" id="Theme_rgh2o"]
 
@@ -68,6 +69,7 @@ cada_cuantas_dorada = 150
 zonas = Array[ExtResource("5_4kpch")]([ExtResource("6_grg3l"), ExtResource("11_0sclb"), ExtResource("7_frkhe")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2055104696 node_paths=PackedStringArray("jugador", "generador")]
+visible = false
 script = ExtResource("5_jw32o")
 jugador = NodePath("../Jugador")
 tono_maximo = 4.0
@@ -83,12 +85,14 @@ theme_override_constants/separation = 32
 [node name="LabelVelocidad" type="Label" parent="UI/HUD" unique_id=566455868]
 layout_mode = 2
 theme = SubResource("Theme_rgh2o")
+theme_override_colors/font_color = Color(0.73333335, 1, 1, 1)
 theme_override_fonts/font = SubResource("FontVariation_jw32o")
 theme_override_font_sizes/font_size = 32
 text = "0 KM/H"
 
 [node name="LabelCombo" type="Label" parent="UI/HUD" unique_id=851210198]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.6313726, 1)
 theme_override_fonts/font = ExtResource("6_v1gob")
 theme_override_font_sizes/font_size = 25
 text = "COMBO "
@@ -167,12 +171,24 @@ grow_horizontal = 2
 [node name="LabelTitulo" type="Label" parent="MenuInicio/PanelPrincipal" unique_id=663359925]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 0.81960785, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 100
 text = "CORSO"
 
 [node name="LabelRecord" type="Label" parent="MenuInicio/PanelPrincipal" unique_id=1465722263]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.81960785, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
 text = "record: 10000 metros"
 horizontal_alignment = 1
+
+[node name="LABEL VACIA PARA FACHA2" type="Label" parent="MenuInicio/PanelPrincipal" unique_id=658584553]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 240
 
 [node name="BarraPotencia" type="ProgressBar" parent="MenuInicio/PanelPrincipal" unique_id=24919808]
 custom_minimum_size = Vector2(400, 40)
@@ -181,9 +197,18 @@ theme_override_styles/background = SubResource("StyleBoxFlat_vy5pj")
 theme_override_styles/fill = SubResource("StyleBoxFlat_grg3l")
 show_percentage = false
 
+[node name="LABEL VACIA PARA FACHA" type="Label" parent="MenuInicio/PanelPrincipal" unique_id=1361682332]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 10
+
 [node name="LabelIndicacion" type="Label" parent="MenuInicio/PanelPrincipal" unique_id=1990447118]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 0.81960785, 1)
+theme_override_fonts/font = ExtResource("18_0sclb")
+theme_override_font_sizes/font_size = 30
 text = "apreta \"ESPACIO\" para arrancar"
 
 [node name="Botones" type="HBoxContainer" parent="MenuInicio/PanelPrincipal" unique_id=2073508141]
@@ -208,6 +233,7 @@ text = "Ajustes
 "
 
 [node name="PanelInventario" type="PanelContainer" parent="MenuInicio" unique_id=2057986271]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -240,6 +266,7 @@ text = "Volver
 "
 
 [node name="PanelAjustes" type="PanelContainer" parent="MenuInicio" unique_id=1172304281]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -291,6 +318,7 @@ position = Vector2i(0, 36)
 [node name="PantallaMejoras" type="CanvasLayer" parent="." unique_id=1663798524 node_paths=PackedStringArray("jugador")]
 process_mode = 3
 layer = 10
+visible = false
 script = ExtResource("10_bmxlf")
 repetir_permanentes = null
 jugador = NodePath("../Jugador")
